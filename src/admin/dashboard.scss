@@ -1,0 +1,35 @@
+/**
+ * Dashboard theme.
+ *
+ * The brand palette is declared here as the CSS custom properties every bpl-tools
+ * Admin component reads, then the shared dashboard styles are imported on top. The
+ * same values live in assets/css/brand.css for the rest of the plugin.
+ */
+:root {
+	--bpl-dashboard-primary-color: #0b81ee;
+	--bpl-dashboard-primary-color-rgb: 11, 129, 238;
+	--bpl-dashboard-secondary-color: #8c74fd;
+	--bpl-dashboard-secondary-color-rgb: 140, 116, 253;
+	--bpl-dashboard-title-color: #070127;
+	--bpl-dashboard-title-color-rgb: 7, 1, 39;
+	--bpl-dashboard-content-color: #1b2e4b;
+	--bpl-dashboard-content-color-rgb: 27, 46, 75;
+}
+
+@import '../../../bpl-tools/Admin/style.scss';
+
+/* WordPress' own admin chrome around a full-bleed dashboard. */
+#btsDashboard {
+	margin: 0;
+}
+
+.toplevel_page_b-testimonial-dashboard #wpcontent,
+.btstestimonial_page_b-testimonial-dashboard #wpcontent {
+	padding-left: 0;
+}
+
+#btsDashboard .bPlDashboard {
+	.bPlDashboardContainer {
+		max-width: 1400px;
+	}
+}

@@ -1,0 +1,206 @@
+<?php
+/**
+ * Schema.org structured data for testimonials.
+ *
+ * Both competitors that dominate this niche (Strong Testimonials, Real Testimonials)
+ * ship Review / AggregateRating JSON-LD in their free tier. This adds the same, for
+ * the shortcode output and for the block, without touching any saved markup.
+ *
+ * @package b-testimonial
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Whether JSON-LD output is enabled. Site owners who already emit review markup
+ * from another plugin can turn it off with:
+ *
+ *     add_filter( 'btstm_schema_enabled', '__return_false' );
+ *
+ * @return bool
+ */
+function btstm_schema_enabled() {
+	return (bool) apply_filters( 'btstm_schema_enabled', true );
+}
+
+/**
+ * Build the JSON-LD script tag from a normalised list of reviews.
+ *
+ * @param array $reviews List of arrays with name, content, rating, designation keys.
+ * @return string HTML script tag, or an empty string.
+ */
+function btstm_build_testimonial_schema( $reviews ) {
+	if ( ! btstm_schema_enabled() || empty( $reviews ) ) {
+		return '';
+	}
+
+	$item_name = wp_strip_all_tags( get_bloginfo( 'name' ) );
+	$item_name = apply_filters( 'btstm_schema_item_name', $item_name );
+
+	$structured = array();
+	$rated      = array();
+
+	foreach ( $reviews as $review ) {
+		$body = isset( $review['content'] ) ? wp_strip_all_tags( (string) $review['content'] ) : '';
+		$name = isset( $review['name'] ) ? wp_strip_all_tags( (string) $review['name'] ) : '';
+
+		if ( '' === $body && '' === $name ) {
+			continue;
+		}
+
+		$entry = array(
+			'@type'  => 'Review',
+			'author' => array(
+				'@type' => 'Person',
+				'name'  => '' !== $name ? $name : __( 'Anonymous', 'b-testimonial' ),
+			),
+		);
+
+		if ( '' !== $body ) {
+			$entry['reviewBody'] = $body;
+		}
+
+		if ( ! empty( $review['designation'] ) ) {
+			$entry['author']['jobTitle'] = wp_strip_all_tags( (string) $review['designation'] );
+		}
+
+		$rating = isset( $review['rating'] ) ? (float) $review['rating'] : 0;
+
+		if ( $rating > 0 && $rating <= 5 ) {
+			$rated[]                = $rating;
+			$entry['reviewRating']  = array(
+				'@type'       => 'Rating',
+				'ratingValue' => $rating,
+				'bestRating'  => 5,
+				'worstRating' => 1,
+			);
+		}
+
+		$structured[] = $entry;
+	}
+
+	if ( empty( $structured ) ) {
+		return '';
+	}
+
+	$data = array(
+		'@context' => 'https://schema.org',
+		'@type'    => 'Product',
+		'name'     => '' !== $item_name ? $item_name : __( 'Our service', 'b-testimonial' ),
+		'review'   => $structured,
+	);
+
+	// Google only accepts aggregateRating when there is at least one real rating.
+	if ( ! empty( $rated ) ) {
+		$data['aggregateRating'] = array(
+			'@type'       => 'AggregateRating',
+			'ratingValue' => round( array_sum( $rated ) / count( $rated ), 1 ),
+			'reviewCount' => count( $rated ),
+			'bestRating'  => 5,
+			'worstRating' => 1,
+		);
+	}
+
+	$data = apply_filters( 'btstm_schema_data', $data, $reviews );
+
+	return wp_get_inline_script_tag(
+		wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
+		array( 'type' => 'application/ld+json' )
+	);
+}
+
+/**
+ * Build JSON-LD from the WP_Query the shortcode rendered.
+ *
+ * @param WP_Query $query  Query of btstestimonial posts.
+ * @param string[] $hidden Fields the page does not show: name, content, designation, rating.
+ * @return string
+ */
+function btstm_testimonial_schema_from_query( $query, $hidden = array() ) {
+	if ( ! btstm_schema_enabled() || ! ( $query instanceof WP_Query ) || empty( $query->posts ) ) {
+		return '';
+	}
+
+	$reviews = array();
+
+	foreach ( $query->posts as $post ) {
+		$meta = get_post_meta( $post->ID, 'bts_meta', true );
+
+		if ( ! is_array( $meta ) ) {
+			continue;
+		}
+
+		// Meta written by an older release can hold arrays; JSON-LD needs strings.
+		$text = function ( $key, $fallback = '' ) use ( $meta ) {
+			$value = isset( $meta[ $key ] ) ? $meta[ $key ] : $fallback;
+
+			return is_scalar( $value ) ? (string) $value : (string) $fallback;
+		};
+
+		$review = array(
+			'name'        => $text( 'bts_name', get_the_title( $post ) ),
+			'content'     => $text( 'bts_feedback' ),
+			'designation' => $text( 'bts_designation' ),
+			'rating'      => $text( 'bts_ratting', 0 ),
+		);
+
+		$reviews[] = array_diff_key( $review, array_flip( $hidden ) );
+	}
+
+	return btstm_build_testimonial_schema( $reviews );
+}
+
+/**
+ * Append JSON-LD to the rendered block.
+ *
+ * The block saves its markup statically, so the structured data is added here via
+ * render_block instead - no change to any stored block markup, therefore no block
+ * validation errors for existing content.
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function btstm_block_schema( $block_content, $block ) {
+	if ( empty( $block['blockName'] ) || 'bplugins/b-testimonial' !== $block['blockName'] ) {
+		return $block_content;
+	}
+
+	if ( ! btstm_schema_enabled() || is_admin() ) {
+		return $block_content;
+	}
+
+	/**
+	 * Deliberately no fallback to the attribute's default value. The block ships
+	 * with three lorem-ipsum placeholders, and the editor only writes
+	 * `sliderContent` into the block comment once someone has actually edited a
+	 * testimonial. Reading the default here would publish placeholder text as
+	 * genuine review markup, which is exactly what Google penalises.
+	 */
+	$items = isset( $block['attrs']['sliderContent'] ) ? $block['attrs']['sliderContent'] : array();
+
+	if ( ! is_array( $items ) || empty( $items ) ) {
+		return $block_content;
+	}
+
+	$reviews = array();
+
+	foreach ( $items as $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+
+		$reviews[] = array(
+			'name'        => isset( $item['personName'] ) ? $item['personName'] : '',
+			'content'     => isset( $item['reviewContent'] ) ? $item['reviewContent'] : '',
+			'designation' => isset( $item['designation'] ) && empty( $block['attrs']['hideDesignation'] ) ? $item['designation'] : '',
+			'rating'      => isset( $item['ratingStar'] ) && empty( $block['attrs']['hideRating'] ) ? $item['ratingStar'] : 0,
+		);
+	}
+
+	return $block_content . btstm_build_testimonial_schema( $reviews );
+}
+
+add_filter( 'render_block', 'btstm_block_schema', 10, 2 );

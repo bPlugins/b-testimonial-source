@@ -1,0 +1,116 @@
+/* Generated from bts-slider.css by build-rtl.js. Do not edit. */
+/**
+ * Structural styles for the B Testimonial slider.
+ *
+ * Replaces Owl Carousel's vendor stylesheet. The class names are kept identical on
+ * purpose so every existing design rule (and every already-saved block) keeps working. The
+ * rules are tied to .btstm-slider, so a theme's own Owl Carousel is left alone.
+ *
+ * One deliberate difference: Owl set `.owl-carousel { display: none }` and only
+ * revealed the slider once its JavaScript had run. Here the slides stay visible and
+ * simply scroll horizontally if the script never loads.
+ */
+
+.btstm-slider {
+	position: relative;
+	width: 100%;
+	z-index: 1;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* No-JS / pre-init fallback: a plain horizontal scroller. */
+.btstm-slider:not(.owl-loaded) {
+	display: flex;
+	gap: 10px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	-webkit-overflow-scrolling: touch;
+}
+
+.btstm-slider:not(.owl-loaded) > * {
+	flex: 0 0 100%;
+	scroll-snap-align: start;
+}
+
+.btstm-slider.owl-loaded {
+	display: block;
+}
+
+.btstm-slider .owl-stage-outer {
+	position: relative;
+	overflow: hidden;
+	-webkit-transform: translate3d(0, 0, 0);
+	transform: translate3d(0, 0, 0);
+}
+
+.btstm-slider .owl-stage {
+	position: relative;
+	display: flex;
+	align-items: stretch;
+	transition-property: transform;
+	transition-timing-function: ease;
+	will-change: transform;
+}
+
+.btstm-slider .owl-item {
+	position: relative;
+	flex: 0 0 auto;
+	min-height: 1px;
+	-webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+}
+
+.btstm-slider .owl-item:last-child {
+	margin-left: 0 !important;
+}
+
+.btstm-slider .owl-item img {
+	display: block;
+	max-width: 100%;
+}
+
+.btstm-slider.owl-drag .owl-item {
+	touch-action: pan-y;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+}
+
+.btstm-slider.owl-grab {
+	cursor: grabbing;
+}
+
+.btstm-slider .owl-nav.disabled,
+.btstm-slider .owl-dots.disabled {
+	display: none;
+}
+
+.btstm-slider .owl-nav button.owl-prev,
+.btstm-slider .owl-nav button.owl-next,
+.btstm-slider .owl-dots button.owl-dot {
+	display: inline-block;
+	background: none;
+	color: inherit;
+	border: none;
+	padding: 0;
+	font: inherit;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.btstm-slider .owl-nav button[disabled] {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.btstm-slider .owl-nav button:focus-visible,
+.btstm-slider .owl-dots button:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.btstm-slider .owl-stage {
+		transition-duration: 0ms !important;
+	}
+}

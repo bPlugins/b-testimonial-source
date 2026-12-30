@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="B Testimonial — glass testimonial carousel">
+  <title>B Testimonial — animated testimonial slider</title>
+  <defs>
+    <linearGradient id="btsbBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef6a4a"/>
+      <stop offset="0.55" stop-color="#d63a63"/>
+      <stop offset="1" stop-color="#9c2f7a"/>
+    </linearGradient>
+    <linearGradient id="btsbGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffde6b"/>
+      <stop offset="1" stop-color="#f9bb32"/>
+    </linearGradient>
+    <linearGradient id="btsbA1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd47a"/><stop offset="1" stop-color="#f79a3c"/></linearGradient>
+    <linearGradient id="btsbA2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe0d0"/><stop offset="1" stop-color="#39b4c9"/></linearGradient>
+    <linearGradient id="btsbA3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa0b8"/><stop offset="1" stop-color="#e35d8f"/></linearGradient>
+    <radialGradient id="btsbGlow" cx="0.5" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="btsbTile"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+  </defs>
+
+  <style>
+    :root { --btsb: 4.2s; }
+    .btsb-c1 { animation: btsbC1 var(--btsb) ease-in-out infinite; }
+    .btsb-c2 { animation: btsbC2 var(--btsb) ease-in-out infinite; }
+    .btsb-c3 { animation: btsbC3 var(--btsb) ease-in-out infinite; }
+    @keyframes btsbC1 { 0%,4%{opacity:1} 30%{opacity:1} 36%,96%{opacity:0} 100%{opacity:1} }
+    @keyframes btsbC2 { 0%,30%{opacity:0} 36%,63%{opacity:1} 69%,100%{opacity:0} }
+    @keyframes btsbC3 { 0%,63%{opacity:0} 69%,96%{opacity:1} 100%{opacity:0} }
+    .btsb-d1 { animation: btsbD1 var(--btsb) ease-in-out infinite; }
+    .btsb-d2 { animation: btsbD2 var(--btsb) ease-in-out infinite; }
+    .btsb-d3 { animation: btsbD3 var(--btsb) ease-in-out infinite; }
+    @keyframes btsbD1 { 0%,4%{opacity:1;r:5} 33%{opacity:1;r:5} 40%,96%{opacity:.4;r:3.2} 100%{opacity:1;r:5} }
+    @keyframes btsbD2 { 0%,33%{opacity:.4;r:3.2} 40%,63%{opacity:1;r:5} 70%,100%{opacity:.4;r:3.2} }
+    @keyframes btsbD3 { 0%,63%{opacity:.4;r:3.2} 70%,96%{opacity:1;r:5} 100%{opacity:.4;r:3.2} }
+    .btsb-card { transform-box: fill-box; transform-origin: center; animation: btsbBob var(--btsb) ease-in-out infinite; }
+    @keyframes btsbBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+    @media (prefers-reduced-motion: reduce) {
+      .btsb-c1{opacity:1} .btsb-c2,.btsb-c3{opacity:0}
+      .btsb-d1{opacity:1;r:5} .btsb-d2,.btsb-d3{opacity:.4;r:3.2}
+      .btsb-card{animation:none}
+      * { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#btsbTile)">
+    <rect x="0" y="0" width="256" height="256" fill="url(#btsbBg)"/>
+    <circle cx="60" cy="54" r="92" fill="url(#btsbGlow)" opacity="0.12"/>
+
+    <!-- big watermark quote -->
+    <path d="M40 176 q0 26 26 34 l3 -11 q-13 -5 -13 -17 q11 1 11 -13 q0 -12 -13 -12 q-14 0 -14 15 z" fill="#ffffff" opacity="0.14"/>
+    <path d="M78 176 q0 26 26 34 l3 -11 q-13 -5 -13 -17 q11 1 11 -13 q0 -12 -13 -12 q-14 0 -14 15 z" fill="#ffffff" opacity="0.14"/>
+
+    <!-- side coverflow ghost cards -->
+    <rect x="26" y="86" width="30" height="96" rx="16" fill="#ffffff" opacity="0.12"/>
+    <rect x="200" y="86" width="30" height="96" rx="16" fill="#ffffff" opacity="0.12"/>
+
+    <g class="btsb-card">
+      <!-- glass card -->
+      <rect x="60" y="66" width="136" height="128" rx="26" fill="#ffffff" opacity="0.20"/>
+      <rect x="60" y="66" width="136" height="128" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5"/>
+
+      <!-- crossfading testimonials -->
+      <g class="btsb-c1">
+        <circle cx="128" cy="102" r="21" fill="url(#btsbA1)"/>
+        <circle cx="128" cy="95" r="7.5" fill="#ffffff"/>
+        <path d="M114 118 q14 -14 28 0 z" fill="#ffffff"/>
+      </g>
+      <g class="btsb-c2">
+        <circle cx="128" cy="102" r="21" fill="url(#btsbA2)"/>
+        <circle cx="128" cy="95" r="7.5" fill="#ffffff"/>
+        <path d="M114 118 q14 -14 28 0 z" fill="#ffffff"/>
+      </g>
+      <g class="btsb-c3">
+        <circle cx="128" cy="102" r="21" fill="url(#btsbA3)"/>
+        <circle cx="128" cy="95" r="7.5" fill="#ffffff"/>
+        <path d="M114 118 q14 -14 28 0 z" fill="#ffffff"/>
+      </g>
+
+      <!-- stars -->
+      <g transform="translate(0,144)">
+        <path transform="translate(92,0) scale(0.8)" d="M0,-9 L2.6,-3.6 L8.6,-2.8 L4.3,1.4 L5.3,7.3 L0,4.5 L-5.3,7.3 L-4.3,1.4 L-8.6,-2.8 L-2.6,-3.6 Z" fill="url(#btsbGold)"/>
+        <path transform="translate(110,0) scale(0.8)" d="M0,-9 L2.6,-3.6 L8.6,-2.8 L4.3,1.4 L5.3,7.3 L0,4.5 L-5.3,7.3 L-4.3,1.4 L-8.6,-2.8 L-2.6,-3.6 Z" fill="url(#btsbGold)"/>
+        <path transform="translate(128,0) scale(0.8)" d="M0,-9 L2.6,-3.6 L8.6,-2.8 L4.3,1.4 L5.3,7.3 L0,4.5 L-5.3,7.3 L-4.3,1.4 L-8.6,-2.8 L-2.6,-3.6 Z" fill="url(#btsbGold)"/>
+        <path transform="translate(146,0) scale(0.8)" d="M0,-9 L2.6,-3.6 L8.6,-2.8 L4.3,1.4 L5.3,7.3 L0,4.5 L-5.3,7.3 L-4.3,1.4 L-8.6,-2.8 L-2.6,-3.6 Z" fill="url(#btsbGold)"/>
+        <path transform="translate(164,0) scale(0.8)" d="M0,-9 L2.6,-3.6 L8.6,-2.8 L4.3,1.4 L5.3,7.3 L0,4.5 L-5.3,7.3 L-4.3,1.4 L-8.6,-2.8 L-2.6,-3.6 Z" fill="url(#btsbGold)"/>
+      </g>
+
+      <!-- quote line -->
+      <rect x="86" y="160" width="84" height="7" rx="3.5" fill="#ffffff" opacity="0.75"/>
+    </g>
+
+    <!-- pager dots -->
+    <circle class="btsb-d1" cx="116" cy="216" r="5" fill="#ffffff"/>
+    <circle class="btsb-d2" cx="130" cy="216" r="3.2" fill="#ffffff"/>
+    <circle class="btsb-d3" cx="144" cy="216" r="3.2" fill="#ffffff"/>
+  </g>
+</svg>

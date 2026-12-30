@@ -1,0 +1,187 @@
+.spt-main-class .csf-active {
+  color: #222222 !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 0 0 var(--btstm-primary, #0b81ee) inset;
+}
+.spt-main-class .csf-active:focus {
+  color: #222222 !important;
+  background: #ffffff !important;
+  box-shadow: 0 3px 0 0 var(--btstm-primary, #0b81ee) inset;
+}
+.spt-main-class .csf-header-inner h1 {
+  color: #444;
+  font-size: 22px;
+  font-weight: 600;
+}
+.spt-main-class .csf-sticky .csf-header-inner {
+  z-index: 20;
+}
+.spt-main-class .csf-metabox .csf-nav {
+  position: inherit;
+  float: none;
+  width: 100%;
+  background: #f1f1f1;
+}
+.spt-main-class .csf-metabox .csf-nav ul li {
+  display: inline-block;
+}
+.spt-main-class .csf-nav ul li a {
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.spt-main-class .csf-metabox .csf-content {
+  margin-left: 0;
+}
+.spt-main-class .csf-metabox {
+  margin: -6px -12px -12px -12px;
+}
+.spt-main-class .csf-metabox .csf-nav ul li a {
+  background-color: var(--btstm-primary, #0b81ee);
+  font-size: 14px;
+  padding: 15px 15px;
+  line-height: 1.4;
+  color: #fff;
+  border-right: 1px solid #e2e2e1;
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+.spt-main-class .csf-nav ul li .csf-section-active:after {
+  display: none;
+}
+.spt-main-class .csf-metabox .csf-nav ul li .csf-section-active {
+  color: #444;
+  background-color: #fff;
+  box-shadow: 0 3px 0 0 var(--btstm-primary, #0b81ee) inset;
+}
+.spt-main-class .csf-metabox .csf-nav ul li .csf-section-active .fa {
+  color: var(--btstm-primary, #0b81ee);
+}
+.spt-main-class .csf-metabox .csf-nav-background {
+  display: none;
+}
+.spt-main-class.csf-theme-light .csf-container {
+  border: 1px solid #ccd0d4;
+}
+.spt-main-class.csf-theme-light .csf-header-inner {
+  border-bottom: 1px solid #ccd0d4;
+}
+.spt-main-class.csf-theme-light .csf-nav ul li a {
+  color: #464646;
+  background-color: #f5f5f5;
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 1px solid #ccd0d4 !important;
+  margin-bottom: 0;
+  padding: 15px 15px;
+}
+.spt-main-class.csf-theme-light .csf-nav ul li .csf-section-active {
+  box-shadow: 3px 0 0 0 var(--btstm-primary, #0b81ee) inset;
+  background-color: #fff;
+  color: var(--btstm-primary, #0b81ee);
+}
+.spt-main-class.csf-theme-light .csf-nav ul ul li a {
+  background-color: #f8fdff;
+  padding: 13px 15px 13px 24px;
+}
+.spt-main-class.csf-theme-light .csf-nav-background {
+  border-right: 1px solid #ccd0d4;
+}
+.spt-main-class .csf-field-spacing .csf--input {
+  margin-right: 10px;
+  margin-bottom: 7px;
+}
+.spt-main-class .csf-field-spacing .csf--input select {
+  line-height: 26px;
+}
+.spt-main-class .csf-field-spacing .csf--input input {
+  line-height: 30px;
+  float: left;
+  padding: 0;
+  border-radius: 0;
+}
+.spt-main-class .csf-field-spacing .csf--label {
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 30px;
+  vertical-align: top;
+  text-align: center;
+  color: #555;
+  border: 1px solid #ddd;
+  background-color: #eee;
+  padding: 0 6px;
+  min-height: 30px;
+}
+.spt-main-class .csf-field-spacing .csf--label-icon {
+  min-width: 20px;
+  border-radius: 2px 0 0 2px;
+}
+.spt-main-class .csf-field-spacing .csf--label-unit {
+  color: #999;
+  border-radius: 0 2px 2px 0;
+}
+
+.spt-main-class .csf-field-text input {
+  width: 340px;
+  max-width: 100%;
+}
+
+.spt-main-class .control-section .csf-field .csf-title {
+  margin-bottom: 10px;
+}
+.spt-main-class .control-section .csf-field .csf-title h4 {
+  font-size: 14px;
+}
+
+.spt-main-class .control-section .csf-field-spacing select {
+  width: auto;
+}
+.spt-main-class .csf-text-desc,
+.spt-main-class .csf-text-subtitle {
+  font-style: italic;
+}
+@media only screen and (max-width: 1200px) {
+  .spt-main-class .csf-metabox .csf-field .csf-title {
+    float: none;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .spt-main-class .csf-metabox .csf-field .csf-fieldset {
+    margin-left: 0;
+  }
+}
+@media only screen and (max-width: 782px) {
+  .spt-main-class .csf-header-inner {
+    text-align: center;
+  }
+  .spt-main-class .csf-header-inner h1 {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+.spt-main-class .csf-header-left,
+.spt-main-class .csf-header-right {
+    width: 100%;
+  }
+
+.spt-main-class .csf-expand-all,
+.spt-main-class .csf-nav,
+.spt-main-class .csf-nav-background {
+    display: none !important;
+  }
+  .spt-main-class .csf-content {
+    margin-left: 0;
+  }
+  .spt-main-class .csf-section,
+  .spt-main-class .csf-section-title {
+    display: block !important;
+  }
+  .spt-main-class .csf-field .csf-title {
+    float: none;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+  .spt-main-class .csf-field .csf-fieldset {
+    margin-left: 0;
+  }
+
+}

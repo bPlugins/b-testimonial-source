@@ -1,0 +1,1682 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Testimonial – Build Trust with Rotating Customer Stories 1.5.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonial\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30T08:34:33+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: b-testimonial\n"
+
+#. Plugin Name of the plugin
+#: init.php
+msgid "Testimonial – Build Trust with Rotating Customer Stories"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: init.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#. Description of the plugin
+#: init.php
+msgid "Collect and show customer testimonials with a block or a shortcode. Slider, grid, masonry or list, a submission form, star ratings and review markup."
+msgstr ""
+
+#. Author of the plugin
+#: init.php
+msgid "bPlugins"
+msgstr ""
+
+#: assets_cpt.php:42
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: assets_cpt.php:70
+msgid "Desktop"
+msgstr ""
+
+#: assets_cpt.php:71
+msgid "Laptop"
+msgstr ""
+
+#: assets_cpt.php:72
+msgid "Tablet"
+msgstr ""
+
+#: assets_cpt.php:73
+msgid "Mobile"
+msgstr ""
+
+#: assets_cpt.php:75
+msgid "Click to copy"
+msgstr ""
+
+#: assets_cpt.php:76
+msgid "Copied"
+msgstr ""
+
+#: assets_cpt.php:98
+#: inc/Integrations/Elementor/SliderWidget.php:45
+msgid "Testimonials"
+msgstr ""
+
+#: assets_cpt.php:99
+msgid "Previous testimonial"
+msgstr ""
+
+#: assets_cpt.php:100
+msgid "Next testimonial"
+msgstr ""
+
+#. translators: %d: number of the testimonial.
+#: assets_cpt.php:102
+msgid "Go to testimonial %d"
+msgstr ""
+
+#: assets_cpt.php:144
+msgctxt "Post type general name"
+msgid "Testimonial"
+msgstr ""
+
+#: assets_cpt.php:145
+msgctxt "Post type singular name"
+msgid "Testimonial"
+msgstr ""
+
+#: assets_cpt.php:146
+msgctxt "Admin Menu text"
+msgid "Testimonial"
+msgstr ""
+
+#: assets_cpt.php:147
+msgctxt "Add New on Toolbar"
+msgid "Testimonial"
+msgstr ""
+
+#: assets_cpt.php:148
+msgid "Add New"
+msgstr ""
+
+#: assets_cpt.php:149
+#: src/block/testimonial/settings.js:126
+msgid "Add New Testimonial"
+msgstr ""
+
+#: assets_cpt.php:150
+msgid "New Testimonial"
+msgstr ""
+
+#: assets_cpt.php:151
+msgid "Edit Testimonial"
+msgstr ""
+
+#: assets_cpt.php:152
+msgid "View Testimonial"
+msgstr ""
+
+#: assets_cpt.php:153
+msgid "All Testimonials"
+msgstr ""
+
+#: assets_cpt.php:154
+msgid "Search Testimonials"
+msgstr ""
+
+#: assets_cpt.php:155
+msgid "Parent Testimonial:"
+msgstr ""
+
+#: assets_cpt.php:156
+msgid "No Testimonial found."
+msgstr ""
+
+#: assets_cpt.php:157
+msgid "No Testimonial found in Trash."
+msgstr ""
+
+#: assets_cpt.php:158
+msgctxt "Overrides the “Featured Image” phrase for this post type. Added in 4.3"
+msgid "Testimonial Cover Image"
+msgstr ""
+
+#: assets_cpt.php:159
+#: inc/PostType/btsshortcode.php:61
+msgctxt "Overrides the “Set featured image” phrase for this post type. Added in 4.3"
+msgid "Set cover image"
+msgstr ""
+
+#: assets_cpt.php:160
+#: inc/PostType/btsshortcode.php:62
+msgctxt "Overrides the “Remove featured image” phrase for this post type. Added in 4.3"
+msgid "Remove cover image"
+msgstr ""
+
+#: assets_cpt.php:161
+#: inc/PostType/btsshortcode.php:63
+msgctxt "Overrides the “Use as featured image” phrase for this post type. Added in 4.3"
+msgid "Use as cover image"
+msgstr ""
+
+#: assets_cpt.php:162
+msgctxt "The post type archive label used in nav menus. Default “Post Archives”. Added in 4.4"
+msgid "Testimonial archives"
+msgstr ""
+
+#: assets_cpt.php:163
+msgctxt "Overrides the “Insert into post”/”Insert into page” phrase (used when inserting media into a post). Added in 4.4"
+msgid "Insert into Testimonial"
+msgstr ""
+
+#: assets_cpt.php:164
+msgctxt "Overrides the “Uploaded to this post”/”Uploaded to this page” phrase (used when viewing media attached to a post). Added in 4.4"
+msgid "Uploaded to this Testimonial"
+msgstr ""
+
+#: assets_cpt.php:165
+msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default “Filter posts list”/”Filter pages list”. Added in 4.4"
+msgid "Filter Testimonial list"
+msgstr ""
+
+#: assets_cpt.php:166
+msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default “Posts list navigation”/”Pages list navigation”. Added in 4.4"
+msgid "Testimonial list navigation"
+msgstr ""
+
+#: assets_cpt.php:167
+msgctxt "Screen reader text for the items list heading on the post type listing screen. Default “Posts list”/”Pages list”. Added in 4.4"
+msgid "Testimonial list"
+msgstr ""
+
+#: assets_cpt.php:177
+msgid "Customer testimonials."
+msgstr ""
+
+#: assets_cpt.php:198
+#: inc/metabox-free.php:375
+msgid "Category"
+msgstr ""
+
+#: inc/Admin/Dashboard.php:52
+msgid "Testimonial Dashboard"
+msgstr ""
+
+#: inc/Admin/Dashboard.php:53
+msgid "Demo & Help"
+msgstr ""
+
+#: inc/Admin/Dashboard.php:115
+msgid "Invalid nonce."
+msgstr ""
+
+#: inc/Admin/Dashboard.php:119
+msgid "You are not allowed to change this setting."
+msgstr ""
+
+#: inc/Admin/Dashboard.php:131
+msgid "Data deletion enabled. Uninstalling will remove your testimonials."
+msgstr ""
+
+#: inc/Admin/Dashboard.php:132
+msgid "Your data will be kept if the plugin is uninstalled."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:96
+#: inc/Admin/ImportExport.php:97
+msgid "Import / Export"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:178
+msgid "Row has neither a name nor any review text."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:319
+msgid "You are not allowed to export testimonials."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:363
+msgid "The file is empty."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:405
+msgid "No \"name\" or \"content\" column found. The first row must be a header row."
+msgstr ""
+
+#. translators: 1: line number, 2: reason.
+#: inc/Admin/ImportExport.php:437
+msgid "Line %1$d skipped: %2$s"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:451
+#: inc/Admin/ImportExport.php:596
+msgid "You are not allowed to import testimonials."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:457
+msgid "No file was uploaded."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:466
+msgid "That file is not a CSV."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:501
+msgid "Unknown source plugin."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:648
+msgid "Import / Export Testimonials"
+msgstr ""
+
+#. translators: 1: number imported, 2: number skipped.
+#: inc/Admin/ImportExport.php:656
+msgid "Imported %1$s testimonials. Skipped %2$s."
+msgstr ""
+
+#. translators: %s: number already migrated.
+#: inc/Admin/ImportExport.php:666
+msgid "%s was brought over by an earlier migration and was left alone."
+msgid_plural "%s were brought over by an earlier migration and were left alone."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Admin/ImportExport.php:680
+msgid "Export"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:682
+msgid "Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:686
+msgid "Download CSV"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:692
+msgid "Import from CSV"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:695
+msgid "The first row must be a header row. Recognised columns:"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:698
+msgid "Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:703
+msgid "Import"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:709
+msgid "Move from another plugin"
+msgstr ""
+
+#: inc/Admin/ImportExport.php:712
+msgid "No testimonials from Strong Testimonials or Real Testimonials were found on this site."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:714
+msgid "Nothing is changed or deleted in the other plugin - this only makes copies."
+msgstr ""
+
+#. translators: 1: plugin name, 2: number of testimonials.
+#: inc/Admin/ImportExport.php:724
+msgid "Import %1$s testimonials from %2$s"
+msgstr ""
+
+#: inc/Admin/Reorder.php:100
+msgid "Drag a row to reorder. The order is used by sliders set to \"Custom order\"."
+msgstr ""
+
+#: inc/Admin/Reorder.php:101
+#: inc/Admin/Reorder.php:169
+msgid "Order saved."
+msgstr ""
+
+#: inc/Admin/Reorder.php:102
+msgid "The new order could not be saved."
+msgstr ""
+
+#: inc/Admin/Reorder.php:103
+msgid "Reorder this testimonial"
+msgstr ""
+
+#: inc/Admin/Reorder.php:119
+msgid "You are not allowed to reorder testimonials."
+msgstr ""
+
+#: inc/Admin/Reorder.php:126
+msgid "Nothing to save."
+msgstr ""
+
+#: inc/filter.php:94
+#: inc/metabox-free.php:349
+#: inc/metabox-free.php:376
+msgid "All"
+msgstr ""
+
+#: inc/filter.php:99
+msgid "Filter testimonials by category"
+msgstr ""
+
+#: inc/Integrations/Elementor.php:52
+#: src/admin/utils/data.js:18
+msgid "Testimonial"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:25
+msgid "Testimonial Form"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:43
+msgid "Form"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:49
+msgid "Heading"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:58
+msgid "Button label"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:60
+#: inc/submission.php:435
+msgid "Submit testimonial"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:67
+msgid "Ask for a rating"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:77
+msgid "Logged-in visitors only"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:87
+msgid "File submissions under"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:91
+msgid "Categories to apply to every submission from this form."
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:98
+msgid "Publish automatically from"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:102
+msgid "Never - always review first"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:103
+msgid "5 stars"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:104
+msgid "4 stars and up"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:106
+msgid "Anything below the threshold still waits for approval."
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:113
+msgid "Thank-you message"
+msgstr ""
+
+#: inc/Integrations/Elementor/FormWidget.php:115
+#: inc/submission.php:427
+msgid "Thank you. Your testimonial has been sent for review."
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:25
+#: inc/Integrations/Elementor/RatingWidget.php:43
+msgid "Rating Summary"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:49
+#: inc/metabox-free.php:296
+#: src/block/testimonial/settings.js:129
+msgid "Layout"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:53
+msgid "Inline"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:54
+msgid "Stacked"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:55
+msgid "Breakdown bars"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:63
+#: inc/metabox-free.php:549
+#: inc/metabox-free.php:572
+msgid "Show"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:68
+msgid "Stars"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:69
+msgid "Average"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:70
+msgid "Review count"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:78
+msgid "Only these categories"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:82
+msgid "Leave empty to average every testimonial."
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:89
+msgid "Custom sentence"
+msgstr ""
+
+#. translators: Example sentence shown as is. %1$s: average rating, %2$s: rating scale, %3$s: number of reviews. Keep the placeholders.
+#: inc/Integrations/Elementor/RatingWidget.php:92
+msgid "Rated %1$s out of %2$s by %3$s customers"
+msgstr ""
+
+#. translators: Help text shown as is. Keep the placeholders %1$s, %2$s and %3$s.
+#: inc/Integrations/Elementor/RatingWidget.php:94
+msgid "%1$s is the average, %2$s the scale, %3$s the number of reviews."
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:101
+msgid "Rich-result markup"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:104
+msgid "Turn off if another plugin already outputs review markup on this page."
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:105
+#: inc/metabox-free.php:472
+#: src/block/testimonial/settings.js:192
+#: src/block/testimonial/settings.js:240
+#: src/block/testimonial/settings.js:266
+msgid "On"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:106
+#: inc/metabox-free.php:473
+#: src/block/testimonial/settings.js:195
+#: src/block/testimonial/settings.js:243
+#: src/block/testimonial/settings.js:269
+msgid "Off"
+msgstr ""
+
+#: inc/Integrations/Elementor/RatingWidget.php:133
+msgid "No rated testimonials match these settings yet."
+msgstr ""
+
+#: inc/Integrations/Elementor/SliderWidget.php:25
+msgid "Testimonial Slider"
+msgstr ""
+
+#. translators: %s: link to the shortcode screen.
+#: inc/Integrations/Elementor/SliderWidget.php:59
+msgid "No testimonial designs yet. <a href=\"%s\" target=\"_blank\">Create one first</a>, then choose it here."
+msgstr ""
+
+#: inc/Integrations/Elementor/SliderWidget.php:69
+msgid "Design"
+msgstr ""
+
+#: inc/Integrations/Elementor/SliderWidget.php:87
+msgid "Choose a testimonial design in the panel on the left."
+msgstr ""
+
+#: inc/metabox-free.php:154
+#: inc/metabox-free.php:161
+#: inc/metabox-free.php:168
+#: inc/metabox-free.php:176
+#: inc/metabox-free.php:184
+#: inc/metabox-free.php:193
+msgid "Name Color"
+msgstr ""
+
+#: inc/metabox-free.php:155
+#: inc/metabox-free.php:162
+#: inc/metabox-free.php:169
+#: inc/metabox-free.php:177
+#: inc/metabox-free.php:185
+#: inc/metabox-free.php:194
+msgid "Designation Color"
+msgstr ""
+
+#: inc/metabox-free.php:156
+#: inc/metabox-free.php:163
+#: inc/metabox-free.php:170
+#: inc/metabox-free.php:178
+#: inc/metabox-free.php:186
+#: inc/metabox-free.php:195
+msgid "Content Color"
+msgstr ""
+
+#: inc/metabox-free.php:157
+#: inc/metabox-free.php:164
+#: inc/metabox-free.php:171
+msgid "Item Background Color"
+msgstr ""
+
+#: inc/metabox-free.php:158
+#: inc/metabox-free.php:165
+#: inc/metabox-free.php:173
+#: inc/metabox-free.php:179
+#: inc/metabox-free.php:187
+#: inc/metabox-free.php:196
+msgid "Read More Text Color"
+msgstr ""
+
+#: inc/metabox-free.php:172
+msgid "Item Top Box Background Color"
+msgstr ""
+
+#: inc/metabox-free.php:180
+msgid "Border Bottom Color"
+msgstr ""
+
+#: inc/metabox-free.php:181
+msgid "Box Shadow Color"
+msgstr ""
+
+#: inc/metabox-free.php:188
+msgid "Image Border Color"
+msgstr ""
+
+#: inc/metabox-free.php:189
+msgid "Testimonial Border Color"
+msgstr ""
+
+#: inc/metabox-free.php:190
+msgid "Quote Color"
+msgstr ""
+
+#: inc/metabox-free.php:197
+msgid "Testimonial Background"
+msgstr ""
+
+#: inc/metabox-free.php:228
+msgid "Options"
+msgstr ""
+
+#: inc/metabox-free.php:239
+msgid "Person Image"
+msgstr ""
+
+#: inc/metabox-free.php:240
+msgid "image"
+msgstr ""
+
+#: inc/metabox-free.php:241
+msgid "Add Image"
+msgstr ""
+
+#: inc/metabox-free.php:247
+#: inc/metabox-free.php:248
+msgid "Name"
+msgstr ""
+
+#: inc/metabox-free.php:253
+#: inc/metabox-free.php:254
+msgid "Designation"
+msgstr ""
+
+#: inc/metabox-free.php:259
+#: inc/submission.php:56
+msgid "Rating"
+msgstr ""
+
+#: inc/metabox-free.php:272
+#: inc/metabox-free.php:273
+msgid "Feedback Content"
+msgstr ""
+
+#: inc/metabox-free.php:290
+#: src/block/testimonial/settings.js:83
+msgid "General"
+msgstr ""
+
+#: inc/metabox-free.php:297
+msgid "Slider rotates the testimonials; the other three show them all at once and do not load the slider script."
+msgstr ""
+
+#: inc/metabox-free.php:299
+#: src/admin/utils/data.js:52
+#: src/block/testimonial/settings.js:140
+msgid "Slider"
+msgstr ""
+
+#: inc/metabox-free.php:300
+#: src/block/testimonial/settings.js:141
+msgid "Grid"
+msgstr ""
+
+#: inc/metabox-free.php:301
+#: src/block/testimonial/settings.js:142
+msgid "Masonry"
+msgstr ""
+
+#: inc/metabox-free.php:302
+#: src/block/testimonial/settings.js:143
+msgid "List"
+msgstr ""
+
+#: inc/metabox-free.php:309
+#: src/block/testimonial/settings.js:147
+msgid "Select Template"
+msgstr ""
+
+#: inc/metabox-free.php:311
+msgid "Select a Template which you like"
+msgstr ""
+
+#: inc/metabox-free.php:313
+msgid "Design 1"
+msgstr ""
+
+#: inc/metabox-free.php:314
+msgid "Design 2"
+msgstr ""
+
+#: inc/metabox-free.php:315
+msgid "Design 3"
+msgstr ""
+
+#: inc/metabox-free.php:316
+msgid "Design 4"
+msgstr ""
+
+#: inc/metabox-free.php:317
+msgid "Design 5"
+msgstr ""
+
+#: inc/metabox-free.php:318
+msgid "Design 6"
+msgstr ""
+
+#: inc/metabox-free.php:319
+msgid "Design 7"
+msgstr ""
+
+#: inc/metabox-free.php:320
+msgid "Design 8"
+msgstr ""
+
+#: inc/metabox-free.php:321
+msgid "Design 9"
+msgstr ""
+
+#: inc/metabox-free.php:322
+msgid "Design 10"
+msgstr ""
+
+#: inc/metabox-free.php:323
+msgid "Design 11"
+msgstr ""
+
+#: inc/metabox-free.php:324
+msgid "Design 12"
+msgstr ""
+
+#: inc/metabox-free.php:325
+msgid "Design 13"
+msgstr ""
+
+#: inc/metabox-free.php:326
+msgid "Design 14"
+msgstr ""
+
+#: inc/metabox-free.php:327
+msgid "Design 15"
+msgstr ""
+
+#: inc/metabox-free.php:328
+msgid "Design 16"
+msgstr ""
+
+#: inc/metabox-free.php:329
+msgid "Design 17"
+msgstr ""
+
+#: inc/metabox-free.php:330
+msgid "Design 18"
+msgstr ""
+
+#: inc/metabox-free.php:331
+msgid "Design 19"
+msgstr ""
+
+#: inc/metabox-free.php:332
+msgid "Design 20"
+msgstr ""
+
+#: inc/metabox-free.php:333
+msgid "Design 21"
+msgstr ""
+
+#: inc/metabox-free.php:339
+msgid "Category Filter"
+msgstr ""
+
+#: inc/metabox-free.php:340
+msgid "Show buttons above the testimonials so visitors can filter by category. Needs at least two categories in the result."
+msgstr ""
+
+#: inc/metabox-free.php:341
+#: inc/metabox-free.php:513
+#: inc/metabox-free.php:522
+#: inc/metabox-free.php:531
+#: inc/metabox-free.php:583
+#: inc/metabox-free.php:638
+#: inc/metabox-free.php:646
+#: inc/metabox-free.php:654
+#: inc/metabox-free.php:662
+#: inc/metabox-free.php:671
+msgid "Yes"
+msgstr ""
+
+#: inc/metabox-free.php:342
+#: inc/metabox-free.php:514
+#: inc/metabox-free.php:523
+#: inc/metabox-free.php:532
+#: inc/metabox-free.php:584
+#: inc/metabox-free.php:639
+#: inc/metabox-free.php:647
+#: inc/metabox-free.php:655
+#: inc/metabox-free.php:663
+#: inc/metabox-free.php:672
+msgid "No"
+msgstr ""
+
+#: inc/metabox-free.php:348
+msgid "Filter \"All\" Label"
+msgstr ""
+
+#: inc/metabox-free.php:355
+msgid "Responsive Columns"
+msgstr ""
+
+#: inc/metabox-free.php:356
+msgid "Set number of columns for different devices to get a responsive view"
+msgstr ""
+
+#: inc/metabox-free.php:372
+#: inc/metabox-free.php:392
+msgid "Select Testimonials"
+msgstr ""
+
+#: inc/metabox-free.php:374
+msgid "Manually"
+msgstr ""
+
+#: inc/metabox-free.php:383
+msgid "Select Testimonials Manually"
+msgstr ""
+
+#: inc/metabox-free.php:397
+msgid "Select Testimonials Category"
+msgstr ""
+
+#: inc/metabox-free.php:403
+msgid "Select Category"
+msgstr ""
+
+#: inc/metabox-free.php:410
+msgid "Character Show Limit"
+msgstr ""
+
+#: inc/metabox-free.php:411
+msgid "Set how many characters of the review to show"
+msgstr ""
+
+#: inc/metabox-free.php:413
+msgid "number like 200,300, 400 or any numeric value"
+msgstr ""
+
+#: inc/metabox-free.php:418
+msgid "Limit"
+msgstr ""
+
+#: inc/metabox-free.php:419
+msgid "set -1 to show all testimonial"
+msgstr ""
+
+#: inc/metabox-free.php:420
+msgid "Limit number of testimonial to show"
+msgstr ""
+
+#: inc/metabox-free.php:426
+msgid "Order By"
+msgstr ""
+
+#: inc/metabox-free.php:427
+msgid "select order by option"
+msgstr ""
+
+#: inc/metabox-free.php:429
+msgid "Custom order (drag and drop)"
+msgstr ""
+
+#: inc/metabox-free.php:431
+#: inc/PostType/btsshortcode.php:113
+msgid "Date"
+msgstr ""
+
+#: inc/metabox-free.php:432
+msgid "Title"
+msgstr ""
+
+#: inc/metabox-free.php:433
+msgid "Modified"
+msgstr ""
+
+#: inc/metabox-free.php:434
+msgid "Random Order"
+msgstr ""
+
+#: inc/metabox-free.php:441
+msgid "Order Type"
+msgstr ""
+
+#: inc/metabox-free.php:443
+msgid "Descending"
+msgstr ""
+
+#: inc/metabox-free.php:444
+msgid "Ascending"
+msgstr ""
+
+#: inc/metabox-free.php:451
+msgid "Read More Text"
+msgstr ""
+
+#: inc/metabox-free.php:452
+#: inc/shortcode-free.php:324
+msgid "Read More"
+msgstr ""
+
+#: inc/metabox-free.php:457
+msgid "Read Less Text"
+msgstr ""
+
+#: inc/metabox-free.php:458
+#: inc/shortcode-free.php:325
+msgid "Read Less"
+msgstr ""
+
+#: inc/metabox-free.php:464
+#: src/block/testimonial/settings.js:88
+#: src/block/testimonial/settings.js:166
+msgid "Slider Settings"
+msgstr ""
+
+#: inc/metabox-free.php:470
+msgid "Autoplay"
+msgstr ""
+
+#: inc/metabox-free.php:474
+msgid "Off on Mobile"
+msgstr ""
+
+#: inc/metabox-free.php:482
+msgid "Autoplay Speed"
+msgstr ""
+
+#: inc/metabox-free.php:483
+msgid "Set the autoplay speed in milliseconds"
+msgstr ""
+
+#: inc/metabox-free.php:490
+#: src/block/testimonial/settings.js:209
+msgid "Pagination Speed"
+msgstr ""
+
+#: inc/metabox-free.php:491
+msgid "Set Pagination Speed in millisecond"
+msgstr ""
+
+#: inc/metabox-free.php:498
+#: src/block/testimonial/settings.js:214
+msgid "Margin Right"
+msgstr ""
+
+#: inc/metabox-free.php:499
+msgid "Space after every Testimonial"
+msgstr ""
+
+#: inc/metabox-free.php:512
+#: src/block/testimonial/settings.js:219
+msgid "Loop"
+msgstr ""
+
+#: inc/metabox-free.php:521
+msgid "Mouse Drag"
+msgstr ""
+
+#: inc/metabox-free.php:530
+msgid "Touch Drag"
+msgstr ""
+
+#: inc/metabox-free.php:539
+#: src/block/testimonial/settings.js:232
+msgid "Start Position"
+msgstr ""
+
+#: inc/metabox-free.php:540
+msgid "Set Start Position"
+msgstr ""
+
+#: inc/metabox-free.php:547
+#: src/block/testimonial/settings.js:236
+msgid "Navigation"
+msgstr ""
+
+#: inc/metabox-free.php:550
+#: inc/metabox-free.php:573
+msgid "Hide"
+msgstr ""
+
+#: inc/metabox-free.php:551
+#: inc/metabox-free.php:574
+msgid "Hide On Mobile"
+msgstr ""
+
+#: inc/metabox-free.php:559
+#: src/block/testimonial/settings.js:251
+msgid "Navigation Position"
+msgstr ""
+
+#: inc/metabox-free.php:561
+#: src/block/components/BSpacer.js:89
+#: src/block/components/BSpacer.js:185
+#: src/block/testimonial/settings.js:258
+msgid "Bottom"
+msgstr ""
+
+#: inc/metabox-free.php:562
+#: src/block/testimonial/settings.js:255
+msgid "Middle"
+msgstr ""
+
+#: inc/metabox-free.php:570
+#: src/block/testimonial/settings.js:262
+msgid "Pagination"
+msgstr ""
+
+#: inc/metabox-free.php:582
+#: src/block/testimonial/settings.js:277
+msgid "Auto Play pause on mouse hover"
+msgstr ""
+
+#: inc/metabox-free.php:592
+#: src/block/testimonial/settings.js:93
+#: src/block/testimonial/settings.js:289
+msgid "Style"
+msgstr ""
+
+#: inc/metabox-free.php:598
+msgid "Navigation Color"
+msgstr ""
+
+#: inc/metabox-free.php:600
+msgid "Color"
+msgstr ""
+
+#: inc/metabox-free.php:601
+msgid "Hover Color"
+msgstr ""
+
+#: inc/metabox-free.php:602
+msgid "Background"
+msgstr ""
+
+#: inc/metabox-free.php:603
+msgid "Hover Background"
+msgstr ""
+
+#: inc/metabox-free.php:615
+msgid "Navigation Font Size"
+msgstr ""
+
+#: inc/metabox-free.php:622
+msgid "Testimonial Container Padding"
+msgstr ""
+
+#: inc/metabox-free.php:630
+msgid "Display Settings"
+msgstr ""
+
+#: inc/metabox-free.php:636
+msgid "Show Picture"
+msgstr ""
+
+#: inc/metabox-free.php:644
+msgid "Show Name"
+msgstr ""
+
+#: inc/metabox-free.php:652
+msgid "Show Designation"
+msgstr ""
+
+#: inc/metabox-free.php:660
+msgid "Show Content"
+msgstr ""
+
+#: inc/metabox-free.php:668
+msgid "Show Rating"
+msgstr ""
+
+#: inc/metabox-free.php:669
+msgid "Designs 9, 10 and 11 have no star rating."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:46
+msgctxt "Post type general name"
+msgid "Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:47
+msgctxt "Post type singular name"
+msgid "Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:48
+msgctxt "Admin Menu text"
+msgid "Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:49
+msgctxt "Add New on Toolbar"
+msgid "Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:50
+#: inc/PostType/btsshortcode.php:51
+msgid "Generate New Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:52
+msgid "New Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:53
+msgid "Edit Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:54
+msgid "View Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:55
+msgid "Shortcode Generator"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:56
+msgid "Search Shortcodes"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:57
+msgid "Parent Shortcode:"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:58
+msgid "No Shortcode found."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:59
+msgid "No Shortcode found in Trash."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:60
+msgctxt "Overrides the “Featured Image” phrase for this post type. Added in 4.3"
+msgid "Shortcode Cover Image"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:64
+msgctxt "The post type archive label used in nav menus. Default “Post Archives”. Added in 4.4"
+msgid "Shortcode archives"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:65
+msgctxt "Overrides the “Insert into post”/”Insert into page” phrase (used when inserting media into a post). Added in 4.4"
+msgid "Insert into Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:66
+msgctxt "Overrides the “Uploaded to this post”/”Uploaded to this page” phrase (used when viewing media attached to a post). Added in 4.4"
+msgid "Uploaded to this Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:67
+msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default “Filter posts list”/”Filter pages list”. Added in 4.4"
+msgid "Filter Shortcode list"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:68
+msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default “Posts list navigation”/”Pages list navigation”. Added in 4.4"
+msgid "Shortcode list navigation"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:69
+msgctxt "Screen reader text for the items list heading on the post type listing screen. Default “Posts list”/”Pages list”. Added in 4.4"
+msgid "Shortcode list"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:78
+msgid "Saved testimonial shortcodes."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:112
+#: inc/PostType/btsshortcode.php:162
+#: src/admin/utils/data.js:87
+msgid "Shortcode"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:132
+msgid "Shortcode updated"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:153
+msgid "Use this testimonial slider"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:156
+msgid "Get support"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:163
+msgid "Paste this into any post, page or widget."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:170
+msgid "Template include"
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:171
+msgid "Or call it directly from a PHP template file."
+msgstr ""
+
+#: inc/PostType/btsshortcode.php:185
+msgid "Save"
+msgstr ""
+
+#. translators: %s: number of reviews.
+#: inc/rating-summary.php:194
+msgid "%s review"
+msgid_plural "%s reviews"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of stars.
+#: inc/rating-summary.php:241
+msgid "%s star"
+msgid_plural "%s stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/schema.php:57
+msgid "Anonymous"
+msgstr ""
+
+#: inc/schema.php:91
+msgid "Our service"
+msgstr ""
+
+#: inc/submission.php:36
+msgid "Your name"
+msgstr ""
+
+#: inc/submission.php:42
+msgid "Email"
+msgstr ""
+
+#: inc/submission.php:50
+msgid "Job title or company"
+msgstr ""
+
+#: inc/submission.php:61
+msgid "Your testimonial"
+msgstr ""
+
+#: inc/submission.php:93
+msgid "That email address does not look right."
+msgstr ""
+
+#. translators: 1: field label, 2: character limit.
+#: inc/submission.php:115
+msgid "%1$s must be %2$d characters or fewer."
+msgstr ""
+
+#. translators: 1: field label, 2: character minimum.
+#: inc/submission.php:118
+msgid "%1$s must be at least %2$d characters."
+msgstr ""
+
+#. translators: %s: field label.
+#: inc/submission.php:124
+msgid "%s is required."
+msgstr ""
+
+#. translators: %s: site name.
+#: inc/submission.php:323
+msgid "[%s] New testimonial awaiting review"
+msgstr ""
+
+#. translators: 1: submitter name, 2: rating, 3: review text, 4: edit link.
+#: inc/submission.php:329
+msgid ""
+"%1$s left a testimonial.\n"
+"\n"
+"Rating: %2$s\n"
+"\n"
+"%3$s\n"
+"\n"
+"Review and publish it here:\n"
+"%4$s"
+msgstr ""
+
+#: inc/submission.php:331
+msgid "not given"
+msgstr ""
+
+#: inc/submission.php:364
+msgid "Please log in to leave a testimonial."
+msgstr ""
+
+#: inc/submission.php:402
+msgid "This form expired. Please try again."
+msgstr ""
+
+#: inc/submission.php:408
+msgid "Your testimonial could not be submitted. Please try again."
+msgstr ""
+
+#: inc/submission.php:458
+msgid "Leave this field empty"
+msgstr ""
+
+#. translators: %d: number of stars.
+#: inc/submission.php:496
+msgid "%d star"
+msgid_plural "%d stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/submission.php:542
+msgid "Source"
+msgstr ""
+
+#: inc/submission.php:559
+msgid "Visitor"
+msgstr ""
+
+#: inc/submission.php:576
+msgid "Editor"
+msgstr ""
+
+#. translators: %s: link to the plugin review form.
+#: init.php:200
+msgid "If you like <strong>Testimonial</strong>, please <a href=\"%s\" target=\"_blank\">leave a review</a> on WordPress.org. It helps us a lot."
+msgstr ""
+
+#: src/admin/Components/App.js:18
+msgid "Welcome"
+msgstr ""
+
+#: src/admin/Components/App.js:19
+msgid "Settings"
+msgstr ""
+
+#: src/admin/utils/data.js:19
+msgid "Testimonial: Build trust with rotating customer stories"
+msgstr ""
+
+#: src/admin/utils/data.js:20
+msgid "Collect your customer stories in one place and show them anywhere, as a block, or as a shortcode in any post, page, widget or template."
+msgstr ""
+
+#: src/admin/utils/data.js:40
+msgid "Create a testimonial page"
+msgstr ""
+
+#: src/admin/utils/data.js:50
+msgid "Includes"
+msgstr ""
+
+#: src/admin/utils/data.js:53
+msgid "Carousel"
+msgstr ""
+
+#: src/admin/utils/data.js:54
+msgid "Star ratings"
+msgstr ""
+
+#: src/admin/utils/data.js:55
+msgid "Categories"
+msgstr ""
+
+#: src/admin/utils/data.js:56
+msgid "Rich snippets"
+msgstr ""
+
+#: src/admin/utils/data.js:57
+msgid "No jQuery"
+msgstr ""
+
+#: src/admin/utils/data.js:63
+msgid "Block editor"
+msgstr ""
+
+#: src/admin/utils/data.js:68
+msgid "Insert the block"
+msgstr ""
+
+#: src/admin/utils/data.js:69
+msgid "Click <strong>+</strong> in the editor and search for <strong>Testimonial</strong>."
+msgstr ""
+
+#: src/admin/utils/data.js:70
+msgid "Open the editor"
+msgstr ""
+
+#: src/admin/utils/data.js:74
+msgid "Pick a design"
+msgstr ""
+
+#: src/admin/utils/data.js:75
+msgid "Choose one of the ready-made designs in the block sidebar, then add your testimonials."
+msgstr ""
+
+#: src/admin/utils/data.js:79
+msgid "Style it"
+msgstr ""
+
+#: src/admin/utils/data.js:80
+msgid "Set colours, font sizes, columns, autoplay and navigation, all in the sidebar."
+msgstr ""
+
+#: src/admin/utils/data.js:82
+msgid "Publish"
+msgstr ""
+
+#: src/admin/utils/data.js:82
+msgid "Hit Publish and you are done."
+msgstr ""
+
+#: src/admin/utils/data.js:92
+msgid "Add your testimonials"
+msgstr ""
+
+#: src/admin/utils/data.js:93
+msgid "Go to <strong>Testimonial &rsaquo; Add New</strong> and enter the name, photo, rating and review."
+msgstr ""
+
+#: src/admin/utils/data.js:94
+msgid "Add a testimonial"
+msgstr ""
+
+#: src/admin/utils/data.js:98
+msgid "Generate a shortcode"
+msgstr ""
+
+#: src/admin/utils/data.js:99
+msgid "Open <strong>Shortcode Generator</strong>, pick a design and configure the slider."
+msgstr ""
+
+#: src/admin/utils/data.js:100
+msgid "Generate one"
+msgstr ""
+
+#: src/admin/utils/data.js:104
+msgid "Copy it"
+msgstr ""
+
+#: src/admin/utils/data.js:105
+msgid "Click the shortcode chip to copy <code>[b_testimonial id=…]</code> to your clipboard."
+msgstr ""
+
+#: src/admin/utils/data.js:109
+msgid "Paste it anywhere"
+msgstr ""
+
+#: src/admin/utils/data.js:110
+msgid "Any post, page, widget, template part or page builder will render it."
+msgstr ""
+
+#: src/admin/utils/data.js:121
+msgid "Sliders work on right-to-left sites, and the block shows real grid and masonry columns."
+msgstr ""
+
+#: src/admin/utils/data.js:122
+msgid "Blocks saved by 1.2.4 open in the editor without the invalid content message."
+msgstr ""
+
+#: src/admin/utils/data.js:123
+msgid "Draft and password protected shortcodes are hidden from visitors."
+msgstr ""
+
+#: src/admin/utils/data.js:124
+msgid "The testimonial form no longer ends on a page not found page."
+msgstr ""
+
+#: src/admin/utils/data.js:125
+msgid "The plugin loads nothing from other sites: photo, banner, fonts and icons ship with it."
+msgstr ""
+
+#: src/admin/utils/data.js:132
+msgid "Security: Backup, import and reset actions now require administrator permission; fixed a crash caused by custom rating sentences; hardened structured-data output; restricted REST access to internal post types; removed unused code."
+msgstr ""
+
+#: src/admin/utils/data.js:139
+msgid "jQuery and Owl Carousel replaced with a dependency-free slider, around 90KB less JavaScript per page."
+msgstr ""
+
+#: src/admin/utils/data.js:140
+msgid "The block moved to block API version 3; everything already saved keeps working."
+msgstr ""
+
+#: src/admin/utils/data.js:141
+msgid "Duplicate element IDs removed from slider and rating markup."
+msgstr ""
+
+#: src/admin/utils/data.js:142
+msgid "Keyboard navigation, ARIA labels, and autoplay that respects reduced-motion."
+msgstr ""
+
+#: src/admin/utils/data.js:143
+msgid "Admin screens restyled to the bPlugins design system."
+msgstr ""
+
+#: src/admin/utils/data.js:150
+msgid "Star ratings were invisible to logged-out visitors — the icon font was never loaded on the frontend."
+msgstr ""
+
+#: src/admin/utils/data.js:151
+msgid "Sliders did not start when the shortcode was used in a widget, template part or page builder."
+msgstr ""
+
+#: src/admin/utils/data.js:152
+msgid "Read more truncation broke multibyte text such as Bangla, Arabic and emoji."
+msgstr ""
+
+#: src/admin/utils/data.js:153
+msgid "Several security fixes, including escaping of all colour and size values."
+msgstr ""
+
+#: src/admin/utils/data.js:154
+msgid "Added Schema.org review markup for Google rich results."
+msgstr ""
+
+#: src/admin/utils/data.js:160
+msgid "Fixed a stray tag showing in testimonial content."
+msgstr ""
+
+#: src/admin/utils/data.js:164
+msgid "Show older releases"
+msgstr ""
+
+#: src/admin/utils/data.js:173
+msgid "Every testimonial you have created"
+msgstr ""
+
+#: src/admin/utils/data.js:174
+msgid "Every saved shortcode preset"
+msgstr ""
+
+#: src/admin/utils/data.js:175
+msgid "Testimonial categories"
+msgstr ""
+
+#: src/admin/utils/data.js:176
+msgid "All plugin options"
+msgstr ""
+
+#: src/block/components/BSpacer.js:53
+#: src/block/components/BSpacer.js:148
+msgid "Top"
+msgstr ""
+
+#: src/block/components/BSpacer.js:71
+#: src/block/components/BSpacer.js:167
+msgid "Right"
+msgstr ""
+
+#: src/block/components/BSpacer.js:107
+#: src/block/components/BSpacer.js:203
+msgid "Left"
+msgstr ""
+
+#: src/block/components/BSpacer.js:127
+msgid "Block Padding"
+msgstr ""
+
+#: src/block/testimonial/edit.js:111
+msgid "This design is no longer available. Pick another one in the block settings."
+msgstr ""
+
+#: src/block/testimonial/edit.js:113
+msgid "Please add at least one testimonial."
+msgstr ""
+
+#: src/block/testimonial/settings.js:105
+msgid "General Content"
+msgstr ""
+
+#: src/block/testimonial/settings.js:136
+msgid "Laid out with CSS only - the slider script is not loaded at all."
+msgstr ""
+
+#: src/block/testimonial/settings.js:137
+msgid "Testimonials rotate. Slider Settings apply to this layout only."
+msgstr ""
+
+#: src/block/testimonial/settings.js:150
+msgid "Hide Designation"
+msgstr ""
+
+#: src/block/testimonial/settings.js:154
+msgid "Hide Rating"
+msgstr ""
+
+#. translators: %d: number of columns.
+#: src/block/testimonial/settings.js:169
+msgid "Testimonial Column { %d }"
+msgstr ""
+
+#: src/block/testimonial/settings.js:187
+msgid "Auto Play"
+msgstr ""
+
+#: src/block/testimonial/settings.js:198
+#: src/block/testimonial/settings.js:246
+#: src/block/testimonial/settings.js:272
+msgid "Off On Mobile"
+msgstr ""
+
+#: src/block/testimonial/settings.js:204
+msgid "Auto Play Speed"
+msgstr ""
+
+#: src/block/testimonial/settings.js:224
+msgid "Mouse Drag Enabled"
+msgstr ""
+
+#: src/block/testimonial/settings.js:228
+msgid "Touch Drag Enabled"
+msgstr ""
+
+#: src/block/testimonial/settings.js:291
+msgid "Section Background"
+msgstr ""
+
+#: src/block/testimonial/settings.js:300
+msgid "Block Margin"
+msgstr ""
+
+#: src/block/testimonial/settings.js:301
+msgid "Navigation Top Margin"
+msgstr ""
+
+#: src/block/testimonial/settings.js:303
+msgid "Pagination Top Margin"
+msgstr ""
+
+#: src/block/testimonial/settings.js:308
+msgid "Font Size"
+msgstr ""
+
+#. translators: %d: font size in pixels.
+#: src/block/testimonial/settings.js:328
+msgid "Name Font Size { %d }"
+msgstr ""
+
+#. translators: %d: font size in pixels.
+#: src/block/testimonial/settings.js:339
+msgid "Content Font Size { %d }"
+msgstr ""
+
+#. translators: %d: font size in pixels.
+#: src/block/testimonial/settings.js:350
+msgid "Designation Font Size { %d }"
+msgstr ""
+
+#: blocks/b-testimonial/block.json
+msgctxt "block title"
+msgid "Testimonial"
+msgstr ""
+
+#: blocks/b-testimonial/block.json
+msgctxt "block description"
+msgid "Show customer testimonials in a slider or carousel, with photos, star ratings and ready-made designs."
+msgstr ""
+
+#: blocks/b-testimonial/block.json
+msgctxt "block keyword"
+msgid "Testimonial"
+msgstr ""
+
+#: blocks/b-testimonial/block.json
+msgctxt "block keyword"
+msgid "Testimonial Slider"
+msgstr ""

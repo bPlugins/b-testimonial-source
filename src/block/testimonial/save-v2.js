@@ -1,0 +1,107 @@
+/**
+ * Block save, API version 3.
+ *
+ * Only the outer wrapper differs from V1 (see ./save.js, kept as the deprecation): it
+ * now goes through useBlockProps.save(), which apiVersion 3 requires, and the class
+ * list no longer contains the literal string "false" that `alignment == "full" &&
+ * "alignfull"` used to produce.
+ *
+ * The inner markup is still produced by the same template components, so the
+ * per-design HTML is untouched.
+ */
+const { useBlockProps } = wp.blockEditor;
+import Template from "./template";
+import fn, { cleanAttributes } from "./functions";
+
+export default function Save({ attributes, ...rest }) {
+  const props = { ...rest, attributes: cleanAttributes(attributes) };
+  const {
+    attributes: {
+      template,
+      layout,
+      sliderSettings,
+      navFontSize,
+      titleFontSize,
+      nameFontSize,
+      contentFontSize,
+      designationFontSize,
+      navColor,
+      color,
+      clientId,
+      sectionBackground,
+      containerWidth,
+      alignment,
+      contentFullWidth: cfw,
+      sectionMarginTop,
+      sectionMarginRight,
+      sectionMarginBottom,
+      sectionMarginLeft,
+      sectionPaddingTop,
+      sectionPaddingRight,
+      sectionPaddingBottom,
+      sectionPaddingLeft,
+    },
+  } = props;
+
+  const contentColor = color[template] || {};
+  const fontSize = { navFontSize, titleFontSize, contentFontSize, nameFontSize, designationFontSize };
+  const settings = fn.modifySliderSettings({ ...sliderSettings });
+  const TemplateSave = Template(template);
+
+  const classNames = ["bTestimonialSettings"];
+
+  /**
+   * Nothing is appended for the default "slider", so markup saved by every
+   * earlier version stays byte-for-byte what it was and the deprecation below
+   * keeps validating. The static layouts need no JavaScript, which is why the
+   * frontend script skips any wrapper carrying one of these classes.
+   */
+  if (layout && layout !== "slider") {
+    classNames.push("bts-layout", "bts-layout--" + layout);
+  }
+
+  if (alignment === "full") {
+    classNames.push("alignfull");
+
+    if (cfw === true) {
+      classNames.push("contentFullWidth");
+    }
+  }
+
+  const blockProps = useBlockProps.save({
+    className: classNames.join(" "),
+    id: "block-" + clientId,
+    settings: JSON.stringify(settings),
+    style: {
+      marginTop: sectionMarginTop + "px",
+      marginRight: !alignment && sectionMarginRight ? sectionMarginRight + "px" : undefined,
+      marginBottom: sectionMarginBottom + "px",
+      marginLeft: !alignment && sectionMarginLeft ? sectionMarginLeft + "px" : undefined,
+    },
+  });
+
+  if (!TemplateSave) {
+    return null;
+  }
+
+  const TemplateSaveComponent = TemplateSave.SaveV1;
+
+  return (
+    <div {...blockProps}>
+      <div
+        id={"content-" + clientId}
+        style={{
+          paddingTop: sectionPaddingTop + "px",
+          paddingRight: sectionPaddingRight + "px",
+          paddingBottom: sectionPaddingBottom + "px",
+          paddingLeft: sectionPaddingLeft + "px",
+        }}
+      >
+        <style>{fn.testimonialStyle(navColor, contentColor, fontSize, sectionBackground, clientId)}</style>
+        <div style={cfw !== true ? { maxWidth: "1256px", marginLeft: "auto", marginRight: "auto" } : {}}>
+          <TemplateSaveComponent props={props} />
+        </div>
+      </div>
+    </div>
+  );
+}

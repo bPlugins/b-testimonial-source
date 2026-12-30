@@ -1,0 +1,391 @@
+{
+  "apiVersion": 3,
+  "name": "bplugins/b-testimonial",
+  "title": "Testimonial",
+  "description": "Show customer testimonials in a slider or carousel, with photos, star ratings and ready-made designs.",
+  "category": "design",
+  "icon": "testimonial",
+  "keywords": [
+    "Testimonial",
+    "Testimonial Slider"
+  ],
+  "textdomain": "b-testimonial",
+  "attributes": {
+    "uniqueId": {
+      "type": "string",
+      "default": "uniqueId"
+    },
+    "sectionBackground": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "sectionMarginTop": {
+      "type": "number",
+      "default": 0
+    },
+    "sectionMarginRight": {
+      "type": "number",
+      "default": 0
+    },
+    "sectionMarginBottom": {
+      "type": "number",
+      "default": 0
+    },
+    "sectionMarginLeft": {
+      "type": "number",
+      "default": 0
+    },
+    "linkBlockPadding": {
+      "type": "boolean",
+      "default": true
+    },
+    "linkBlockMargin": {
+      "type": "boolean",
+      "default": true
+    },
+    "sectionPaddingTop": {
+      "type": "number",
+      "default": 20
+    },
+    "sectionPaddingRight": {
+      "type": "number",
+      "default": 10
+    },
+    "sectionPaddingBottom": {
+      "type": "number",
+      "default": 20
+    },
+    "sectionPaddingLeft": {
+      "type": "number",
+      "default": 10
+    },
+    "paginationTopMargin": {
+      "type": "number",
+      "default": 0
+    },
+    "navigationTopMargin": {
+      "type": "number",
+      "default": 0
+    },
+    "containerWidth": {
+      "type": "number",
+      "default": 1256
+    },
+    "contentWidth": {
+      "type": "number",
+      "default": 1256
+    },
+    "contentFullWidth": {
+      "type": "boolean",
+      "default": false
+    },
+    "alignment": {
+      "type": "string",
+      "default": ""
+    },
+    "template": {
+      "type": "string",
+      "default": "one"
+    },
+    "layout": {
+      "type": "string",
+      "default": "slider"
+    },
+    "characterShowLimit": {
+      "type": "number",
+      "default": 200
+    },
+    "readMoreText": {
+      "type": "string",
+      "default": "Read More"
+    },
+    "readLessText": {
+      "type": "string",
+      "default": "Read Less"
+    },
+    "navPosition": {
+      "type": "string",
+      "default": "nav_middle"
+    },
+    "pagination": {
+      "type": "string",
+      "default": "on"
+    },
+    "hideDesignation": {
+      "type": "boolean",
+      "default": true
+    },
+    "hideRating": {
+      "type": "boolean",
+      "default": false
+    },
+    "sliderContent": {
+      "type": "array",
+      "default": [
+        {
+          "reviewTitle": "",
+          "personName": "Celia Almeda",
+          "personImageUrl": "",
+          "designation": "",
+          "reviewContent": "Proin sed libero enim sed faucibus turpis. At imperdiet dui accumsan sit amet nulla facilisi morbi tempus. Ut sem nulla pharetra diam sit amet nisl.",
+          "ratingStar": 5
+        },
+        {
+          "reviewTitle": "",
+          "personName": "Nick Jhonson",
+          "personImageUrl": "",
+          "designation": "",
+          "reviewContent": "Proin sed libero enim sed faucibus turpis. At imperdiet dui accumsan sit amet nulla facilisi morbi tempus. Ut sem nulla pharetra diam sit amet nisl. ",
+          "ratingStar": 5
+        },
+        {
+          "reviewTitle": "",
+          "personName": "Frank Kinney",
+          "personImageUrl": "",
+          "designation": "",
+          "reviewContent": "Proin sed libero enim sed faucibus turpis. At imperdiet dui accumsan sit amet nulla facilisi morbi tempus. Ut sem nulla pharetra diam sit amet nisl. ",
+          "ratingStar": 5
+        }
+      ]
+    },
+    "sliderSettings": {
+      "type": "object",
+      "default": {
+        "items": 1,
+        "autoplay": "off",
+        "autoPlaySpeed": 3000,
+        "margin": 10,
+        "loop": true,
+        "rewind": true,
+        "mouseDrag": false,
+        "touchDrag": false,
+        "startPosition": 0,
+        "nav": "off",
+        "lazyLoad": true,
+        "autoplayHoverPause": true,
+        "dots": "on",
+        "autoplayTimeout": 3000,
+        "smartSpeed": 600,
+        "responsive": {
+          "576": {}
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "default": {
+        "one": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a"
+        },
+        "two": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "itemBackgroundColor": "#ffffff"
+        },
+        "three": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "itemBackgroundColor": "#ffffff",
+          "itemTopBoxBackgroundColor": "#e3057b"
+        },
+        "four": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "borderBottomColor": "#6b2014",
+          "boxShadowColor": "#e4ac01"
+        },
+        "five": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "imageBorderColor": "#c7373c",
+          "testimonialBorderColor": "#ea816b"
+        },
+        "eleven": {
+          "personNameColor": "#333333",
+          "designationColor": "#999999",
+          "reviewContentColor": "#333333",
+          "testimonialBackground": "#E6E6E6"
+        },
+        "six": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#5d7aa7",
+          "reviewContentColor": "#ffffff",
+          "contentBoxColor": "#1F487E",
+          "contentBoxShadowColor": "#5D7AA7"
+        },
+        "seven": {
+          "personNameColor": "#222222",
+          "designationColor": "#222222",
+          "reviewContentColor": "#222222",
+          "contentBoxColor": "#ffffff",
+          "quoteColor": "#222222"
+        },
+        "eight": {
+          "personNameColor": "#3d3d3d",
+          "nameHoverColor": "#ffffff",
+          "designationColor": "#eabd44",
+          "designationHoverColor": "#ffffff",
+          "reviewContentColor": "#222222",
+          "reviewTitleColor": "#ffffff",
+          "footerBoxHoverBackground": "#1d3033"
+        },
+        "nine": {
+          "personNameColor": "#ffc33c",
+          "designationColor": "#222222",
+          "reviewContentColor": "#222222",
+          "topBottomBorderColor": "#ffc33c"
+        },
+        "ten": {
+          "personNameColor": "#4a5184",
+          "designationColor": "#757575",
+          "reviewContentColor": "#757575",
+          "testimonialBackground": "#f9f9f9",
+          "rightAndBottomBorderColor": "#77a9dd",
+          "quoteColor": "#77a9dd"
+        },
+        "twelve": {
+          "personNameColor": "#222222",
+          "designationColor": "#dc005a",
+          "reviewContentColor": "#888888",
+          "testimonialBackground": "#ffffff"
+        },
+        "thirteen": {
+          "personNameColor": "#ffffff",
+          "designationColor": "#ffffff",
+          "reviewContentColor": "#ffffff",
+          "testimonialOneBackground": "",
+          "testimonialTwoBackground": "",
+          "testimonialThreeBackground": ""
+        },
+        "fourteen": {
+          "personNameColor": "#848484",
+          "designationColor": "#848484",
+          "reviewContentColor": "#848484",
+          "testimonialBorderColor": "#66e1e3",
+          "quoteColor": "#222222"
+        },
+        "fifteen": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#555555",
+          "reviewContentColor": "#555555",
+          "testimonialBackground": "#ffffff",
+          "testimonialRightAndBottomBg": "#0d8a63",
+          "quoteColor": "#a8a8a8"
+        },
+        "sixteen": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "imageStandColor": "#AE483A"
+        },
+        "seventeen": {
+          "personNameColor": "#4b489b",
+          "designationColor": "#6f6f6f",
+          "reviewContentColor": "#6f6f6f",
+          "middleLineColor": "#4b489b",
+          "quoteColor": "#4b489b"
+        },
+        "eighteen": {
+          "personNameColor": "#ffffff",
+          "designationColor": "#ffffff",
+          "reviewContentColor": "#ffffff",
+          "testimonialBackground": "#2b9464",
+          "quoteColor": "#dddddd"
+        },
+        "nineteen": {
+          "personNameColor": "#3a3a3a",
+          "designationColor": "#3a3a3a",
+          "reviewContentColor": "#3a3a3a",
+          "borderColor": "#6ab33e",
+          "quoteColor": "#7a7e82"
+        },
+        "twenty": {
+          "personNameColor": "#dca842",
+          "designationColor": "#888888",
+          "reviewContentColor": "#ffffff",
+          "testimonialBackground": "#dca842",
+          "quoteColor": "#ffffff"
+        },
+        "twentyone": {
+          "personNameColor": "#192bc2",
+          "designationColor": "#ff1053",
+          "reviewContentColor": "#0b132b",
+          "testimonialBackground": "#FAF8D4",
+          "topLeftCornerColor": "#ffffff"
+        }
+      }
+    },
+    "editingInput": {
+      "type": "string",
+      "default": ""
+    },
+    "navColor": {
+      "type": "object",
+      "default": {
+        "navigationColor": "#ffffff",
+        "navigationBackground": "#444444",
+        "navigationHoverColor": "#ffffff",
+        "navigationHoverBackground": "#0b81ee"
+      }
+    },
+    "fontSize": {
+      "type": "object",
+      "default": {
+        "nameFontSize": 20,
+        "contentFontSize": 15,
+        "designationFontSize": 15
+      }
+    },
+    "navFontSize": {
+      "type": "number",
+      "default": 25
+    },
+    "titleFontSize": {
+      "type": "number",
+      "default": 17
+    },
+    "contentFontSize": {
+      "type": "number",
+      "default": 15
+    },
+    "nameFontSize": {
+      "type": "number",
+      "default": 20
+    },
+    "designationFontSize": {
+      "type": "number",
+      "default": 15
+    },
+    "tempStartPosition": {
+      "type": "number",
+      "default": 0
+    },
+    "refresh": {
+      "type": "boolean",
+      "default": false
+    },
+    "templateComponent": {
+      "type": "object",
+      "default": {}
+    },
+    "clientId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "lock": false
+  },
+  "example": {
+    "attributes": {
+      "preview": true
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    WPML / Polylang configuration.
+
+    Both plugins read this file. Without it a translator sees the testimonial title and
+    nothing else: the review text, the person's name and their job title all live in a
+    single serialised `bts_meta` array, which neither plugin can guess the shape of.
+
+    "translate" fields are offered to the translator; "copy" fields are shared across
+    every language, because a star rating and a photo do not change when the text does.
+-->
+<wpml-config>
+
+    <custom-fields>
+        <custom-field action="translate">bts_meta</custom-field>
+        <!-- Slider settings are design, not language: keep every translation in sync. -->
+        <custom-field action="copy">btss_meta</custom-field>
+    </custom-fields>
+
+    <custom-fields-texts>
+        <key name="bts_meta">
+            <key name="bts_name" />
+            <key name="bts_designation" />
+            <key name="bts_feedback" />
+        </key>
+    </custom-fields-texts>
+
+    <custom-types>
+        <custom-type translate="1">btstestimonial</custom-type>
+        <custom-type translate="1">btsshortcode</custom-type>
+    </custom-types>
+
+    <taxonomies>
+        <taxonomy translate="1">btscategory</taxonomy>
+    </taxonomies>
+
+    <shortcodes>
+        <shortcode>
+            <tag>b_testimonial</tag>
+            <attributes>
+                <attribute type="post_id">id</attribute>
+            </attributes>
+        </shortcode>
+    </shortcodes>
+
+</wpml-config>

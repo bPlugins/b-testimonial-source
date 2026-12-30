@@ -1,0 +1,242 @@
+/* Generated from bts-layout.css by build-rtl.js. Do not edit. */
+/**
+ * Static layouts.
+ *
+ * The slider is one way of arranging testimonials; these are the other three. They are
+ * pure CSS - the slider script is not loaded when one of them is chosen - and they leave
+ * the per-design stylesheets alone, because every design targets `.bts-tN` and `.item`
+ * and neither changes between layouts.
+ *
+ * Column counts come from the same "Responsive Columns" setting the slider uses, handed
+ * over as custom properties so one control drives every layout:
+ *
+ *   --btstm-cols     desktop
+ *   --btstm-cols-lg  laptop   (<= 1200px)
+ *   --btstm-cols-md  tablet   (<= 992px)
+ *   --btstm-cols-sm  mobile   (<= 768px)
+ *   --btstm-gap      gap between items
+ */
+
+.bts-layout {
+  --btstm-cols: 1;
+  --btstm-cols-lg: var(--btstm-cols);
+  --btstm-cols-md: 2;
+  --btstm-cols-sm: 1;
+  --btstm-gap: 20px;
+}
+
+/* Grid ------------------------------------------------------------------- */
+
+.bts-layout--grid {
+  display: grid;
+  grid-template-columns: repeat(var(--btstm-cols), minmax(0, 1fr));
+  gap: var(--btstm-gap);
+  align-items: stretch;
+}
+
+/* Every design keeps its own margins: some place a photo or a name in them. */
+.bts-layout > .item {
+  box-sizing: border-box;
+}
+
+.bts-layout .item img {
+  max-width: 100%;
+}
+
+/* Masonry ---------------------------------------------------------------- */
+
+/**
+ * CSS columns rather than a JavaScript masonry library: no layout thrash, no resize
+ * observer, and it degrades to a single column on its own. The trade-off is that items
+ * flow top-to-bottom within a column instead of left-to-right, which is what a masonry
+ * wall looks like anyway.
+ */
+.bts-layout--masonry {
+  columns: var(--btstm-cols);
+  column-gap: var(--btstm-gap);
+}
+
+.bts-layout--masonry > .item {
+  break-inside: avoid;
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  /* Full width less the margins of the design. */
+  width: -moz-available;
+  width: -webkit-fill-available;
+}
+
+:where(.bts-layout--masonry > .item) {
+  margin-bottom: var(--btstm-gap);
+}
+
+/* List ------------------------------------------------------------------- */
+
+.bts-layout--list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--btstm-gap);
+}
+
+/* Responsive ------------------------------------------------------------- */
+
+@media (max-width: 1200px) {
+  .bts-layout--grid {
+    grid-template-columns: repeat(var(--btstm-cols-lg), minmax(0, 1fr));
+  }
+
+  .bts-layout--masonry {
+    columns: var(--btstm-cols-lg);
+  }
+}
+
+@media (max-width: 992px) {
+  .bts-layout--grid {
+    grid-template-columns: repeat(var(--btstm-cols-md), minmax(0, 1fr));
+  }
+
+  .bts-layout--masonry {
+    columns: var(--btstm-cols-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .bts-layout--grid {
+    grid-template-columns: repeat(var(--btstm-cols-sm), minmax(0, 1fr));
+  }
+
+  .bts-layout--masonry {
+    columns: var(--btstm-cols-sm);
+  }
+}
+
+/**
+ * Slider chrome has no meaning without a slider. Designs print the nav markup
+ * unconditionally, so hide it rather than making every template conditional.
+ */
+.bts-layout .owl-nav,
+.bts-layout .owl-dots {
+  display: none;
+}
+
+/* Rating summary ---------------------------------------------------------
+   [b_testimonial_rating]: the average and review count on their own, without a
+   slider. Lives here rather than in the design stylesheet because it is not tied
+   to any one design. */
+
+.btsRatingSummary {
+  --btstm-summary-gap: 10px;
+  color: var(--btstm-content, #1b2e4b);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.btsRatingSummary--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--btstm-summary-gap);
+  flex-wrap: wrap;
+}
+
+.btsRatingSummary--stacked,
+.btsRatingSummary--breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--btstm-summary-gap);
+  align-items: flex-start;
+}
+
+.btsRatingSummary__stars ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.btsRatingSummary__average {
+  font-size: 1.35em;
+  font-weight: 700;
+  color: var(--btstm-title, #070127);
+}
+
+.btsRatingSummary__count {
+  opacity: 0.75;
+}
+
+.btsRatingSummary__breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 320px;
+}
+
+.btsRatingSummary__breakdown li {
+  display: grid;
+  grid-template-columns: 4.5em 1fr 3em;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.btsRatingSummary__bar {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.btsRatingSummary__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--btstm-primary, #0b81ee);
+}
+
+.btsRatingSummary__n {
+  text-align: left;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Category filter --------------------------------------------------------
+   Buttons above the testimonials. Everything is already in the DOM, so the
+   filter only toggles [hidden] - there is no request and no layout shift
+   beyond the items themselves. */
+
+.btsFilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.btsFilter__button {
+  appearance: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 9px 16px;
+  border: 1px solid var(--btstm-border, #e3e6ec);
+  border-radius: 3px;
+  background: var(--btstm-surface, #fff);
+  color: var(--btstm-content, #1b2e4b);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btsFilter__button:hover {
+  border-color: var(--btstm-primary, #0b81ee);
+  color: var(--btstm-primary, #0b81ee);
+}
+
+.btsFilter__button:focus-visible {
+  outline: 2px solid var(--btstm-primary, #0b81ee);
+  outline-offset: 2px;
+}
+
+.btsFilter__button.is-active {
+  background: var(--btstm-primary, #0b81ee);
+  border-color: var(--btstm-primary, #0b81ee);
+  color: #fff;
+}

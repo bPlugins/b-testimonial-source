@@ -1,0 +1,264 @@
+/**
+ * Admin visual hierarchy for B Testimonial.
+ *
+ * The palette and the design language mirror bpl-tools (`bpl-tools/Admin/style.scss`
+ * and `Admin/__variables.scss`), so every bPlugins plugin looks like one product:
+ * flat white cards on a #f6f8fa page, Lato for headings, Roboto for body copy, square
+ * corners, and the primary colour reserved for active state and calls to action.
+ *
+ * The palette itself lives in assets/css/brand.css, which this file depends on.
+ *
+ * @package b-testimonial
+ */
+
+
+/* ── Shared admin primitives ─────────────────────────────────────────────── */
+
+.btsAdminCard {
+	background: var(--btstm-surface);
+	border: 1px solid var(--btstm-border);
+	padding: 24px;
+}
+
+.btsAdminCard__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	color: #fff;
+	background: var(--btstm-gradient);
+	padding: 16px 24px;
+	margin: -24px -24px 24px;
+}
+
+.btsAdminCard__title {
+	font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 18px;
+	font-weight: 800;
+	line-height: 1.4;
+	color: inherit;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.btsAdminCard__title .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.btsAdminCard__link,
+.btsAdminCard__link:hover,
+.btsAdminCard__link:focus {
+	color: #fff;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	box-shadow: none;
+	opacity: 0.9;
+}
+
+.btsAdminCard__link:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+.btsAdminHeading {
+	font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--btstm-title);
+	margin: 0 0 6px;
+}
+
+.btsAdminText {
+	font-size: 13px;
+	line-height: 1.6;
+	color: rgba(var(--bpl-dashboard-content-color-rgb), 0.75);
+	margin: 0 0 14px;
+}
+
+/* Copyable code chip - the shortcode, the PHP snippet. */
+.btsAdminCode {
+	display: inline-block;
+	font-family: Menlo, Consolas, monaco, monospace;
+	font-size: 14px;
+	color: var(--btstm-title);
+	background: rgba(var(--bpl-dashboard-primary-color-rgb), 0.08);
+	border: 1px dashed rgba(var(--bpl-dashboard-primary-color-rgb), 0.35);
+	padding: 10px 16px;
+	user-select: all;
+	cursor: copy;
+	word-break: break-all;
+}
+
+.btsAdminCode:hover {
+	background: rgba(var(--bpl-dashboard-primary-color-rgb), 0.14);
+}
+
+/* ── Shortcode generator screen ──────────────────────────────────────────── */
+
+/* Codestar renders its own header inside the metabox; WordPress' is redundant. */
+#btss_meta .postbox-header {
+	display: none;
+}
+
+.btsShortcodeCard {
+	margin-top: 24px;
+}
+
+.btsShortcodeCard__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 24px;
+}
+
+.btsShortcodeCard__col + .btsShortcodeCard__col {
+	padding-left: 24px;
+	border-left: 1px solid var(--btstm-border);
+}
+
+@media screen and (max-width: 782px) {
+	.btsShortcodeCard__col + .btsShortcodeCard__col {
+		padding-left: 0;
+		padding-top: 24px;
+		border-left: none;
+		border-top: 1px solid var(--btstm-border);
+	}
+}
+
+/* ── Click to copy ───────────────────────────────────────────────────────── */
+
+.btsCopy {
+	position: relative;
+	text-align: left;
+	transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btsCopy--compact {
+	font-size: 13px;
+	padding: 6px 12px;
+}
+
+.btsCopy.isCopied {
+	color: #fff;
+	background: var(--btstm-primary);
+	border-style: solid;
+	border-color: var(--btstm-primary);
+}
+
+.btsCopy::after {
+	content: attr(data-bts-label);
+	position: absolute;
+	right: 8px;
+	bottom: calc(100% + 6px);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	white-space: nowrap;
+	color: #fff;
+	background: var(--btstm-title);
+	padding: 3px 8px;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s ease;
+}
+
+.btsCopy:hover::after,
+.btsCopy.isCopied::after {
+	opacity: 1;
+}
+
+/* ── Options controls (Codestar) ─────────────────────────────────────────── */
+
+.spt-main-class .csf-field-title h4,
+.spt-main-class .csf-field > .csf-title h4 {
+	font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-weight: 800;
+	color: var(--btstm-title);
+}
+
+.spt-main-class .csf-field .csf-subtitle-text,
+.spt-main-class .csf-field .csf-help-text {
+	color: rgba(var(--bpl-dashboard-content-color-rgb), 0.7);
+}
+
+/* Focus rings use the brand colour rather than the browser default. */
+.spt-main-class .csf-field input[type="text"]:focus,
+.spt-main-class .csf-field input[type="number"]:focus,
+.spt-main-class .csf-field textarea:focus,
+.spt-main-class .csf-field select:focus {
+	border-color: var(--btstm-primary);
+	box-shadow: 0 0 0 1px var(--btstm-primary);
+	outline: 2px solid transparent;
+}
+
+/* Import / Export screen -------------------------------------------------- */
+
+.btsImportExport {
+  max-width: 780px;
+}
+
+.btsImportExport .btsAdminCard {
+  margin-bottom: 20px;
+}
+
+.btsAdminCard__body {
+  padding: 20px 24px 24px;
+}
+
+.btsAdminCard__body form {
+  margin-top: 14px;
+}
+
+.btsAdminCard__body input[type="file"] {
+  margin-right: 8px;
+}
+
+.btsImportExport code.btsAdminCode {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* Drag-and-drop ordering --------------------------------------------------- */
+
+.bts-reorder-hint {
+  margin: 8px 0;
+}
+
+#btsReorderStatus {
+  margin: 8px 0;
+}
+
+.wp-list-table.posts tr.bts-draggable {
+  cursor: grab;
+}
+
+.wp-list-table.posts tr.bts-draggable:focus-visible {
+  outline: 2px solid var(--btstm-primary, #0b81ee);
+  outline-offset: -2px;
+}
+
+.wp-list-table.posts tr.bts-dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.wp-list-table.posts tr.bts-drop-before td,
+.wp-list-table.posts tr.bts-drop-before th {
+  box-shadow: inset 0 2px 0 0 var(--btstm-primary, #0b81ee);
+}
+
+.wp-list-table.posts tr.bts-drop-after td,
+.wp-list-table.posts tr.bts-drop-after th {
+  box-shadow: inset 0 -2px 0 0 var(--btstm-primary, #0b81ee);
+}
+
+/* A shortcode has no visibility, date or draft to set. */
+.post-type-btsshortcode #misc-publishing-actions,
+.post-type-btsshortcode #minor-publishing-actions {
+	display: none;
+}

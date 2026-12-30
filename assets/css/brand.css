@@ -1,0 +1,17 @@
+/**
+ * Colours used by the admin screens, the editor and the frontend.
+ *
+ * @package b-testimonial
+ */
+
+:root {
+	--btstm-primary: #0b81ee;
+	--btstm-primary-rgb: 11, 129, 238;
+	--btstm-secondary: #8c74fd;
+	--btstm-title: #070127;
+	--btstm-content: #1b2e4b;
+	--btstm-surface: #ffffff;
+	--btstm-canvas: #f6f8fa;
+	--btstm-border: #e3e6ec;
+	--btstm-gradient: linear-gradient(to top right, var(--btstm-primary), var(--btstm-secondary));
+}
