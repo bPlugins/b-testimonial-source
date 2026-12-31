@@ -4,6 +4,7 @@ import "./../../assets/css/editor.style.css";
 import Edit from "./edit";
 import Save from "./save-v2";
 import { V1 } from "./save";
+import Template from "./template";
 import { legacyAttributes, withLegacyImages, migrateImages } from "./placeholder";
 
 import metadata from "./../../../blocks/b-testimonial/block.json";
@@ -73,6 +74,10 @@ const deprecated = [
     save: class extends V1 {
       constructor(props) {
         super(withLegacyImages(props));
+      }
+
+      render() {
+        return Template(this.props.attributes.template) ? super.render() : null;
       }
     },
     migrate: migrateImages,

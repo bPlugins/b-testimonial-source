@@ -1,3 +1,4 @@
+const { __ } = wp.i18n;
 const { Component, Fragment } = wp.element;
 const { ColorPicker, PanelBody, PanelRow } = wp.components;
 import { BColor } from "../components/BColor";
@@ -9,24 +10,62 @@ const PanelLabel = ({ children, fontSize, height, top = "15px", bottom = "10px" 
   );
 };
 
+// Names of the colours. The keys are stored in the block.
+const LABELS = {
+  personNameColor: __("Person Name Color", "b-testimonial"),
+  designationColor: __("Designation Color", "b-testimonial"),
+  reviewContentColor: __("Review Content Color", "b-testimonial"),
+  itemBackgroundColor: __("Item Background Color", "b-testimonial"),
+  itemTopBoxBackgroundColor: __("Item Top Box Background Color", "b-testimonial"),
+  borderBottomColor: __("Border Bottom Color", "b-testimonial"),
+  boxShadowColor: __("Box Shadow Color", "b-testimonial"),
+  imageBorderColor: __("Image Border Color", "b-testimonial"),
+  testimonialBorderColor: __("Testimonial Border Color", "b-testimonial"),
+  testimonialBackground: __("Testimonial Background", "b-testimonial"),
+  contentBoxColor: __("Content Box Color", "b-testimonial"),
+  contentBoxShadowColor: __("Content Box Shadow Color", "b-testimonial"),
+  quoteColor: __("Quote Color", "b-testimonial"),
+  nameHoverColor: __("Name Hover Color", "b-testimonial"),
+  designationHoverColor: __("Designation Hover Color", "b-testimonial"),
+  reviewTitleColor: __("Review Title Color", "b-testimonial"),
+  footerBoxHoverBackground: __("Footer Box Hover Background", "b-testimonial"),
+  topBottomBorderColor: __("Top Bottom Border Color", "b-testimonial"),
+  rightAndBottomBorderColor: __("Right And Bottom Border Color", "b-testimonial"),
+  testimonialOneBackground: __("Testimonial One Background", "b-testimonial"),
+  testimonialTwoBackground: __("Testimonial Two Background", "b-testimonial"),
+  testimonialThreeBackground: __("Testimonial Three Background", "b-testimonial"),
+  testimonialRightAndBottomBg: __("Testimonial Right And Bottom Bg", "b-testimonial"),
+  imageStandColor: __("Image Stand Color", "b-testimonial"),
+  middleLineColor: __("Middle Line Color", "b-testimonial"),
+  borderColor: __("Border Color", "b-testimonial"),
+  topLeftCornerColor: __("Top Left Corner Color", "b-testimonial"),
+  navigationColor: __("Navigation Color", "b-testimonial"),
+  navigationBackground: __("Navigation Background", "b-testimonial"),
+  navigationHoverColor: __("Navigation Hover Color", "b-testimonial"),
+  navigationHoverBackground: __("Navigation Hover Background", "b-testimonial"),
+};
+
 class DefaultColorPalette extends Component {
   render() {
-    const { color, setAttributes, template, navColor } = this.props;
+    const { setAttributes, template, navColor } = this.props;
+    // These saved colours are used nowhere in their design. The values stay stored.
+    const unused = { two: ["itemBackgroundColor"], seven: ["quoteColor"], eight: ["reviewTitleColor"], fifteen: ["quoteColor"] };
+    const color = Object.fromEntries(Object.entries(this.props.color).filter(([key]) => !(unused[template] || []).includes(key)));
 
     return (
       <div className="bcolor">
-        <PanelBody title="Content Color">
+        <PanelBody title={__("Content Color", "b-testimonial")}>
           {Object.entries(color).map(([property, color]) => (
             <PanelRow>
-              <PanelLabel>{property.split(/(?=[A-Z])/).map((word) => word[0].toUpperCase() + word.slice(1) + " ")}</PanelLabel>
+              <PanelLabel>{LABELS[property] || property}</PanelLabel>
               <BColor value={color} onChange={(color) => this.savePickColor(template, property, color)} />
             </PanelRow>
           ))}
         </PanelBody>
-        <PanelBody title="Navigation Color" initialOpen={false}>
+        <PanelBody title={__("Navigation Color", "b-testimonial")} initialOpen={false}>
           {Object.entries(navColor).map(([property, color]) => (
             <PanelRow>
-              <PanelLabel>{property.split(/(?=[A-Z])/).map((word) => word[0].toUpperCase() + word.slice(1) + " ")}</PanelLabel>
+              <PanelLabel>{LABELS[property] || property}</PanelLabel>
               <BColor value={color} onChange={(color) => this.saveNavPickColor(property, color)} />
             </PanelRow>
           ))}

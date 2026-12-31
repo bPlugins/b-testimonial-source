@@ -11,6 +11,7 @@
  * key it destructures. The block saves static markup, so a design that throws while
  * saving leaves permanently invalid content behind.
  */
+const { __, sprintf } = wp.i18n;
 import One from "./template/one";
 import Two from "./template/two";
 import Three from "./template/three";
@@ -58,32 +59,13 @@ export const TEMPLATES = {
 };
 
 /**
- * The list shown in the design picker, in the order designs are numbered rather than
- * the order they happen to be defined.
+ * The list shown in the design picker. TEMPLATES is in the order the designs are numbered.
  */
-export const TEMPLATE_LIST = [
-  { value: "one", label: "Design 1" },
-  { value: "two", label: "Design 2" },
-  { value: "three", label: "Design 3" },
-  { value: "four", label: "Design 4" },
-  { value: "five", label: "Design 5" },
-  { value: "six", label: "Design 6" },
-  { value: "seven", label: "Design 7" },
-  { value: "eight", label: "Design 8" },
-  { value: "nine", label: "Design 9" },
-  { value: "ten", label: "Design 10" },
-  { value: "eleven", label: "Design 11" },
-  { value: "twelve", label: "Design 12" },
-  { value: "thirteen", label: "Design 13" },
-  { value: "fourteen", label: "Design 14" },
-  { value: "fifteen", label: "Design 15" },
-  { value: "sixteen", label: "Design 16" },
-  { value: "seventeen", label: "Design 17" },
-  { value: "eighteen", label: "Design 18" },
-  { value: "nineteen", label: "Design 19" },
-  { value: "twenty", label: "Design 20" },
-  { value: "twentyone", label: "Design 21" },
-];
+export const TEMPLATE_LIST = Object.keys(TEMPLATES).map((value, index) => ({
+  value,
+  /* translators: %d: number of the design. */
+  label: sprintf(__("Design %d", "b-testimonial"), index + 1),
+}));
 
 /**
  * @param {string} template Design key.

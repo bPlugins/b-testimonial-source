@@ -620,36 +620,6 @@
 }
 
 /**
- * 03. 13. Field: datetime
- */
-.csf-field-datetime{
-
-  input{
-    margin: 0;
-  }
-
-  .csf--to{
-    margin-left: 7px;
-  }
-}
-
-.csf-flatpickr{
-
-  select,
-  input{
-    min-height: auto;
-
-    &:focus{
-      box-shadow: none;
-    }
-  }
-
-  &.open{
-    z-index: 9999999 !important;
-  }
-}
-
-/**
  * 03. 14. Field: gallery
  */
 .csf-field-gallery{
@@ -1174,7 +1144,7 @@
     min-height: 30px;
   }
 
-  .csf-chosen{
+  .csf-picker{
     display: none;
   }
 
@@ -2156,107 +2126,6 @@
 }
 
 .csf-field{
-
-  .chosen-container-single .chosen-single{
-    height: 28px;
-    line-height: 26px;
-  }
-
-  .chosen-container-single .chosen-single abbr{
-    top: 0;
-    right: 20px;
-    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free", "FontAwesome";
-    font-weight: 900;
-    font-size: 12px;
-    height: 100%;
-    width: 18px;
-    color: #aaa;
-    text-align: center;
-    background: none;
-
-    &:before{
-      content: "\f00d";
-    }
-
-    &:hover{
-      color: #555;
-    }
-  }
-
-  .chosen-container-multi .chosen-choices li.search-choice .search-choice-close{
-    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free", "FontAwesome";
-    font-weight: 900;
-    font-size: 12px;
-    height: 100%;
-    width: 18px;
-    color: #aaa;
-    text-align: center;
-    background: none;
-
-    &:before{
-      content: "\f00d";
-      display: inline-block;
-      padding-top: 3px;
-    }
-
-    &:hover{
-      color: #555;
-    }
-  }
-
-  .chosen-container-single .chosen-single div b{
-    font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free", "FontAwesome";
-    font-weight: 900;
-    font-size: 14px;
-    color: #aaa;
-    background: none;
-
-    &:before{
-      content: "\f107";
-    }
-
-    &:hover{
-      color: #555;
-    }
-  }
-
-  .chosen-container-multi .chosen-choices li.search-choice-placeholder {
-    border: 1px dashed #aaa;
-    margin: 3px 5px 3px 0;
-  }
-
-  .chosen-container-multi .ui-sortable li.search-choice span {
-    cursor: move;
-  }
-
-  .chosen-container-active.chosen-with-drop .chosen-single div b{
-
-    &:before{
-      content: "\f106";
-    }
-  }
-
-  .chosen-container-single .chosen-single-with-deselect span{
-    margin-right: 40px;
-  }
-
-  .chosen-container-single .chosen-search input[type="text"]{
-    background: none;
-  }
-
-  .chosen-container-single .chosen-search{
-
-    &:before{
-      font-family: "Font Awesome 5 Pro", "Font Awesome 5 Free", "FontAwesome";
-      font-weight: 900;
-      font-size: 11px;
-      content: "\f002";
-      position: absolute;
-      right: 12px;
-      top: 10px;
-      color: #aaa;
-    }
-  }
 
   .wp-picker-container{
     display: inline-block;

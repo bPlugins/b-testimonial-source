@@ -44,7 +44,7 @@
   }
 
   function announce(message, isError) {
-    var box = document.getElementById("btsReorderStatus");
+    var box = document.getElementById("btstmReorderStatus");
 
     if (!box) {
       return;
@@ -208,7 +208,7 @@
 
     var status = document.createElement("div");
 
-    status.id = "btsReorderStatus";
+    status.id = "btstmReorderStatus";
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
     status.hidden = true;

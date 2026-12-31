@@ -624,41 +624,6 @@
   };
 
   //
-  // Field: datetime
-  //
-  $.fn.csf_field_datetime = function() {
-    return this.each( function() {
-
-      var $this    = $(this),
-          $inputs  = $this.find('input'),
-          settings = $this.find('.csf-datetime-settings').data('settings');
-
-      settings = $.extend({}, settings, {
-        onReady: function( selectedDates, dateStr, instance) {
-          $(instance.calendarContainer).addClass('csf-flatpickr');
-        },
-      });
-
-      if ( $inputs.length === 2 ) {
-        settings = $.extend({}, settings, {
-          onChange: function( selectedDates, dateStr, instance) {
-            if ( $(instance.element).data('type') === 'from' ) {
-              $inputs.last().get(0)._flatpickr.set( 'minDate', selectedDates[0] );
-            } else {
-              $inputs.first().get(0)._flatpickr.set( 'maxDate', selectedDates[0] );
-            }
-          },
-        });
-      }
-
-      $inputs.each( function() {
-        $(this).flatpickr(settings);
-      });
-
-    });
-  };
-
-  //
   // Field: fieldset
   //
   $.fn.csf_field_fieldset = function() {
@@ -1902,126 +1867,275 @@
   };
 
   //
-  // ChosenJS
+  // Picker: tags, search and drag to reorder for multiple (and ajax) selects
   //
-  $.fn.csf_chosen = function() {
+  // The options come from .csf-picker. A multiple select keeps its values, in order, in .csf-hide-select.
+  //
+  var csf_picker_count = 0;
+
+  $.fn.csf_picker = function() {
     return this.each( function() {
 
-      var $this       = $(this),
-          $inited     = $this.parent().find('.chosen-container'),
-          is_sortable = $this.hasClass('csf-chosen-sortable') || false,
-          is_ajax     = $this.hasClass('csf-chosen-ajax') || false,
-          is_multiple = $this.attr('multiple') || false,
-          set_width   = is_multiple ? '100%' : 'auto',
-          set_options = $.extend({
-            allow_single_deselect: true,
-            disable_search_threshold: 10,
-            width: set_width,
-            no_results_text: window.csf_vars.i18n.no_results_text,
-          }, $this.data('chosen-settings'));
+      var $source     = $(this),
+          $parent     = $source.parent(),
+          is_multiple = $source.prop('multiple'),
+          is_ajax     = $source.hasClass('csf-picker-ajax'),
+          $store      = is_multiple ? $parent.children('.csf-hide-select') : $source,
+          placeholder = $source.attr('data-placeholder') || '',
+          field_title = $.trim( $source.closest('.csf-field').children('.csf-title').find('h4').text() ),
+          i18n        = window.csf_vars.i18n,
+          list_id     = 'csf-picker-' + ( ++csf_picker_count ),
+          options     = [],
+          labels      = {},
+          active      = -1,
+          timer, request,
+          settings    = $.extend({ min_length: 3, type_delay: 500, data: {} }, $source.data('picker-settings'));
 
-      if ( $inited.length ) {
-        $inited.remove();
+      // A cloned group brings the box of its origin
+      $parent.children('.csf-picker-box').remove();
+
+      $source.find('option').each( function() {
+        if ( this.value !== '' ) {
+          labels[this.value] = $(this).text();
+          options.push({ value: this.value, group: $(this).parent('optgroup').attr('label') || '' });
+        }
+      });
+
+      var $box   = $('<div class="csf-picker-box"></div>'),
+          $tags  = $('<ul class="csf-picker-tags"></ul>').appendTo( $box ),
+          $entry = $('<li class="csf-picker-entry"></li>').appendTo( $tags ),
+          $input = $('<input type="text" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" />').attr({
+            'aria-label': field_title || placeholder,
+            'aria-controls': list_id
+          }).appendTo( $entry ),
+          $list  = $('<ul class="csf-picker-list" role="listbox"></ul>').attr({ id: list_id, 'aria-label': field_title || placeholder }).hide().appendTo( $box );
+
+      function get_values() {
+        return $store.children('option').map( function() {
+          return ( this.selected && this.value !== '' ) ? this.value : null;
+        }).get();
       }
 
-      // Chosen ajax
-      if ( is_ajax ) {
-
-        var set_ajax_options = $.extend({
-          data: {
-            type: 'post',
-            nonce: '',
-          },
-          allow_single_deselect: true,
-          disable_search_threshold: -1,
-          width: '100%',
-          min_length: 3,
-          type_delay: 500,
-          typing_text: window.csf_vars.i18n.typing_text,
-          searching_text: window.csf_vars.i18n.searching_text,
-          no_results_text: window.csf_vars.i18n.no_results_text,
-        }, $this.data('chosen-settings'));
-
-        $this.CSFAjaxChosen(set_ajax_options);
-
-      } else {
-
-        $this.chosen(set_options);
-
+      function set_values( values ) {
+        $store.empty();
+        if ( ! is_multiple ) {
+          $store.append( $('<option value=""></option>') );
+        }
+        $.each( values, function( i, value ) {
+          $store.append( $('<option></option>').val( value ).text( labels[value] || value ).prop( 'selected', true ) );
+        });
+        $store.trigger('change');
+        draw_tags();
       }
 
-      // Chosen keep options order
-      if ( is_multiple ) {
+      function remove_value( value ) {
+        set_values( $.grep( get_values(), function( item ) { return item !== value; }) );
+        $input.trigger('focus');
+      }
 
-        var $hidden_select = $this.parent().find('.csf-hide-select');
-        var $hidden_value  = $hidden_select.val() || [];
+      function draw_tags() {
+        var values = get_values();
+        $tags.children('.csf-picker-tag').remove();
+        $.each( values, function( i, value ) {
+          var label = labels[value] || value;
+          $('<li class="csf-picker-tag"></li>').data( 'value', value )
+            .append( $('<span></span>').text( label ) )
+            .append( $('<button type="button" class="csf-picker-remove"><i class="fas fa-times" aria-hidden="true"></i></button>').attr( 'aria-label', i18n.remove_text + ': ' + label ) )
+            .insertBefore( $entry );
+        });
+        $input.attr( 'placeholder', values.length ? '' : placeholder );
+      }
 
-        $this.on('change', function(obj, result) {
+      function message( text ) {
+        active = -1;
+        $input.removeAttr('aria-activedescendant');
+        $list.empty().append( $('<li class="csf-picker-message" role="presentation"></li>').text( text ) );
+      }
 
-          if ( result && result.selected ) {
-            $hidden_select.append( $('<option selected="selected" />').val( result.selected ).text( result.selected ) );
-          } else if ( result && result.deselected ) {
-            $hidden_select.find('option[value="'+ result.deselected +'"]').remove();
+      function draw_list() {
+
+        var term   = $.trim( $input.val() ).toLowerCase(),
+            chosen = get_values(),
+            group  = '';
+
+        $list.empty();
+
+        $.each( options, function( i, option ) {
+
+          if ( $.inArray( option.value, chosen ) !== -1 || ( ! is_ajax && labels[option.value].toLowerCase().indexOf( term ) === -1 ) ) {
+            return;
           }
 
-          // Force customize refresh
-          if ( window.wp.customize !== undefined && $hidden_select.children().length === 0 && $hidden_select.data('customize-setting-link') ) {
-            window.wp.customize.control( $hidden_select.data('customize-setting-link') ).setting.set('');
+          if ( option.group !== group ) {
+            group = option.group;
+            $list.append( $('<li class="csf-picker-group" role="presentation"></li>').text( group ) );
           }
 
-          $hidden_select.trigger('change');
+          $('<li class="csf-picker-option" role="option" aria-selected="false"></li>').attr( 'id', list_id + '-' + i ).data( 'value', option.value ).text( labels[option.value] ).appendTo( $list );
 
         });
 
-        // Chosen order abstract
-        $this.CSFChosenOrder($hidden_value, true);
+        if ( $list.children('.csf-picker-option').length ) {
+          set_active( 0 );
+        } else {
+          message( i18n.no_results_text );
+        }
 
       }
 
-      // Chosen sortable
-      if ( is_sortable ) {
+      function set_active( index ) {
 
-        var $chosen_container = $this.parent().find('.chosen-container');
-        var $chosen_choices   = $chosen_container.find('.chosen-choices');
+        var $options = $list.children('.csf-picker-option'),
+            $option  = $options.removeClass('csf-picker-active').attr( 'aria-selected', 'false' ).eq( index );
 
-        $chosen_choices.bind('mousedown', function( event ) {
-          if ( $(event.target).is('span') ) {
-            event.stopPropagation();
-          }
-        });
+        if ( ! $option.length ) {
+          return;
+        }
 
-        $chosen_choices.sortable({
-          items: 'li:not(.search-field)',
-          helper: 'orginal',
-          cursor: 'move',
-          placeholder: 'search-choice-placeholder',
-          start: function(e,ui) {
-            ui.placeholder.width( ui.item.innerWidth() );
-            ui.placeholder.height( ui.item.innerHeight() );
-          },
-          update: function( e, ui ) {
+        active = index;
+        $option.addClass('csf-picker-active').attr( 'aria-selected', 'true' );
+        $input.attr( 'aria-activedescendant', $option.attr('id') );
 
-            var select_options = [];
-            var chosen_object  = $this.data('chosen');
-            var $prev_select   = $this.parent().find('.csf-hide-select');
+        var list = $list[0], option = $option[0];
 
-            $chosen_choices.find('.search-choice-close').each( function() {
-              var option_array_index = $(this).data('option-array-index');
-              $.each(chosen_object.results_data, function(index, data) {
-                if ( data.array_index === option_array_index ){
-                  select_options.push( $('<option selected />').val( data.value ).text( data.value ) );
-                }
+        if ( option.offsetTop < list.scrollTop ) {
+          list.scrollTop = option.offsetTop;
+        } else if ( option.offsetTop + option.offsetHeight > list.scrollTop + list.clientHeight ) {
+          list.scrollTop = option.offsetTop + option.offsetHeight - list.clientHeight;
+        }
+
+      }
+
+      function search() {
+
+        var term = $.trim( $input.val() );
+
+        clearTimeout( timer );
+        request = null;
+
+        if ( term.length < settings.min_length ) {
+          message( i18n.typing_text.replace( '%s', settings.min_length - term.length ) );
+          return;
+        }
+
+        message( i18n.searching_text );
+
+        timer = setTimeout( function() {
+          var current = request = window.wp.ajax.post( 'csf-chosen', $.extend( {}, settings.data, { term: term } ) );
+          current.done( function( response ) {
+            if ( current === request ) {
+              options = $.map( response || {}, function( label, value ) {
+                labels[value] = String( label );
+                return { value: String( value ), group: '' };
               });
-            });
-
-            $prev_select.children().remove();
-            $prev_select.append(select_options);
-            $prev_select.trigger('change');
-
-          }
-        });
+              draw_list();
+            }
+          }).fail( function( response ) {
+            if ( current === request ) {
+              message( ( response && response.error ) || i18n.no_results_text );
+            }
+          });
+        }, settings.type_delay );
 
       }
+
+      function open() {
+        $box.addClass('csf-picker-open');
+        $list.show();
+        $input.attr( 'aria-expanded', 'true' );
+        if ( is_ajax ) {
+          search();
+        } else {
+          draw_list();
+        }
+      }
+
+      function close() {
+        clearTimeout( timer );
+        request = null;
+        $box.removeClass('csf-picker-open');
+        $list.hide();
+        $input.val('').attr( 'aria-expanded', 'false' ).removeAttr('aria-activedescendant');
+      }
+
+      function pick( $option ) {
+        if ( $option.length ) {
+          var value = $option.data('value');
+          set_values( is_multiple ? get_values().concat( value ) : [ value ] );
+          close();
+          if ( is_multiple ) {
+            $input.trigger('focus');
+          }
+        }
+      }
+
+      $input.on( 'click input', open ).on( 'blur', close ).on( 'keydown', function( event ) {
+
+        var is_open = $box.hasClass('csf-picker-open');
+
+        if ( event.key === 'ArrowDown' || event.key === 'ArrowUp' ) {
+          event.preventDefault();
+          if ( ! is_open ) {
+            open();
+          } else {
+            set_active( Math.max( 0, active + ( event.key === 'ArrowDown' ? 1 : -1 ) ) );
+          }
+        } else if ( event.key === 'Enter' ) {
+          // Never submits the form around the field
+          event.preventDefault();
+          if ( is_open && active !== -1 ) {
+            pick( $list.children('.csf-picker-option').eq( active ) );
+          }
+        } else if ( event.key === 'Escape' && is_open ) {
+          event.stopPropagation();
+          close();
+        } else if ( event.key === 'Backspace' && $input.val() === '' ) {
+          event.preventDefault();
+          $tags.find('.csf-picker-remove').last().trigger('focus');
+        }
+
+      });
+
+      // Keeps the focus in the input while an option is clicked
+      $list.on( 'mousedown', function( event ) {
+        event.preventDefault();
+      }).on( 'click', '.csf-picker-option', function() {
+        pick( $(this) );
+      }).on( 'mouseenter', '.csf-picker-option', function() {
+        set_active( $list.children('.csf-picker-option').index( this ) );
+      });
+
+      $tags.on( 'click', function( event ) {
+        if ( event.target === this ) {
+          $input.trigger('focus').trigger('click');
+        }
+      }).on( 'click', '.csf-picker-remove', function() {
+        remove_value( $(this).parent().data('value') );
+      }).on( 'keydown', '.csf-picker-remove', function( event ) {
+        if ( event.key === 'Backspace' || event.key === 'Delete' ) {
+          event.preventDefault();
+          remove_value( $(this).parent().data('value') );
+        }
+      });
+
+      if ( is_multiple && $source.hasClass('csf-picker-sortable') ) {
+        $tags.addClass('csf-picker-sortable').sortable({
+          items: '.csf-picker-tag',
+          cancel: 'input,button',
+          cursor: 'move',
+          tolerance: 'pointer',
+          placeholder: 'csf-picker-placeholder',
+          start: function( event, ui ) {
+            ui.placeholder.width( ui.item.innerWidth() ).height( ui.item.innerHeight() );
+          },
+          update: function() {
+            set_values( $tags.children('.csf-picker-tag').map( function() { return $(this).data('value'); }).get() );
+          }
+        });
+      }
+
+      draw_tags();
+      $source.after( $box );
 
     });
   };
@@ -2296,7 +2410,6 @@
         $this.children('.csf-field-backup').csf_field_backup();
         $this.children('.csf-field-background').csf_field_background();
         $this.children('.csf-field-date').csf_field_date();
-        $this.children('.csf-field-datetime').csf_field_datetime();
         $this.children('.csf-field-fieldset').csf_field_fieldset();
         $this.children('.csf-field-gallery').csf_field_gallery();
         $this.children('.csf-field-group').csf_field_group();
@@ -2319,8 +2432,8 @@
         $this.children('.csf-field-link_color').find('.csf-color').csf_color();
         $this.children('.csf-field-typography').find('.csf-color').csf_color();
 
-        // Field chosenjs
-        $this.children('.csf-field-select').find('.csf-chosen').csf_chosen();
+        // Field select
+        $this.children('.csf-field-select').find('.csf-picker').csf_picker();
 
         // Field Checkbox
         $this.children('.csf-field-checkbox').find('.csf-checkbox').csf_checkbox();

@@ -18,7 +18,7 @@ Testimonials are how visitors decide whether to trust you. B Testimonial lets yo
 You can change colours, sizes, columns, navigation arrows, pagination dots, autoplay and slider speed.
 
 = Gutenberg Block =
-- Go to Post/Page Editor and add the "B Testimonial" block.
+- Go to Post/Page Editor and add the "Testimonial" block.
 - Pick one of the ready-made designs, add your testimonials and customise them live.
 - Publish.
 
@@ -52,7 +52,7 @@ Already using Strong Testimonials or Real Testimonials? **Testimonial > Import /
 * Gutenberg block with live preview
 * Shortcode generator with a visual settings panel
 * Responsive columns in the shortcode: set how many testimonials show on desktop, laptop, tablet and mobile
-* Star ratings, photo, name and job title. The shortcode can hide each of them, the block can hide the job title and the rating
+* Star ratings, photo, name and job title. The shortcode can hide each of them, the block can hide the job title and the rating in designs 1 to 5
 * Colour settings, and font sizes for the name, job title and review in the block
 * Autoplay, loop, mouse drag, touch/swipe, pause-on-hover, navigation arrows and dots
 * Read more / read less for long reviews, also with Bangla, Arabic and other scripts
@@ -141,8 +141,8 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * **Source:** Premium edition from https://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework), modified by bPlugins (build v2.3.1-bpl.2). The unminified source ships in the folder, and `admin/codestar-framework/CHANGES.md` lists every change from upstream.
 * **License:** GPLv2 - https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md
 * **Bundling:** Codestar allows both the free and the premium edition to be bundled in free plugins on WordPress.org. See the License section of https://github.com/Codestar/codestar-framework#license
-* **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed. Only these fields ship in this plugin: button_set, color, color_group, number, select, spacing, switcher, text, textarea, upload.
-* **Bundled in it:** flatpickr 4.6.13, Chosen 1.8.7, Chosen Order 1.2.1, ajax-chosen, jQuery Interdependencies (all MIT), jQuery serializeObject 2.5.0 (BSD), Font Awesome Free 7.3.1 (CC BY 4.0, SIL OFL 1.1, MIT).
+* **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed; the welcome page and its styles are removed; flatpickr is removed and the Chosen library is replaced by a small select with search; the text domain is `b-testimonial`. Only these fields ship in this plugin: button_set, color, color_group, number, select, spacing, switcher, text, textarea, upload.
+* **Bundled in it:** jQuery Interdependencies (MIT), jQuery serializeObject 2.5.0 (BSD), Font Awesome Free 7.3.1 (CC BY 4.0, SIL OFL 1.1, MIT).
 
 == Changelog ==
 
@@ -152,7 +152,7 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Removed: the opt-in screen that opened after activation. It no longer sent anything. Activation now opens the Demo & Help page once.
 * Removed: the "Upgrade" buttons on the dashboard. There is no Pro version.
 * Security: exported CSV files can no longer run formulas when opened in a spreadsheet.
-* Security: the submission form now limits each visitor to five testimonials in ten minutes and never stores the same submission twice.
+* Security: the submission form now limits each visitor to five testimonials in ten minutes and does not store the same submission again when the page is reloaded.
 * Fixed: uninstalling with "delete data" switched on now also removes trashed testimonials and the categories.
 * Fixed: Elementor form and rating widgets showed apostrophes as HTML codes.
 * Fixed: a broken #bts-filter= link no longer stops the category filter.
@@ -165,7 +165,21 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: "Read more" works on pages with the grid, masonry and list layouts.
 * Fixed: long reviews are no longer cut at 1000 characters when opened with "Read more".
 * Fixed: styles no longer change other parts of the theme or the admin area.
-* Fixed: settings no longer disappear or get lost when another plugin or theme on the site brings its own copy of Codestar Framework.
+* Fixed: the settings boxes stay and saved settings no longer get lost when another plugin or theme on the site brings its own copy of Codestar Framework.
+* Security: the email address of a visitor who sent a testimonial is only shown to people who can edit that testimonial.
+* Fixed: deleting a second copy of the plugin no longer removes the settings or the testimonials of the active copy.
+* Fixed: the example reviews of a new block are not in the structured data of the page.
+* Fixed: blocks saved by Authors and Contributors keep their design, colors and slider on the page.
+* Fixed: sliders start when another plugin delays the scripts.
+* Fixed: the category filter works in the masonry layout and in design 18, and with the same shortcode twice on a page.
+* Fixed: two testimonial forms on one page no longer mix up their ratings and categories.
+* Fixed: with auto_publish the thank-you text and the email say that the testimonial is online.
+* Fixed: designs 2 to 5 of the shortcode no longer show empty stars when there is no rating.
+* Fixed: CSV files from Excel can be imported with semicolons or tabs, accents and dates such as 25/12/2025.
+* Fixed: the hover colors of design 8 work in the block.
+* Fixed: the columns and the gap of the grid, masonry and list layouts can be changed in the block settings.
+* Fixed: "Select Testimonials Manually" lists all testimonials, not only the ten newest, and dragging no longer drops the ones that were not in the list.
+* Fixed: all options of the "Slider Settings" tab are visible when the slider layout is chosen.
 * Fixed: the slider arrows placed in the middle are visible again on both sides, in every design.
 * Fixed: the star ratings show up in the Elementor editor.
 * Fixed: the last characters of an exported CSV file are no longer cut off.
@@ -181,10 +195,13 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: the testimonial form keeps the text when it could not be sent.
 * Fixed: uninstalling on a multisite network cleans every site.
 * Removed: the "Lazy Load" and "Show Testimonial Title" settings, which never did anything.
+* Changed: the block settings only show the switches, colors and font sizes that the selected design uses.
 * Changed: the stars, quotes and column icons are redrawn.
 * Changed: Codestar Framework updated to 2.3.1.
-* Changed: more labels in the slider and the settings can be translated.
+* Changed: the boxes that select testimonials and categories no longer use the Chosen library. They also work with the keyboard, and your selections stay as they are.
+* Changed: more labels in the slider and the settings can be translated, also the texts of the settings boxes and the dashboard.
 * Changed: internal names, including the bts_schema_ and bts_submission_ filters added in 1.3.0 and 1.5.0, now start with btstm_. Shortcodes, blocks and saved data are unchanged.
+* Note: empty the page cache after the update. Pages cached with an older version ask for script files that are gone, so their sliders do not start.
 
 = 1.5.1 - 25 Oct, 2026 =
 * Security: Backup, import and reset actions now require administrator permission; fixed a crash caused by custom rating sentences; hardened structured-data output; restricted REST access to internal post types; removed unused code.

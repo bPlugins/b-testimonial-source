@@ -121,7 +121,7 @@ class btsshortcode{
             // A real click-to-copy button rather than a coloured read-only input with a
             // "Copy To Clipboard" label that never copied anything.
             printf(
-                '<button type="button" class="btsAdminCode btsCopy btsCopy--compact" data-bts-copy="%1$s">%2$s</button>',
+                '<button type="button" class="btstmAdminCode btstmCopy btstmCopy--compact" data-btstm-copy="%1$s">%2$s</button>',
                 esc_attr( $shortcode ),
                 esc_html( $shortcode )
             );
@@ -146,30 +146,30 @@ class btsshortcode{
             $shortcode = sprintf( "[b_testimonial id='%d']", (int) $post->ID );
             $template  = sprintf( '<?php echo do_shortcode( \'[b_testimonial id="%d"]\' ); ?>', (int) $post->ID );
         ?>
-        <div class="btsAdminCard btsShortcodeCard">
-            <div class="btsAdminCard__header">
-                <h2 class="btsAdminCard__title">
+        <div class="btstmAdminCard btstmShortcodeCard">
+            <div class="btstmAdminCard__header">
+                <h2 class="btstmAdminCard__title">
                     <span class="dashicons dashicons-testimonial"></span>
                     <?php esc_html_e( 'Use this testimonial slider', 'b-testimonial' ); ?>
                 </h2>
-                <a class="btsAdminCard__link" href="https://bplugins.com/support/" target="_blank" rel="noopener noreferrer">
+                <a class="btstmAdminCard__link" href="https://bplugins.com/support/" target="_blank" rel="noopener noreferrer">
                     <?php esc_html_e( 'Get support', 'b-testimonial' ); ?> &rarr;
                 </a>
             </div>
 
-            <div class="btsShortcodeCard__grid">
-                <div class="btsShortcodeCard__col">
-                    <h3 class="btsAdminHeading"><?php esc_html_e( 'Shortcode', 'b-testimonial' ); ?></h3>
-                    <p class="btsAdminText"><?php esc_html_e( 'Paste this into any post, page or widget.', 'b-testimonial' ); ?></p>
-                    <button type="button" class="btsAdminCode btsCopy" data-bts-copy="<?php echo esc_attr( $shortcode ); ?>">
+            <div class="btstmShortcodeCard__grid">
+                <div class="btstmShortcodeCard__col">
+                    <h3 class="btstmAdminHeading"><?php esc_html_e( 'Shortcode', 'b-testimonial' ); ?></h3>
+                    <p class="btstmAdminText"><?php esc_html_e( 'Paste this into any post, page or widget.', 'b-testimonial' ); ?></p>
+                    <button type="button" class="btstmAdminCode btstmCopy" data-btstm-copy="<?php echo esc_attr( $shortcode ); ?>">
                         <?php echo esc_html( $shortcode ); ?>
                     </button>
                 </div>
 
-                <div class="btsShortcodeCard__col">
-                    <h3 class="btsAdminHeading"><?php esc_html_e( 'Template include', 'b-testimonial' ); ?></h3>
-                    <p class="btsAdminText"><?php esc_html_e( 'Or call it directly from a PHP template file.', 'b-testimonial' ); ?></p>
-                    <button type="button" class="btsAdminCode btsCopy" data-bts-copy="<?php echo esc_attr( $template ); ?>">
+                <div class="btstmShortcodeCard__col">
+                    <h3 class="btstmAdminHeading"><?php esc_html_e( 'Template include', 'b-testimonial' ); ?></h3>
+                    <p class="btstmAdminText"><?php esc_html_e( 'Or call it directly from a PHP template file.', 'b-testimonial' ); ?></p>
+                    <button type="button" class="btstmAdminCode btstmCopy" data-btstm-copy="<?php echo esc_attr( $template ); ?>">
                         <?php echo esc_html( $template ); ?>
                     </button>
                 </div>

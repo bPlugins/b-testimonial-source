@@ -17,6 +17,31 @@ const dropGoogleFontImports = {
   },
 };
 
+// Shared styles for things this plugin does not have: an upgrade button, a plan badge and extra links.
+const dropUnusedStyles = {
+  postcssPlugin: "drop-unused-styles",
+  Rule: (rule) => {
+    if (rule.selectors.every((selector) => /\.(upgrade|isFree|ghostBtn|linkButton)/.test(selector))) {
+      rule.remove();
+    }
+  },
+};
+
+// The texts of bpl-tools have no text domain. They get the one of this plugin, so they
+// land in its .pot file and can be translated.
+const DOMAIN_POSITION = { __: 1, _x: 2, _n: 3, _nx: 4 };
+const addTextDomain = ({ types: t }) => ({
+  visitor: {
+    CallExpression(path) {
+      const { callee, arguments: args } = path.node;
+
+      if (t.isIdentifier(callee) && args.length === DOMAIN_POSITION[callee.name]) {
+        args.push(t.stringLiteral("b-testimonial"));
+      }
+    },
+  },
+});
+
 module.exports = (env, argv) => {
   function isDev() {
     return argv.mode === "development";
@@ -31,7 +56,7 @@ module.exports = (env, argv) => {
       filename: "[name].js",
     },
     optimization: {
-      minimizer: [new TerserPlugin()],
+      minimizer: [new TerserPlugin({ extractComments: false })],
     },
     plugins: [
       new CleanWebpackPlugin(),
@@ -48,7 +73,7 @@ module.exports = (env, argv) => {
           use: [
             MiniCssExtractPlugin.loader,
             "css-loader",
-            { loader: "postcss-loader", options: { postcssOptions: { plugins: [dropGoogleFontImports] } } },
+            { loader: "postcss-loader", options: { postcssOptions: { plugins: [dropGoogleFontImports, dropUnusedStyles] } } },
             "sass-loader",
           ],
         },
@@ -64,6 +89,7 @@ module.exports = (env, argv) => {
           use: {
             loader: "babel-loader",
             options: {
+              plugins: [addTextDomain],
               presets: [
                 ["@babel/preset-env", { targets: "defaults" }],
                 [
@@ -71,6 +97,8 @@ module.exports = (env, argv) => {
                   {
                     pragma: "wp.element.createElement",
                     pragmaFrag: "wp.element.Fragment",
+                    // Lets the build leave out drawings that no screen uses.
+                    pure: true,
                     development: isDev(),
                   },
                 ],

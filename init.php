@@ -200,6 +200,7 @@ class BTSTM {
 				__( 'If you like <strong>Testimonial</strong>, please <a href="%s" target="_blank">leave a review</a> on WordPress.org. It helps us a lot.', 'b-testimonial' ),
 				esc_url( $url )
 			);
+			$text = wp_kses( $text, array( 'strong' => array(), 'a' => array( 'href' => true, 'target' => true ) ) );
 		}
 
 		return $text;

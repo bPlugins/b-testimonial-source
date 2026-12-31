@@ -4,7 +4,7 @@
  *
  * A row of buttons above the testimonials. Everything is already on the page, so
  * filtering hides non-matching items rather than making a request - no spinner, works
- * with JavaScript disabled (the bar is simply never shown), and no extra queries.
+ * with JavaScript disabled (the bar is hidden then), and no extra queries.
  *
  * @package b-testimonial
  */
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * The value of the `data-bts-terms` attribute for one testimonial.
+ * The value of the `data-btstm-terms` attribute for one testimonial.
  *
  * Printed on every item whether or not the filter is switched on: it costs a few
  * bytes and means turning the filter on never needs the content re-saved.
@@ -94,23 +94,24 @@ function btstm_filter_bar( $terms, $target, $all_label = '' ) {
 	$all_label = '' !== trim( (string) $all_label ) ? $all_label : __( 'All', 'b-testimonial' );
 
 	$html = sprintf(
-		'<div class="btsFilter" data-bts-filter-for="%s" role="group" aria-label="%s">',
+		'<div class="btstmFilter" data-btstm-filter-for="%s" role="group" aria-label="%s">',
 		esc_attr( $target ),
 		esc_attr__( 'Filter testimonials by category', 'b-testimonial' )
 	);
 
 	$html .= sprintf(
-		'<button type="button" class="btsFilter__button is-active" data-bts-term="" aria-pressed="true">%s</button>',
+		'<button type="button" class="btstmFilter__button is-active" data-btstm-term="" aria-pressed="true">%s</button>',
 		esc_html( $all_label )
 	);
 
 	foreach ( $terms as $term ) {
 		$html .= sprintf(
-			'<button type="button" class="btsFilter__button" data-bts-term="%1$s" aria-pressed="false">%2$s</button>',
+			'<button type="button" class="btstmFilter__button" data-btstm-term="%1$s" aria-pressed="false">%2$s</button>',
 			esc_attr( $term->slug ),
 			esc_html( $term->name )
 		);
 	}
 
-	return $html . '</div>';
+	// The buttons do nothing without JavaScript.
+	return $html . '</div><noscript><style>.btstmFilter{display:none}</style></noscript>';
 }

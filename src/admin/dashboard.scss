@@ -19,7 +19,7 @@
 @import '../../../bpl-tools/Admin/style.scss';
 
 /* WordPress' own admin chrome around a full-bleed dashboard. */
-#btsDashboard {
+#btstmDashboard {
 	margin: 0;
 }
 
@@ -28,7 +28,7 @@
 	padding-left: 0;
 }
 
-#btsDashboard .bPlDashboard {
+#btstmDashboard .bPlDashboard {
 	.bPlDashboardContainer {
 		max-width: 1400px;
 	}

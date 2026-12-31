@@ -100,7 +100,7 @@ class Dashboard {
 		);
 
 		printf(
-			'<div id="btsDashboard" data-info="%s"></div>',
+			'<div id="btstmDashboard" data-info="%s"></div>',
 			esc_attr( wp_json_encode( $data ) )
 		);
 	}

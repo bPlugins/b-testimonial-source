@@ -515,4 +515,5 @@
   }
 
   window.btstmSlider = { init: init, Slider: BtsSlider };
+  document.dispatchEvent(new Event("btstm-slider-ready"));
 })(window, document);

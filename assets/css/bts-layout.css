@@ -123,46 +123,46 @@
    slider. Lives here rather than in the design stylesheet because it is not tied
    to any one design. */
 
-.btsRatingSummary {
+.btstmRatingSummary {
   --btstm-summary-gap: 10px;
   color: var(--btstm-content, #1b2e4b);
   font-size: 15px;
   line-height: 1.4;
 }
 
-.btsRatingSummary--inline {
+.btstmRatingSummary--inline {
   display: flex;
   align-items: center;
   gap: var(--btstm-summary-gap);
   flex-wrap: wrap;
 }
 
-.btsRatingSummary--stacked,
-.btsRatingSummary--breakdown {
+.btstmRatingSummary--stacked,
+.btstmRatingSummary--breakdown {
   display: flex;
   flex-direction: column;
   gap: var(--btstm-summary-gap);
   align-items: flex-start;
 }
 
-.btsRatingSummary__stars ul {
+.btstmRatingSummary__stars ul {
   display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.btsRatingSummary__average {
+.btstmRatingSummary__average {
   font-size: 1.35em;
   font-weight: 700;
   color: var(--btstm-title, #070127);
 }
 
-.btsRatingSummary__count {
+.btstmRatingSummary__count {
   opacity: 0.75;
 }
 
-.btsRatingSummary__breakdown {
+.btstmRatingSummary__breakdown {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -170,7 +170,7 @@
   max-width: 320px;
 }
 
-.btsRatingSummary__breakdown li {
+.btstmRatingSummary__breakdown li {
   display: grid;
   grid-template-columns: 4.5em 1fr 3em;
   align-items: center;
@@ -178,7 +178,7 @@
   margin: 0 0 4px;
 }
 
-.btsRatingSummary__bar {
+.btstmRatingSummary__bar {
   display: block;
   height: 8px;
   border-radius: 4px;
@@ -186,13 +186,13 @@
   overflow: hidden;
 }
 
-.btsRatingSummary__bar > span {
+.btstmRatingSummary__bar > span {
   display: block;
   height: 100%;
   background: var(--btstm-primary, #0b81ee);
 }
 
-.btsRatingSummary__n {
+.btstmRatingSummary__n {
   text-align: right;
   opacity: 0.75;
   font-variant-numeric: tabular-nums;
@@ -203,14 +203,19 @@
    filter only toggles [hidden] - there is no request and no layout shift
    beyond the items themselves. */
 
-.btsFilter {
+/* Designs and the masonry layout set their own display value. */
+.btstm-shortcode .item[hidden] {
+  display: none !important;
+}
+
+.btstmFilter {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 20px;
 }
 
-.btsFilter__button {
+.btstmFilter__button {
   appearance: none;
   cursor: pointer;
   font: inherit;
@@ -224,17 +229,17 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.btsFilter__button:hover {
+.btstmFilter__button:hover {
   border-color: var(--btstm-primary, #0b81ee);
   color: var(--btstm-primary, #0b81ee);
 }
 
-.btsFilter__button:focus-visible {
+.btstmFilter__button:focus-visible {
   outline: 2px solid var(--btstm-primary, #0b81ee);
   outline-offset: 2px;
 }
 
-.btsFilter__button.is-active {
+.btstmFilter__button.is-active {
   background: var(--btstm-primary, #0b81ee);
   border-color: var(--btstm-primary, #0b81ee);
   color: #fff;

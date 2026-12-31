@@ -35,7 +35,6 @@
  *     03. 10. Field: color_group
  *     03. 11. Field: fieldset
  *     03. 12. Field: date
- *     03. 13. Field: datetime
  *     03. 14. Field: gallery
  *     03. 15. Field: group
  *     03. 16. Field: icon
@@ -74,7 +73,6 @@
  *     09. 02. Gutenberg Modal
  *     09. 03. Icon Modal
  * 10. Helper
- * 11. Welcome Page
  * 12. Responsive
  * 13. Others
  *
@@ -91,7 +89,5 @@
 @import "partials/profile";
 @import "partials/modal";
 @import "partials/helper";
-@import "partials/welcome";
 @import "partials/responsive";
-@import "partials/chosen";
-@import "partials/flatpickr";
+@import "partials/picker";

@@ -13,7 +13,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Default constants
     public static $premium  = true;
-    public static $version  = '2.3.1';
+    public static $version  = '2.3.1.1';
     public static $dir      = '';
     public static $url      = '';
     public static $css      = '';
@@ -477,7 +477,9 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
 
     // Setup textdomain
     public static function textdomain() {
-      load_textdomain( 'csf', self::$dir .'/languages/'. determine_locale() .'.mo' );
+      // The language pack of the plugin comes first, these files fill in what it lacks.
+      get_translations_for_domain( 'b-testimonial' );
+      load_textdomain( 'b-testimonial', self::$dir .'/languages/'. determine_locale() .'.mo' );
     }
 
     // Set all of used fields
@@ -610,11 +612,12 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
       wp_localize_script( 'csf', 'csf_vars', array(
         'color_palette'     => apply_filters( 'csf_color_palette', array() ),
         'i18n'              => array(
-          'confirm'         => esc_html__( 'Are you sure?', 'csf' ),
+          'confirm'         => esc_html__( 'Are you sure?', 'b-testimonial' ),
           /* translators: %s: minimum number of characters to type. */
-          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'csf' ),
-          'searching_text'  => esc_html__( 'Searching...', 'csf' ),
-          'no_results_text' => esc_html__( 'No results found.', 'csf' ),
+          'typing_text'     => esc_html__( 'Please enter %s or more characters', 'b-testimonial' ),
+          'searching_text'  => esc_html__( 'Searching...', 'b-testimonial' ),
+          'no_results_text' => esc_html__( 'No results found.', 'b-testimonial' ),
+          'remove_text'     => esc_html__( 'Remove', 'b-testimonial' ),
         ),
       ) );
 
@@ -670,7 +673,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
         $field_type = $field['type'];
 
         $field            = array();
-        $field['content'] = esc_html__( 'Oops! Not allowed.', 'csf' ) .' <strong>('. $field_type .')</strong>';
+        $field['content'] = esc_html__( 'Oops! Not allowed.', 'b-testimonial' ) .' <strong>('. $field_type .')</strong>';
         $field['type']    = 'notice';
         $field['style']   = 'danger';
 
@@ -738,11 +741,11 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           $instance = new $classname( $field, $value, $unique, $where, $parent );
           $instance->render();
         } else {
-          echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+          echo '<p>'. esc_html__( 'Field not found!', 'b-testimonial' ) .'</p>';
         }
 
       } else {
-        echo '<p>'. esc_html__( 'Field not found!', 'csf' ) .'</p>';
+        echo '<p>'. esc_html__( 'Field not found!', 'b-testimonial' ) .'</p>';
       }
 
       echo ( ! empty( $field['title'] ) ) ? '</div>' : '';

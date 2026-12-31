@@ -54,10 +54,18 @@ class SliderWidget extends Widget_Base {
 				'no_shortcodes',
 				array(
 					'type'            => Controls_Manager::RAW_HTML,
-					'raw'             => sprintf(
-						/* translators: %s: link to the shortcode screen. */
-						__( 'No testimonial designs yet. <a href="%s" target="_blank">Create one first</a>, then choose it here.', 'b-testimonial' ),
-						esc_url( admin_url( 'post-new.php?post_type=btsshortcode' ) )
+					'raw'             => wp_kses(
+						sprintf(
+							/* translators: %s: link to the shortcode screen. */
+							__( 'No testimonial designs yet. <a href="%s" target="_blank">Create one first</a>, then choose it here.', 'b-testimonial' ),
+							esc_url( admin_url( 'post-new.php?post_type=btsshortcode' ) )
+						),
+						array(
+							'a' => array(
+								'href'   => true,
+								'target' => true,
+							),
+						)
 					),
 					'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
 				)

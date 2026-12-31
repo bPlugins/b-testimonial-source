@@ -34,24 +34,22 @@ function btstm_normalise_block_markup( $block_content, $block ) {
 		return $block_content;
 	}
 
-	// id="bts3" class="bTestimonial owl-carousel …"  ->  class="bts-t3 bTestimonial …"
-	$block_content = preg_replace_callback(
-		'/\sid="bts(\d{1,2})"(\s+class="([^"]*)")?/',
-		static function ( $matches ) {
-			$template = 'bts-t' . $matches[1];
-			$classes  = isset( $matches[3] ) ? trim( $matches[3] ) : '';
+	$block_content = btstm_restore_block_styles( $block_content, $block['attrs'] ?? array() );
 
-			if ( '' !== $classes && false !== strpos( ' ' . $classes . ' ', ' ' . $template . ' ' ) ) {
-				// Already carries the class (markup saved by a newer version).
-				return ' class="' . $classes . '"';
-			}
+	// id="bts3" becomes the class bts-t3. Not with a pattern: WordPress changes the order of the
+	// attributes when somebody without "unfiltered_html" saves the block.
+	$tags = new WP_HTML_Tag_Processor( $block_content );
 
-			$classes = trim( $template . ' ' . $classes );
+	while ( $tags->next_tag() ) {
+		$id = $tags->get_attribute( 'id' );
 
-			return ' class="' . $classes . '"';
-		},
-		$block_content
-	);
+		if ( is_string( $id ) && preg_match( '/^bts(\d{1,2})$/', $id, $matches ) ) {
+			$tags->remove_attribute( 'id' );
+			$tags->add_class( 'bts-t' . $matches[1] );
+		}
+	}
+
+	$block_content = $tags->get_updated_html();
 
 	/**
 	 * Every star rating in a slider carried the same id="bTestimonialRating". The
@@ -68,6 +66,9 @@ function btstm_normalise_block_markup( $block_content, $block ) {
 		// Any that were not in the expected attribute order simply lose the id.
 		$block_content = str_replace( ' id="bTestimonialRating"', '', $block_content );
 	}
+
+	// Design 8 saved its hover colours for #bts8, the id that is replaced above.
+	$block_content = preg_replace( '/(#block-[\w-]*\s+)#bts(\d{1,2})(?=\s)/', '$1.bts-t$2', $block_content );
 
 	// Releases before 1.5.2 saved a remote stock photo as the default photo. The
 	// bundled avatar is shown instead, so the remote image is never loaded.
@@ -127,6 +128,118 @@ function btstm_normalise_block_markup( $block_content, $block ) {
 	}
 
 	return $block_content;
+}
+
+/**
+ * Give a block back what WordPress removed when it was saved.
+ *
+ * Users without the "unfiltered_html" capability (Authors, Contributors, site admins of a
+ * network) lose the settings attribute and the <style> tags. The slider then never starts and
+ * the CSS is printed as text. Both are built again from the block attributes, every value
+ * cleaned. The content in the database stays as it is.
+ *
+ * @param string $html  Block HTML.
+ * @param array  $attrs Block attributes.
+ * @return string
+ */
+function btstm_restore_block_styles( $html, $attrs ) {
+	if ( false !== strpos( $html, '<style' ) || ! preg_match( '/<div id="content-([\w-]*)"/', $html, $found ) ) {
+		return $html;
+	}
+
+	$type = WP_Block_Type_Registry::get_instance()->get_registered( 'bplugins/b-testimonial' );
+
+	foreach ( $type ? (array) $type->attributes : array() as $key => $schema ) {
+		if ( ! isset( $attrs[ $key ] ) && isset( $schema['default'] ) ) {
+			$attrs[ $key ] = $schema['default'];
+		}
+	}
+
+	$template = is_string( $attrs['template'] ?? '' ) ? $attrs['template'] ?? '' : '';
+	$colors   = array( 'section' => $attrs['sectionBackground'] ?? '' ) + (array) ( $attrs['navColor'] ?? array() ) + (array) ( $attrs['color'][ $template ] ?? array() );
+	$scope    = '#block-' . $found[1];
+	$css      = '@ .owl-nav .owl-next:before,@ .owl-nav .owl-prev:before{color:{navigationColor};background:{navigationBackground}}'
+		. '@ .owl-nav .owl-next:hover:before,@ .owl-nav .owl-prev:hover:before{color:{navigationHoverColor};background:{navigationHoverBackground}}'
+		. '@ .bTestimonial h3{color:{personNameColor} !important;font-size:{nameFontSize}px !important}'
+		. '@ .bTestimonial span.post{color:{designationColor} !important;font-size:{designationFontSize}px !important}'
+		. '@ .bTestimonial .description p{color:{reviewContentColor} !important;font-size:{contentFontSize}px !important}'
+		. '#content-' . $found[1] . '{background:{section}}'
+		. ( btstm_block_design_css()[ $template ] ?? '' );
+
+	foreach ( array( 'dots' => 'paginationTopMargin', 'nav' => 'navigationTopMargin' ) as $part => $key ) {
+		if ( absint( $attrs[ $key ] ?? 0 ) ) {
+			$css .= '@ .owl-' . $part . '{margin-top:' . absint( $attrs[ $key ] ) . 'px}';
+		}
+	}
+
+	$css = preg_replace_callback(
+		'/\{(\w+)\}/',
+		static function ( $matches ) use ( $attrs, $colors ) {
+			if ( 'FontSize' === substr( $matches[1], -8 ) ) {
+				return (string) btstm_sanitize_css_length( $attrs[ $matches[1] ] ?? 15, 15 );
+			}
+
+			$color = $colors[ $matches[1] ] ?? '';
+
+			// The section background can be a gradient.
+			if ( is_string( $color ) && preg_match( '/^(repeating-)?(linear|radial|conic)-gradient\([^<>{};:]+\)$/', $color ) && safecss_filter_attr( 'background:' . $color ) === 'background:' . $color ) {
+				return $color;
+			}
+
+			return btstm_sanitize_css_color( $color, '' );
+		},
+		str_replace( '@', $scope, $css )
+	);
+
+	// The CSS that is left as text: after the content wrapper and in front of the slides.
+	$html = preg_replace( '/(<div id="content-[^>]*>)[^<]*/', '$1', $html, 1 );
+	$html = preg_replace( '/>[^<>]*#block-[^<]*(?=<div id="bts\d)/', '>', $html, 1 );
+	$html = preg_replace( '/(<div id="content-[^>]*>)/', '$1<style>' . $css . '</style>', $html, 1 );
+
+	$slider = (array) ( $attrs['sliderSettings'] ?? array() );
+	$slider = array_map(
+		static function ( $value ) {
+			return 'on' === $value ? true : ( 'off' === $value ? false : $value );
+		},
+		$slider
+	);
+
+	// Which values hold on phones and which from 576px on, the same way the editor saves it.
+	$slider['responsive'] = array( 576 => array_filter( array_diff_key( $slider, array( 'responsive' => 1 ) ), 'is_bool' ) );
+
+	$tags = new WP_HTML_Tag_Processor( $html );
+
+	if ( $tags->next_tag( array( 'class_name' => 'bTestimonialSettings' ) ) && null === $tags->get_attribute( 'settings' ) ) {
+		$tags->set_attribute( 'settings', wp_json_encode( $slider ) );
+	}
+
+	return $tags->get_updated_html();
+}
+
+/**
+ * The CSS the block templates save next to their slides. @ is the block, {name} a colour.
+ *
+ * @return string[]
+ */
+function btstm_block_design_css() {
+	return array(
+		'three'     => '@ .item .bts3-top-background{background:{itemTopBoxBackgroundColor}}@ .item{background:{itemBackgroundColor}}',
+		'six'       => '@ .testimonial .description:before,@ .testimonial .description:after{border-color:{contentBoxShadowColor} transparent transparent}',
+		'seven'     => '@ .testimonial{background:{contentBoxColor}}@ .testimonial:before,@ .testimonial:after{border-top:40px solid {contentBoxColor}}',
+		'eight'     => '@ .bts-t8 .testimonial:hover,@ .bts-t8 .testimonial:hover .testimonial-content{border-color:{footerBoxHoverBackground}}@ .testimonial .testimonial-content:after{background:{footerBoxHoverBackground}}@ .testimonial:hover .pic{background:{footerBoxHoverBackground}}@ .bts-t8 .testimonial:hover h3.title{color:{nameHoverColor} !important}@ .bts-t8 .testimonial:hover span.post{color:{designationHoverColor} !important}',
+		'ten'       => '@ .testimonial .description:before{color:{quoteColor}}',
+		'eleven'    => '@ .testimonial-review:before{border-top-color:{testimonialBackground}}@ .testimonial-title{color:{personNameColor}}@ .testimonial-title small{color:{designationColor}}',
+		'twelve'    => '@ .testimonial{background:{testimonialBackground}}@ .testimonial-title{color:{personNameColor} !important;font-size:{nameFontSize}px !important}@ .testimonial-title small{color:{designationColor} !important;font-size:{designationFontSize}px !important}',
+		'thirteen'  => '@ .testimonial .content{background:{testimonialOneBackground}}@ div.owl-item:nth-child(2n) .content{background:{testimonialTwoBackground}}@ div.owl-item:nth-child(3n + 1) .content{background:{testimonialThreeBackground}}',
+		'fourteen'  => '@ .testimonial-bg.bg:before{background:{section};color:{quoteColor}}@ .testimonial-bg.bg{border-color:{testimonialBorderColor}}@ .testimonial .description:after{background:{section};border-color:{reviewContentColor}}@ .testimonial .description:before{border-color:{reviewContentColor}}',
+		'fifteen'   => '@ .testimonial:before{background:{testimonialRightAndBottomBg}}',
+		'sixteen'   => '@ .testimonial:after{border-bottom-color:{imageStandColor}}@ .testimonial{border-left-color:{imageStandColor}}@ .testimonial .pic{border-color:{imageStandColor}}',
+		'seventeen' => '@ .testimonial{border-top-color:{middleLineColor}}@ .testimonial h3 small{color:{designationColor} !important;font-size:{designationFontSize}px !important}',
+		'eighteen'  => '@ .testimonial{background:{testimonialBackground}}@ .testimonial .pic{border-color:{testimonialBackground}}',
+		'nineteen'  => '@ .testimonial{border-left-color:{borderColor}}@ .testimonial:before{border-top-color:{borderColor};border-right-color:{borderColor}}@ .testimonial:after{border-bottom-color:{borderColor};border-right-color:{borderColor}}',
+		'twenty'    => '@ .testimonial .description,@ .testimonial .description:before,@ .testimonial .description:after,@ .testimonial .title:before{background:{testimonialBackground}}@ .testimonial .testimonial-content:after{border-top-color:{testimonialBackground}}@ .testimonial .testimonial-profile{border-color:{testimonialBackground}}',
+		'twentyone' => '@ .testimonial{background:{testimonialBackground}}@ .testimonial:before{border-bottom-color:{topLeftCornerColor};border-left-color:{section}}',
+	);
 }
 
 /**

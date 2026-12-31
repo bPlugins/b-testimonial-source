@@ -18,7 +18,7 @@
 <?php $this->css .= ob_get_clean(); ?>
 <div class="<?php echo esc_attr( $layout_class ); ?> carousel<?php echo esc_attr($id); ?> bts<?php echo esc_attr($sid); ?> show_all_less equal_height_description <?php echo esc_attr($nav_position); ?> bts-t2">
     <?php while($query->have_posts()): $query->the_post(); $id = get_the_ID(); $star = $this->get_testimonial($id, 'bts_ratting', null, $rating);?>
-    <div class="item" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+    <div class="item" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
         <div class="description">
             <p class="show_all"><?php echo wp_kses_post($this->get_testimonial($id, 'bts_feedback', '', $content)); ?><a href="#" class="bts3-show-less" data-id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html($read_less); ?></a></p>
 
@@ -30,7 +30,7 @@
                 <h4><?php echo esc_html($this->get_testimonial($id, 'bts_designation', '', $designation)) ?></h4>
                 <div class="testimonial-rating">
                     <ul class="d-flex">
-                        <?php echo wp_kses( btstm_stars_markup( $star ), btstm_star_allowed_html() ); ?>
+                        <?php if ( $star ) { echo wp_kses( btstm_stars_markup( $star ), btstm_star_allowed_html() ); } ?>
                     </ul>
                 </div>
             </div>

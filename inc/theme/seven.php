@@ -34,7 +34,7 @@ $v_box = btstm_sanitize_css_color( $this->get_option( $sid, 'bts_content_box_col
 		$id   = get_the_ID();
 		$star = $this->get_testimonial( $id, 'bts_ratting', null, $rating );
 		?>
-	<div class="testimonial item" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+	<div class="testimonial item" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
 		<?php
 		echo '<span class="icon fa fa-quote-left"></span>';
 		echo '<div class="description">';

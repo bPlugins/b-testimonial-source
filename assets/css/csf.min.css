@@ -54,7 +54,11 @@
   background-color: #fff;
   box-shadow: 0 3px 0 0 var(--btstm-primary, #0b81ee) inset;
 }
-.spt-main-class .csf-metabox .csf-nav ul li .csf-section-active .fa {
+.spt-main-class .csf-nav .csf-tab-icon {
+  font-size: 18px;
+  line-height: 20px;
+}
+.spt-main-class .csf-metabox .csf-nav ul li .csf-section-active .csf-tab-icon {
   color: var(--btstm-primary, #0b81ee);
 }
 .spt-main-class .csf-metabox .csf-nav-background {

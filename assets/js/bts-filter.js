@@ -31,15 +31,25 @@
    * @return {HTMLElement|null}
    */
   function containerFor(bar) {
-    var id = bar.getAttribute("data-bts-filter-for");
+    var id = bar.getAttribute("data-btstm-filter-for");
 
-    if (!id) {
+    // It becomes a selector, and anybody can type the attribute into a page.
+    if (!id || !/^[\w-]+$/.test(id)) {
       return null;
     }
 
     // Not getElementById: these are class names, because ids on repeated markup were
-    // the very thing 1.4.0 set out to remove.
-    return document.querySelector("." + id);
+    // the very thing 1.4.0 set out to remove. The same shortcode can be on a page twice,
+    // so the bar takes the first container that comes after it.
+    var containers = document.querySelectorAll("." + id);
+
+    for (var i = 0; i < containers.length; i++) {
+      if (bar.compareDocumentPosition(containers[i]) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        return containers[i];
+      }
+    }
+
+    return null;
   }
 
   /**
@@ -57,8 +67,8 @@
       container.btstmSlider.destroy();
     }
 
-    Array.prototype.forEach.call(container.querySelectorAll("[data-bts-terms]"), function (item) {
-      var terms = (" " + (item.getAttribute("data-bts-terms") || "") + " ").toLowerCase();
+    Array.prototype.forEach.call(container.querySelectorAll("[data-btstm-terms]"), function (item) {
+      var terms = (" " + (item.getAttribute("data-btstm-terms") || "") + " ").toLowerCase();
 
       // hidden rather than display:none so a design's own display value survives.
       item.hidden = !!term && terms.indexOf(" " + term.toLowerCase() + " ") === -1;
@@ -86,7 +96,7 @@
     }
 
     bar.addEventListener("click", function (event) {
-      var button = event.target.closest("button[data-bts-term]");
+      var button = event.target.closest("button[data-btstm-term]");
 
       if (!button || !bar.contains(button)) {
         return;
@@ -94,7 +104,7 @@
 
       event.preventDefault();
 
-      var term = button.getAttribute("data-bts-term") || "";
+      var term = button.getAttribute("data-btstm-term") || "";
 
       setActive(bar, button);
       apply(container, term);
@@ -110,7 +120,7 @@
       // A malformed hash must not stop the filter from working.
       try {
         wanted = decodeURIComponent(match[1]);
-        target = bar.querySelector('button[data-bts-term="' + wanted.replace(/["\\]/g, "") + '"]');
+        target = bar.querySelector('button[data-btstm-term="' + wanted.replace(/["\\]/g, "") + '"]');
       } catch (e) {
         target = null;
       }
@@ -123,6 +133,6 @@
   }
 
   ready(function () {
-    Array.prototype.forEach.call(document.querySelectorAll(".btsFilter"), initBar);
+    Array.prototype.forEach.call(document.querySelectorAll(".btstmFilter"), initBar);
   });
 })(window, document);

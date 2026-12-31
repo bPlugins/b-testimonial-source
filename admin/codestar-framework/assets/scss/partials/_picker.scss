@@ -1,0 +1,147 @@
+/**
+ * Picker: multiple select with search and drag to reorder
+ */
+.csf-picker-box{
+  position: relative;
+  max-width: 100%;
+
+  ul,
+  li{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .csf-picker-tags{
+    padding: 3px;
+    border: 1px solid #8c8f94;
+    background-color: #fff;
+    cursor: text;
+  }
+
+  &.csf-picker-open .csf-picker-tags{
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+  }
+
+  // Inline boxes: sortable reads other ones as a vertical list
+  .csf-picker-tag,
+  .csf-picker-placeholder,
+  .csf-picker-entry{
+    max-width: calc(100% - 4px);
+    box-sizing: border-box;
+    margin: 2px;
+    vertical-align: top;
+  }
+
+  .csf-picker-tag{
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #c3c4c7;
+    background-color: #f0f0f1;
+    color: #2c3338;
+    font-size: 13px;
+    line-height: 24px;
+
+    span{
+      padding-inline-start: 8px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .csf-picker-sortable .csf-picker-tag{
+    cursor: move;
+  }
+
+  .csf-picker-remove{
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #646970;
+    font-size: 12px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus{
+      color: #b32d2e;
+    }
+
+    &:focus{
+      outline: 2px solid #2271b1;
+      outline-offset: -2px;
+    }
+  }
+
+  .csf-picker-placeholder{
+    display: inline-block;
+    border: 1px dashed #8c8f94;
+  }
+
+  .csf-picker-entry{
+    display: inline-block;
+    width: 180px;
+
+    &:first-child{
+      width: calc(100% - 4px);
+    }
+
+    // The settings boxes style their focused inputs
+    input[type="text"],
+    &.csf-picker-entry input[type="text"]:focus{
+      width: 100%;
+      min-height: 26px;
+      margin: 0;
+      padding: 0 5px;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      line-height: 26px;
+      outline: none;
+    }
+  }
+
+  .csf-picker-list{
+    position: absolute;
+    z-index: 100;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    margin-top: 2px;
+    overflow-y: auto;
+    border: 1px solid #8c8f94;
+    background-color: #fff;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .csf-picker-option,
+  .csf-picker-message,
+  .csf-picker-group{
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+
+  .csf-picker-option{
+    cursor: pointer;
+  }
+
+  .csf-picker-active{
+    background-color: #2271b1;
+    color: #fff;
+  }
+
+  .csf-picker-message{
+    color: #646970;
+  }
+
+  .csf-picker-group{
+    font-weight: 600;
+  }
+}

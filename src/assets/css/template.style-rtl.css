@@ -1,11 +1,11 @@
 /* Generated from template.style.css by build-rtl.js. Do not edit. */
-:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btsRatingSummary) .testimonial-rating ul li span {
+:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btstmRatingSummary) .testimonial-rating ul li span {
   color: #ffac33;
 }
-:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btsRatingSummary) .testimonial-rating ul li span.gs-Star-Empty {
+:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btstmRatingSummary) .testimonial-rating ul li span.gs-Star-Empty {
   color: #d8dce3;
 }
-:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btsRatingSummary) .testimonial-rating svg.icon {
+:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btstmRatingSummary) .testimonial-rating svg.icon {
   height: 18px;
   width: 18px;
   margin: 0 2px;
@@ -13,10 +13,10 @@
   fill: currentColor;
   vertical-align: middle;
 }
-:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btsRatingSummary) .testimonial-rating ul {
+:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btstmRatingSummary) .testimonial-rating ul {
   list-style: none;
 }
-:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btsRatingSummary) .testimonial-rating ul.d-flex {
+:where(.bTestimonialSettings, .btstm-editor, .btstm-shortcode, .btstmRatingSummary) .testimonial-rating ul.d-flex {
   display: flex;
   margin: 0;
   padding: 0;

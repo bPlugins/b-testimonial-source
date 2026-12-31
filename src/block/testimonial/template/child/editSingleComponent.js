@@ -1,3 +1,4 @@
+const { __ } = wp.i18n;
 const { RichText } = wp.blockEditor;
 const { Button } = wp.components;
 import ImageUpload from "./imageUpload";
@@ -9,7 +10,7 @@ const PersonName = (props) => {
   return (
     <RichText
       style={style || {}}
-      placeholder="Person Name"
+      placeholder={__("Person Name", "b-testimonial")}
       className={className || "title"}
       value={value}
       tagName={tagName || "h3"}
@@ -24,7 +25,7 @@ const ReviewTitle = (props) => {
   return (
     <RichText
       style={style || {}}
-      placeholder="Title"
+      placeholder={__("Title", "b-testimonial")}
       className={className || "reviewtitle"}
       value={value}
       tagName={tagName || "h3"}
@@ -39,7 +40,7 @@ const Designation = (props) => {
   return (
     <RichText
       style={style}
-      placeholder="Designation"
+      placeholder={__("Designation", "b-testimonial")}
       className={className || "post"}
       value={value}
       tagName={tagName || "span"}
@@ -66,7 +67,7 @@ const ReviewContent = (props) => {
     <div className={parentClass || "description"} style={parentStyle || {}}>
       <RichText
         style={style}
-        placeholder="review content will go here"
+        placeholder={__("Review content will go here", "b-testimonial")}
         value={value}
         tagName="p"
         key="editable"

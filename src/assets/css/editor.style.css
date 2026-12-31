@@ -40,7 +40,7 @@
   color: #ffac33;
   box-shadow: none;
 }
-.btTab[aria-selected="true"] {
+.btstmTab[aria-selected="true"] {
   border-bottom: 2px solid var(--btstm-primary, #0b81ee);
   background: var(--btstm-primary, #0b81ee);
   color: white;
@@ -67,8 +67,8 @@
   box-shadow: 0 0 0 1.5px var(--wp-admin-theme-color);
   outline: 1px solid transparent;
 }
-.BColorButton,
-.BColorButtonContainer {
+.btstmColorButton,
+.btstmColorButtonContainer {
   height: 30px;
   width: 30px;
   border-radius: 50%;
@@ -77,10 +77,10 @@
   cursor: pointer;
   border: 1px solid #d8d8d8;
 }
-.BColorButton:hover {
+.btstmColorButton:hover {
   cursor: pointer;
 }
-.BColorButtonContainer {
+.btstmColorButtonContainer {
   width: 30px;
   height: 30px;
   background-image: linear-gradient(45deg, #ddd 25%, transparent 0), linear-gradient(-45deg, #ddd 25%, transparent 0),

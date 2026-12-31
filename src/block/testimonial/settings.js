@@ -32,6 +32,12 @@ const PanelLabel = ({ children, fontSize, height, top = "15px", bottom = "10px" 
   );
 };
 
+// What the designs can show. A setting that does nothing is not offered.
+const HIDES_DESIGNATION = ["one", "two", "three", "four", "five", "eleven"];
+const HIDES_RATING = ["one", "two", "three", "four", "five"];
+const FIXED_NAME_SIZE = ["eleven", "fifteen"];
+const FIXED_DESIGNATION_SIZE = ["eleven", "eighteen", "nineteen"];
+
 class Settings extends Component {
   state = {
     fontSize: 20,
@@ -70,6 +76,38 @@ class Settings extends Component {
       });
     };
 
+    const isSlider = !layout || layout === "slider";
+
+    // The grid, masonry and list layouts use these two as well.
+    const columns = (
+      <>
+        <PanelLabel> {
+          /* translators: %d: number of columns. */
+          sprintf(__("Testimonial Column { %d }", "b-testimonial"), items)
+        }</PanelLabel>
+        <PanelRow>
+          <Button className={items == 1 && "cActive"} onClick={() => handleSliderSettings("items", 1)}>
+            <ColumnIcon />
+          </Button>
+          <Button className={items == 2 && "cActive"} onClick={() => handleSliderSettings("items", 2)}>
+            <ColumnIcon column="2" />
+          </Button>
+          <Button className={items == 3 && "cActive"} onClick={() => handleSliderSettings("items", 3)}>
+            <ColumnIcon column="3" />
+          </Button>
+          <Button className={items == 4 && "cActive"} onClick={() => handleSliderSettings("items", 4)}>
+            <ColumnIcon column="4" />
+          </Button>
+        </PanelRow>
+      </>
+    );
+    const gap = (
+      <PanelRow>
+        <label className="btstm-panel-label">{__("Margin Right", "b-testimonial")} </label>
+        <NumberControl value={margin} onChange={(margin) => handleSliderSettings("margin", parseInt(margin))} />
+      </PanelRow>
+    );
+
     return (
       <InspectorControls style={{ marginBottom: "40px" }}>
         <TabPanel
@@ -80,17 +118,17 @@ class Settings extends Component {
             {
               name: "general",
               title: __("General", "b-testimonial"),
-              className: "general btTab",
+              className: "general btstmTab",
             },
             {
               name: "slider",
               title: __("Slider Settings", "b-testimonial"),
-              className: "slider btTab",
+              className: "slider btstmTab",
             },
             {
               name: "style",
               title: __("Style", "b-testimonial"),
-              className: "style btTab",
+              className: "style btstmTab",
             },
           ]}
         >
@@ -145,42 +183,37 @@ class Settings extends Component {
 
                           <label style={{ marginTop: 30, display: "block" }}> {__("Select Template", "b-testimonial")} </label>
                           <SelectControl value={template} onChange={(template) => setAttributes({ template, refresh: true })} options={TEMPLATE_LIST} />
-                          <PanelRow>
-                            <label className="btstm-panel-label">{__("Hide Designation", "b-testimonial")} </label>
-                            <FormToggle style={{ float: "right" }} checked={hideDesignation} onChange={() => setAttributes({ hideDesignation: !hideDesignation })} />
-                          </PanelRow>
-                          <PanelRow>
-                            <label className="btstm-panel-label">{__("Hide Rating", "b-testimonial")} </label>
-                            <FormToggle style={{ float: "right" }} checked={hideRating} onChange={() => setAttributes({ hideRating: !hideRating })} />
-                          </PanelRow>
+                          {HIDES_DESIGNATION.includes(template) && (
+                            <PanelRow>
+                              <label className="btstm-panel-label">{__("Hide Designation", "b-testimonial")} </label>
+                              <FormToggle style={{ float: "right" }} checked={hideDesignation} onChange={() => setAttributes({ hideDesignation: !hideDesignation })} />
+                            </PanelRow>
+                          )}
+                          {HIDES_RATING.includes(template) && (
+                            <PanelRow>
+                              <label className="btstm-panel-label">{__("Hide Rating", "b-testimonial")} </label>
+                              <FormToggle style={{ float: "right" }} checked={hideRating} onChange={() => setAttributes({ hideRating: !hideRating })} />
+                            </PanelRow>
+                          )}
                         </PanelBody>
                       </Panel>
                     }
                   </span>
                 )}
-                {tab.name == "slider" && (!layout || layout === "slider") && (
+                {tab.name == "slider" && !isSlider && (
+                  <Panel className="btslider">
+                    <PanelBody title={__("Layout", "b-testimonial")}>
+                      {layout !== "list" && columns}
+                      {gap}
+                    </PanelBody>
+                  </Panel>
+                )}
+                {tab.name == "slider" && isSlider && (
                   <span>
                     {
                       <Panel className="btslider">
                         <PanelBody title={__("Slider Settings", "b-testimonial")}>
-                          <PanelLabel> {
-                            /* translators: %d: number of columns. */
-                            sprintf(__("Testimonial Column { %d }", "b-testimonial"), items)
-                          }</PanelLabel>
-                          <PanelRow>
-                            <Button className={items == 1 && "cActive"} onClick={() => handleSliderSettings("items", 1)}>
-                              <ColumnIcon />
-                            </Button>
-                            <Button className={items == 2 && "cActive"} onClick={() => handleSliderSettings("items", 2)}>
-                              <ColumnIcon column="2" />
-                            </Button>
-                            <Button className={items == 3 && "cActive"} onClick={() => handleSliderSettings("items", 3)}>
-                              <ColumnIcon column="3" />
-                            </Button>
-                            <Button className={items == 4 && "cActive"} onClick={() => handleSliderSettings("items", 4)}>
-                              <ColumnIcon column="4" />
-                            </Button>
-                          </PanelRow>
+                          {columns}
 
                           <PanelRow>
                             <label className="btstm-panel-label">{__("Auto Play", "b-testimonial")} </label>
@@ -209,10 +242,7 @@ class Settings extends Component {
                             <NumberControl value={smartSpeed} onChange={(speed) => handleSliderSettings("smartSpeed", parseInt(speed))} />
                           </PanelRow>
 
-                          <PanelRow>
-                            <label className="btstm-panel-label">{__("Margin Right", "b-testimonial")} </label>
-                            <NumberControl value={margin} onChange={(margin) => handleSliderSettings("margin", parseInt(margin))} />
-                          </PanelRow>
+                          {gap}
 
                           <PanelRow>
                             <label className="btstm-panel-label">{__("Loop", "b-testimonial")} </label>
@@ -322,17 +352,21 @@ class Settings extends Component {
                               setAttributes({ titleFontSize });
                             }}
                           /> */}
-                          <h3> {
-                            /* translators: %d: font size in pixels. */
-                            sprintf(__("Name Font Size { %d }", "b-testimonial"), nameFontSize)
-                          } </h3>
-                          <BFontSizePicker
-                            value={nameFontSize}
-                            onChange={(nameFontSize) => {
-                              nameFontSize = typeof nameFontSize === "undefined" ? 20 : nameFontSize;
-                              setAttributes({ nameFontSize });
-                            }}
-                          />
+                          {!FIXED_NAME_SIZE.includes(template) && (
+                            <>
+                              <h3> {
+                                /* translators: %d: font size in pixels. */
+                                sprintf(__("Name Font Size { %d }", "b-testimonial"), nameFontSize)
+                              } </h3>
+                              <BFontSizePicker
+                                value={nameFontSize}
+                                onChange={(nameFontSize) => {
+                                  nameFontSize = typeof nameFontSize === "undefined" ? 20 : nameFontSize;
+                                  setAttributes({ nameFontSize });
+                                }}
+                              />
+                            </>
+                          )}
                           <h3>{
                             /* translators: %d: font size in pixels. */
                             sprintf(__("Content Font Size { %d }", "b-testimonial"), contentFontSize)
@@ -344,17 +378,21 @@ class Settings extends Component {
                               setAttributes({ contentFontSize });
                             }}
                           />
-                          <h3>{
-                            /* translators: %d: font size in pixels. */
-                            sprintf(__("Designation Font Size { %d }", "b-testimonial"), designationFontSize)
-                          } </h3>
-                          <BFontSizePicker
-                            value={designationFontSize}
-                            onChange={(designationFontSize) => {
-                              designationFontSize = typeof designationFontSize === "undefined" ? 15 : designationFontSize;
-                              setAttributes({ designationFontSize });
-                            }}
-                          />
+                          {!FIXED_DESIGNATION_SIZE.includes(template) && (
+                            <>
+                              <h3>{
+                                /* translators: %d: font size in pixels. */
+                                sprintf(__("Designation Font Size { %d }", "b-testimonial"), designationFontSize)
+                              } </h3>
+                              <BFontSizePicker
+                                value={designationFontSize}
+                                onChange={(designationFontSize) => {
+                                  designationFontSize = typeof designationFontSize === "undefined" ? 15 : designationFontSize;
+                                  setAttributes({ designationFontSize });
+                                }}
+                              />
+                            </>
+                          )}
                         </PanelBody>
                       </Panel>
                     }

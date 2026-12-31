@@ -188,7 +188,7 @@ class ImportExport {
 		$date = trim( (string) ( $row['date'] ?? '' ) );
 
 		if ( '' !== $date ) {
-			$timestamp = strtotime( $date );
+			$timestamp = $this->parse_date( $date );
 
 			if ( $timestamp ) {
 				$postarr['post_date'] = gmdate( 'Y-m-d H:i:s', $timestamp );
@@ -206,7 +206,7 @@ class ImportExport {
 		// Real Testimonials saves the rating as a word.
 		$words  = array( 'one_star' => 1, 'two_star' => 2, 'three_star' => 3, 'four_star' => 4, 'five_star' => 5 );
 		$rating = $row['rating'] ?? 0;
-		$rating = (int) round( (float) ( $words[ $rating ] ?? $rating ) );
+		$rating = (int) round( (float) str_replace( ',', '.', (string) ( $words[ $rating ] ?? $rating ) ) );
 		$rating = ( $rating >= 1 && $rating <= 5 ) ? $rating : '';
 
 		update_post_meta(
@@ -350,14 +350,18 @@ class ImportExport {
 			'errors'   => array(),
 		);
 
-		// Strip a UTF-8 BOM: Excel writes one and it would end up inside the first header.
-		$csv = preg_replace( '/^\xEF\xBB\xBF/', '', (string) $csv );
+		$csv = $this->to_utf8( (string) $csv );
 
 		$file = new \SplTempFileObject();
 		$file->fwrite( $csv );
 		$file->rewind();
 
-		$header = $file->fgetcsv( ',', '"', self::CSV_ESCAPE );
+		// Excel writes semicolons in many countries, and tabs in its "Unicode text" files.
+		$first = preg_replace( '/"[^"]*"/', '', (string) strtok( $csv, "\r\n" ) );
+		$count = array( ',' => substr_count( $first, ',' ), ';' => substr_count( $first, ';' ), "\t" => substr_count( $first, "\t" ) );
+		$comma = array_search( max( $count ), $count, true );
+
+		$header = $file->fgetcsv( $comma, '"', self::CSV_ESCAPE );
 
 		if ( ! $header || array( null ) === $header ) {
 			$result['errors'][] = __( 'The file is empty.', 'b-testimonial' );
@@ -410,7 +414,7 @@ class ImportExport {
 		$line = 1;
 
 		while ( ! $file->eof() ) {
-			$row = $file->fgetcsv( ',', '"', self::CSV_ESCAPE );
+			$row = $file->fgetcsv( $comma, '"', self::CSV_ESCAPE );
 			$line++;
 
 			// fgetcsv returns array(null) for a blank line, false at the end.
@@ -441,9 +445,52 @@ class ImportExport {
 			}
 
 			$result['imported']++;
+
+			if ( '' !== trim( $normalised['date'] ?? '' ) && ! $this->parse_date( $normalised['date'] ) && count( $result['errors'] ) < 10 ) {
+				/* translators: 1: line number, 2: the date in the file. */
+				$result['errors'][] = sprintf( __( 'Line %1$d: the date "%2$s" was not understood, today is used. Write dates as 2026-12-31.', 'b-testimonial' ), $line, $normalised['date'] );
+			}
 		}
 
 		return $result;
+	}
+
+	/**
+	 * CSV text as UTF-8 without a byte order mark.
+	 *
+	 * @param string $csv File contents.
+	 * @return string
+	 */
+	private function to_utf8( $csv ) {
+		if ( 0 === strpos( $csv, "\xEF\xBB\xBF" ) ) {
+			$csv = substr( $csv, 3 );
+		}
+
+		$from = 0 === strpos( $csv, "\xFF\xFE" ) ? 'UTF-16LE' : ( 0 === strpos( $csv, "\xFE\xFF" ) ? 'UTF-16BE' : '' );
+
+		if ( '' !== $from ) {
+			$csv = substr( $csv, 2 );
+		} elseif ( ! preg_match( '//u', $csv ) ) {
+			$from = 'Windows-1252'; // What Excel on Windows writes in a plain CSV.
+		}
+
+		return '' !== $from && function_exists( 'mb_convert_encoding' ) ? mb_convert_encoding( $csv, 'UTF-8', $from ) : $csv;
+	}
+
+	/**
+	 * Read a date. 25/12/2025 can only be day first, which strtotime() does not try.
+	 *
+	 * @param string $date Date text.
+	 * @return int|false
+	 */
+	private function parse_date( $date ) {
+		$date = trim( $date );
+
+		if ( preg_match( '#^(\d{1,2})/(\d{1,2})/(\d{4})(.*)$#', $date, $part ) && $part[1] > 12 ) {
+			$date = $part[3] . '-' . $part[2] . '-' . $part[1] . $part[4];
+		}
+
+		return strtotime( $date );
 	}
 
 	public function handle_import() {
@@ -453,20 +500,20 @@ class ImportExport {
 
 		check_admin_referer( 'btstm_import_csv' );
 
-		if ( empty( $_FILES['bts_csv']['tmp_name'] ) || ! is_uploaded_file( $_FILES['bts_csv']['tmp_name'] ) ) {
+		if ( empty( $_FILES['btstm_csv']['tmp_name'] ) || ! is_string( $_FILES['btstm_csv']['tmp_name'] ) || ! is_uploaded_file( $_FILES['btstm_csv']['tmp_name'] ) ) {
 			$this->redirect_with( array( 'btstm_error' => __( 'No file was uploaded.', 'b-testimonial' ) ) );
 		}
 
 		// By extension: a CSV with HTML in its reviews is detected as HTML on some servers.
 		// The file is only parsed, never stored.
-		$name    = isset( $_FILES['bts_csv']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['bts_csv']['name'] ) ) : '';
+		$name    = isset( $_FILES['btstm_csv']['name'] ) ? sanitize_file_name( wp_unslash( $_FILES['btstm_csv']['name'] ) ) : '';
 		$checked = wp_check_filetype( $name, array( 'csv' => 'text/csv', 'txt' => 'text/plain' ) );
 
 		if ( ! $checked['ext'] ) {
 			$this->redirect_with( array( 'btstm_error' => __( 'That file is not a CSV.', 'b-testimonial' ) ) );
 		}
 
-		$csv = file_get_contents( $_FILES['bts_csv']['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
+		$csv = file_get_contents( $_FILES['btstm_csv']['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local upload.
 
 		$result = $this->import_csv( $csv );
 
@@ -605,7 +652,7 @@ class ImportExport {
 			array(
 				'btstm_imported' => $result['imported'],
 				'btstm_skipped'  => $result['skipped'],
-				'bts_already'  => $result['already'],
+				'btstm_already'  => $result['already'],
 				'btstm_error'    => $result['errors'] ? implode( ' ', $result['errors'] ) : null,
 			)
 		);
@@ -641,10 +688,10 @@ class ImportExport {
 		// Read-only notice arguments; every value is cast or escaped before printing.
 		$imported = isset( $_GET['btstm_imported'] ) ? absint( $_GET['btstm_imported'] ) : null; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$skipped  = isset( $_GET['btstm_skipped'] ) ? absint( $_GET['btstm_skipped'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$already  = isset( $_GET['bts_already'] ) ? absint( $_GET['bts_already'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$already  = isset( $_GET['btstm_already'] ) ? absint( $_GET['btstm_already'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$error    = isset( $_GET['btstm_error'] ) ? sanitize_text_field( wp_unslash( $_GET['btstm_error'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		?>
-		<div class="wrap btsImportExport">
+		<div class="wrap btstmImportExport">
 			<h1><?php esc_html_e( 'Import / Export Testimonials', 'b-testimonial' ); ?></h1>
 
 			<?php if ( null !== $imported ) : ?>
@@ -676,10 +723,10 @@ class ImportExport {
 				<div class="notice notice-error"><p><?php echo esc_html( $error ); ?></p></div>
 			<?php endif; ?>
 
-			<div class="btsAdminCard">
-				<div class="btsAdminCard__header"><h2 class="btsAdminCard__title"><?php esc_html_e( 'Export', 'b-testimonial' ); ?></h2></div>
-				<div class="btsAdminCard__body">
-					<p class="btsAdminText"><?php esc_html_e( 'Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back.', 'b-testimonial' ); ?></p>
+			<div class="btstmAdminCard">
+				<div class="btstmAdminCard__header"><h2 class="btstmAdminCard__title"><?php esc_html_e( 'Export', 'b-testimonial' ); ?></h2></div>
+				<div class="btstmAdminCard__body">
+					<p class="btstmAdminText"><?php esc_html_e( 'Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back.', 'b-testimonial' ); ?></p>
 					<form method="post" action="<?php echo esc_url( $action ); ?>">
 						<?php wp_nonce_field( 'btstm_export_csv' ); ?>
 						<input type="hidden" name="action" value="btstm_export_csv" />
@@ -688,30 +735,30 @@ class ImportExport {
 				</div>
 			</div>
 
-			<div class="btsAdminCard">
-				<div class="btsAdminCard__header"><h2 class="btsAdminCard__title"><?php esc_html_e( 'Import from CSV', 'b-testimonial' ); ?></h2></div>
-				<div class="btsAdminCard__body">
-					<p class="btsAdminText">
+			<div class="btstmAdminCard">
+				<div class="btstmAdminCard__header"><h2 class="btstmAdminCard__title"><?php esc_html_e( 'Import from CSV', 'b-testimonial' ); ?></h2></div>
+				<div class="btstmAdminCard__body">
+					<p class="btstmAdminText">
 						<?php esc_html_e( 'The first row must be a header row. Recognised columns:', 'b-testimonial' ); ?>
-						<code class="btsAdminCode"><?php echo esc_html( implode( ', ', self::COLUMNS ) ); ?></code>
+						<code class="btstmAdminCode"><?php echo esc_html( implode( ', ', self::COLUMNS ) ); ?></code>
 					</p>
-					<p class="btsAdminText"><?php esc_html_e( 'Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support', 'b-testimonial' ); ?></p>
+					<p class="btstmAdminText"><?php esc_html_e( 'Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support', 'b-testimonial' ); ?></p>
 					<form method="post" action="<?php echo esc_url( $action ); ?>" enctype="multipart/form-data">
 						<?php wp_nonce_field( 'btstm_import_csv' ); ?>
 						<input type="hidden" name="action" value="btstm_import_csv" />
-						<input type="file" name="bts_csv" accept=".csv,text/csv" required />
+						<input type="file" name="btstm_csv" accept=".csv,text/csv" required />
 						<button type="submit" class="button button-primary"><?php esc_html_e( 'Import', 'b-testimonial' ); ?></button>
 					</form>
 				</div>
 			</div>
 
-			<div class="btsAdminCard">
-				<div class="btsAdminCard__header"><h2 class="btsAdminCard__title"><?php esc_html_e( 'Move from another plugin', 'b-testimonial' ); ?></h2></div>
-				<div class="btsAdminCard__body">
+			<div class="btstmAdminCard">
+				<div class="btstmAdminCard__header"><h2 class="btstmAdminCard__title"><?php esc_html_e( 'Move from another plugin', 'b-testimonial' ); ?></h2></div>
+				<div class="btstmAdminCard__body">
 					<?php if ( empty( $sources ) ) : ?>
-						<p class="btsAdminText"><?php esc_html_e( 'No testimonials from Strong Testimonials or Real Testimonials were found on this site.', 'b-testimonial' ); ?></p>
+						<p class="btstmAdminText"><?php esc_html_e( 'No testimonials from Strong Testimonials or Real Testimonials were found on this site.', 'b-testimonial' ); ?></p>
 					<?php else : ?>
-						<p class="btsAdminText"><?php esc_html_e( 'Nothing is changed or deleted in the other plugin - this only makes copies.', 'b-testimonial' ); ?></p>
+						<p class="btstmAdminText"><?php esc_html_e( 'Nothing is changed or deleted in the other plugin - this only makes copies.', 'b-testimonial' ); ?></p>
 						<?php foreach ( $sources as $key => $source ) : ?>
 							<form method="post" action="<?php echo esc_url( $action ); ?>" style="margin-bottom:12px">
 								<?php wp_nonce_field( 'btstm_migrate' ); ?>

@@ -29,7 +29,7 @@ $shadow = btstm_sanitize_css_color( $this->get_option( $sid, 'bts_content_box_sh
 		$id   = get_the_ID();
 		$star = $this->get_testimonial( $id, 'bts_ratting', null, $rating );
 		?>
-	<div class="testimonial item" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+	<div class="testimonial item" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
 		<?php
 		echo wp_kses( btstm_tpl_image( $this->get_testimonial( $id, 'bts_image', '', $picture ) ), $allowed_html );
 		?>

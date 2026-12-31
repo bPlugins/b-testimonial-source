@@ -11,6 +11,14 @@
 if ( ! class_exists( 'CSF_Metabox' ) ) {
   class CSF_Metabox extends CSF_Abstract{
 
+    // Values are unslashed before they are cleaned and slashed again when they are saved.
+    const UNSLASHED = true;
+
+    // The free edition, which can load this class, has no CSF::allowed_html().
+    private static function allowed_html() {
+      return method_exists( 'CSF', 'allowed_html' ) ? CSF::allowed_html() : 'post';
+    }
+
     // constans
     public $unique         = '';
     public $abstract       = 'metabox';
@@ -207,7 +215,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
                 $tab_error = ( ! empty( $errors['sections'][$tab_key] ) ) ? '<i class="csf-label-error csf-error">!</i>' : '';
                 $tab_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="csf-tab-icon '. esc_attr( $section['icon'] ) .'"></i>' : '';
 
-                echo wp_kses( '<li><a href="#">'. $tab_icon . $section['title'] . $tab_error .'</a></li>', CSF::allowed_html() );
+                echo wp_kses( '<li><a href="#">'. $tab_icon . $section['title'] . $tab_error .'</a></li>', self::allowed_html() );
 
                 $tab_key++;
 
@@ -238,8 +246,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
               echo '<div class="csf-section hidden'. esc_attr( $section_onload . $section_class ) .'">';
 
-              echo wp_kses( ( $section_title || $section_icon ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '', CSF::allowed_html() );
-              echo wp_kses( ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '', CSF::allowed_html() );
+              echo wp_kses( ( $section_title || $section_icon ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '', self::allowed_html() );
+              echo wp_kses( ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '', self::allowed_html() );
 
               if ( ! empty( $section['fields'] ) ) {
 
@@ -259,7 +267,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
               } else {
 
-                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'csf' ) .'</div>';
+                echo '<div class="csf-no-option">'. esc_html__( 'No data available.', 'b-testimonial' ) .'</div>';
 
               }
 
@@ -276,8 +284,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
               echo '<div class="csf-sections-reset">';
               echo '<label>';
               echo '<input type="checkbox" name="'. esc_attr( $this->unique ) .'[_reset]" />';
-              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'csf' ) .'</span>';
-              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'csf' ), esc_html__( 'Cancel', 'csf' ) ) .'</span>';
+              echo '<span class="button csf-button-reset">'. esc_html__( 'Reset', 'b-testimonial' ) .'</span>';
+              echo '<span class="button csf-button-cancel">'. sprintf( '<small>( %s )</small> %s', esc_html__( 'update post', 'b-testimonial' ), esc_html__( 'Cancel', 'b-testimonial' ) ) .'</span>';
               echo '</label>';
               echo '</div>';
 

@@ -13,9 +13,9 @@ export const BColor = (props) => {
       renderToggle={({ isOpen, onToggle }) => {
         return (
           <div style={{ display: "flex" }}>
-            <div className="BColorButtonContainer">
+            <div className="btstmColorButtonContainer">
               <button
-                className="BColorButton"
+                className="btstmColorButton"
                 onClick={onToggle}
                 aria-expanded={isOpen}
                 style={value ? { backgroundColor: value } : { backgroundColor: "transparent" }}
@@ -24,7 +24,7 @@ export const BColor = (props) => {
             {defaultColor && defaultColor != state && (
               <Button
                 icon="image-rotate"
-                label="Full Width"
+                label={__("Reset", "b-testimonial")}
                 onClick={() => {
                   onChange(defaultColor);
                   setState(defaultColor);

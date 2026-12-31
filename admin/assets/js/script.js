@@ -60,7 +60,7 @@
 
   function bindCopyButtons() {
     document.addEventListener("click", function (event) {
-      var button = event.target.closest(".btsCopy");
+      var button = event.target.closest(".btstmCopy");
 
       if (!button) {
         return;
@@ -68,15 +68,15 @@
 
       event.preventDefault();
 
-      copy(button.dataset.btsCopy || button.textContent.trim())
+      copy(button.dataset.btstmCopy || button.textContent.trim())
         .then(function () {
           button.classList.add("isCopied");
-          button.setAttribute("data-bts-label", COPIED_LABEL);
+          button.setAttribute("data-btstm-label", COPIED_LABEL);
 
           window.clearTimeout(button.btsResetTimer);
           button.btsResetTimer = window.setTimeout(function () {
             button.classList.remove("isCopied");
-            button.setAttribute("data-bts-label", COPY_LABEL);
+            button.setAttribute("data-btstm-label", COPY_LABEL);
           }, 1600);
         })
         .catch(function () {
@@ -94,8 +94,8 @@
     labelColumnInputs();
     bindCopyButtons();
 
-    Array.prototype.forEach.call(document.querySelectorAll(".btsCopy"), function (button) {
-      button.setAttribute("data-bts-label", COPY_LABEL);
+    Array.prototype.forEach.call(document.querySelectorAll(".btstmCopy"), function (button) {
+      button.setAttribute("data-btstm-label", COPY_LABEL);
     });
   });
 })();

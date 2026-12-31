@@ -122,11 +122,11 @@ if ( ! function_exists( 'csf_export' ) ) {
 
     // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
     if ( ! csf_backup_allowed( $unique ) ) {
-      wp_die( esc_html__( 'Error: You do not have permission to do that.', 'csf' ), '', array( 'response' => 403 ) );
+      wp_die( esc_html__( 'Error: You do not have permission to do that.', 'b-testimonial' ), '', array( 'response' => 403 ) );
     }
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' . $unique ) ) {
-      wp_die( esc_html__( 'Error: Invalid nonce verification.', 'csf' ), '', array( 'response' => 403 ) );
+      wp_die( esc_html__( 'Error: Invalid nonce verification.', 'b-testimonial' ), '', array( 'response' => 403 ) );
     }
 
     // Export
@@ -162,15 +162,15 @@ if ( ! function_exists( 'csf_import_ajax' ) ) {
 
     // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
     if ( ! csf_backup_allowed( $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ), 403 );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'b-testimonial' ) ), 403 );
     }
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' . $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ), 403 );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'b-testimonial' ) ), 403 );
     }
 
     if ( empty( $data ) || ! is_array( $data ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'csf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: The response is not a valid JSON response.', 'b-testimonial' ) ) );
     }
 
     // Success
@@ -198,11 +198,11 @@ if ( ! function_exists( 'csf_reset_ajax' ) ) {
 
     // Capability first (csf_backup_allowed() ends in current_user_can()); a nonce is not authorization.
     if ( ! csf_backup_allowed( $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ), 403 );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'b-testimonial' ) ), 403 );
     }
 
     if ( ! wp_verify_nonce( $nonce, 'csf_backup_nonce' . $unique ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ), 403 );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'b-testimonial' ) ), 403 );
     }
 
     // Success
@@ -234,20 +234,20 @@ if ( ! function_exists( 'csf_chosen_ajax' ) ) {
     $capability = apply_filters( 'csf_chosen_ajax_capability', 'manage_options' );
 
     if ( ! current_user_can( $capability ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'b-testimonial' ) ) );
     }
 
     if ( ! wp_verify_nonce( $nonce, 'csf_chosen_ajax_nonce' ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'csf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid nonce verification.', 'b-testimonial' ) ) );
     }
 
     if ( empty( $type ) || empty( $term ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'csf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: Invalid term ID.', 'b-testimonial' ) ) );
     }
 
     // The request never chooses what runs: type and query args must be the pair a field printed (csf_chosen_sign()).
     if ( ! hash_equals( csf_chosen_sign( $type, $args ), $sig ) ) {
-      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'csf' ) ) );
+      wp_send_json_error( array( 'error' => esc_html__( 'Error: You do not have permission to do that.', 'b-testimonial' ) ) );
     }
 
     $query = ( $args !== '' ) ? json_decode( $args, true ) : array();

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T08:34:33+00:00\n"
+"POT-Creation-Date: 2026-12-31T05:15:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonial\n"
@@ -33,6 +33,198 @@ msgstr ""
 #. Author of the plugin
 #: init.php
 msgid "bPlugins"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:170
+msgid "Error while saving the changes."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:241
+msgid "Settings successfully imported."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:253
+#: admin/codestar-framework/classes/admin-options.class.php:269
+msgid "Default settings restored."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:340
+msgid "Settings saved."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:529
+msgid "You have unsaved changes, save your changes!"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:531
+msgid "show all settings"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:533
+msgid "Search..."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:536
+#: admin/codestar-framework/classes/admin-options.class.php:659
+#: inc/PostType/btsshortcode.php:185
+msgid "Save"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:536
+#: admin/codestar-framework/classes/admin-options.class.php:659
+msgid "Saving..."
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:537
+#: admin/codestar-framework/classes/admin-options.class.php:660
+msgid "Reset Section"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:537
+#: admin/codestar-framework/classes/admin-options.class.php:660
+msgid "Are you sure to reset this section options?"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:538
+#: admin/codestar-framework/classes/admin-options.class.php:661
+msgid "Reset All"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:538
+#: admin/codestar-framework/classes/admin-options.class.php:661
+#: admin/codestar-framework/classes/metabox-options.class.php:287
+msgid "Reset"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:538
+#: admin/codestar-framework/classes/admin-options.class.php:661
+msgid "Are you sure you want to reset all settings to default values?"
+msgstr ""
+
+#: admin/codestar-framework/classes/admin-options.class.php:636
+#: admin/codestar-framework/classes/metabox-options.class.php:270
+#: admin/codestar-framework/fields/button_set/button_set.php:57
+#: admin/codestar-framework/fields/select/select.php:121
+msgid "No data available."
+msgstr ""
+
+#: admin/codestar-framework/classes/metabox-options.class.php:288
+msgid "update post"
+msgstr ""
+
+#: admin/codestar-framework/classes/metabox-options.class.php:288
+#: dist/admin.js:1
+msgid "Cancel"
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:615
+msgid "Are you sure?"
+msgstr ""
+
+#. translators: %s: minimum number of characters to type.
+#: admin/codestar-framework/classes/setup.class.php:617
+msgid "Please enter %s or more characters"
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:618
+msgid "Searching..."
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:619
+msgid "No results found."
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:620
+#: admin/codestar-framework/fields/upload/upload.php:26
+msgid "Remove"
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:676
+msgid "Oops! Not allowed."
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:744
+#: admin/codestar-framework/classes/setup.class.php:748
+msgid "Field not found!"
+msgstr ""
+
+#: admin/codestar-framework/fields/spacing/spacing.php:26
+msgid "top"
+msgstr ""
+
+#: admin/codestar-framework/fields/spacing/spacing.php:27
+msgid "right"
+msgstr ""
+
+#: admin/codestar-framework/fields/spacing/spacing.php:28
+msgid "bottom"
+msgstr ""
+
+#: admin/codestar-framework/fields/spacing/spacing.php:29
+msgid "left"
+msgstr ""
+
+#: admin/codestar-framework/fields/spacing/spacing.php:30
+msgid "all"
+msgstr ""
+
+#: admin/codestar-framework/fields/switcher/switcher.php:21
+#: inc/Integrations/Elementor/RatingWidget.php:105
+#: inc/metabox-free.php:477
+msgid "On"
+msgstr ""
+
+#: admin/codestar-framework/fields/switcher/switcher.php:22
+#: inc/Integrations/Elementor/RatingWidget.php:106
+#: inc/metabox-free.php:478
+msgid "Off"
+msgstr ""
+
+#: admin/codestar-framework/fields/upload/upload.php:25
+msgid "Upload"
+msgstr ""
+
+#: admin/codestar-framework/functions/actions.php:125
+#: admin/codestar-framework/functions/actions.php:165
+#: admin/codestar-framework/functions/actions.php:201
+#: admin/codestar-framework/functions/actions.php:237
+#: admin/codestar-framework/functions/actions.php:250
+msgid "Error: You do not have permission to do that."
+msgstr ""
+
+#: admin/codestar-framework/functions/actions.php:129
+#: admin/codestar-framework/functions/actions.php:169
+#: admin/codestar-framework/functions/actions.php:205
+#: admin/codestar-framework/functions/actions.php:241
+msgid "Error: Invalid nonce verification."
+msgstr ""
+
+#: admin/codestar-framework/functions/actions.php:173
+msgid "Error: The response is not a valid JSON response."
+msgstr ""
+
+#: admin/codestar-framework/functions/actions.php:245
+msgid "Error: Invalid term ID."
+msgstr ""
+
+#: admin/codestar-framework/functions/validate.php:14
+#: admin/codestar-framework/functions/validate.php:86
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: admin/codestar-framework/functions/validate.php:32
+#: admin/codestar-framework/functions/validate.php:106
+msgid "Please enter a valid number."
+msgstr ""
+
+#: admin/codestar-framework/functions/validate.php:50
+#: admin/codestar-framework/functions/validate.php:126
+msgid "This field is required."
+msgstr ""
+
+#: admin/codestar-framework/functions/validate.php:68
+#: admin/codestar-framework/functions/validate.php:146
+msgid "Please enter a valid URL."
 msgstr ""
 
 #: assets_cpt.php:42
@@ -106,7 +298,6 @@ msgid "Add New"
 msgstr ""
 
 #: assets_cpt.php:149
-#: src/block/testimonial/settings.js:126
 msgid "Add New Testimonial"
 msgstr ""
 
@@ -200,7 +391,7 @@ msgid "Customer testimonials."
 msgstr ""
 
 #: assets_cpt.php:198
-#: inc/metabox-free.php:375
+#: inc/metabox-free.php:378
 msgid "Category"
 msgstr ""
 
@@ -241,94 +432,99 @@ msgstr ""
 msgid "You are not allowed to export testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:363
+#: inc/Admin/ImportExport.php:367
 msgid "The file is empty."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:405
+#: inc/Admin/ImportExport.php:409
 msgid "No \"name\" or \"content\" column found. The first row must be a header row."
 msgstr ""
 
 #. translators: 1: line number, 2: reason.
-#: inc/Admin/ImportExport.php:437
+#: inc/Admin/ImportExport.php:441
 msgid "Line %1$d skipped: %2$s"
 msgstr ""
 
+#. translators: 1: line number, 2: the date in the file.
 #: inc/Admin/ImportExport.php:451
-#: inc/Admin/ImportExport.php:596
+msgid "Line %1$d: the date \"%2$s\" was not understood, today is used. Write dates as 2026-12-31."
+msgstr ""
+
+#: inc/Admin/ImportExport.php:498
+#: inc/Admin/ImportExport.php:643
 msgid "You are not allowed to import testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:457
+#: inc/Admin/ImportExport.php:504
 msgid "No file was uploaded."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:466
+#: inc/Admin/ImportExport.php:513
 msgid "That file is not a CSV."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:501
+#: inc/Admin/ImportExport.php:548
 msgid "Unknown source plugin."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:648
+#: inc/Admin/ImportExport.php:695
 msgid "Import / Export Testimonials"
 msgstr ""
 
 #. translators: 1: number imported, 2: number skipped.
-#: inc/Admin/ImportExport.php:656
+#: inc/Admin/ImportExport.php:703
 msgid "Imported %1$s testimonials. Skipped %2$s."
 msgstr ""
 
 #. translators: %s: number already migrated.
-#: inc/Admin/ImportExport.php:666
+#: inc/Admin/ImportExport.php:713
 msgid "%s was brought over by an earlier migration and was left alone."
 msgid_plural "%s were brought over by an earlier migration and were left alone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Admin/ImportExport.php:680
+#: inc/Admin/ImportExport.php:727
 msgid "Export"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:682
+#: inc/Admin/ImportExport.php:729
 msgid "Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:686
+#: inc/Admin/ImportExport.php:733
 msgid "Download CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:692
+#: inc/Admin/ImportExport.php:739
 msgid "Import from CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:695
+#: inc/Admin/ImportExport.php:742
 msgid "The first row must be a header row. Recognised columns:"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:698
+#: inc/Admin/ImportExport.php:745
 msgid "Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:703
+#: inc/Admin/ImportExport.php:750
 msgid "Import"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:709
+#: inc/Admin/ImportExport.php:756
 msgid "Move from another plugin"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:712
+#: inc/Admin/ImportExport.php:759
 msgid "No testimonials from Strong Testimonials or Real Testimonials were found on this site."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:714
+#: inc/Admin/ImportExport.php:761
 msgid "Nothing is changed or deleted in the other plugin - this only makes copies."
 msgstr ""
 
 #. translators: 1: plugin name, 2: number of testimonials.
-#: inc/Admin/ImportExport.php:724
+#: inc/Admin/ImportExport.php:771
 msgid "Import %1$s testimonials from %2$s"
 msgstr ""
 
@@ -358,8 +554,8 @@ msgid "Nothing to save."
 msgstr ""
 
 #: inc/filter.php:94
-#: inc/metabox-free.php:349
-#: inc/metabox-free.php:376
+#: inc/metabox-free.php:352
+#: inc/metabox-free.php:379
 msgid "All"
 msgstr ""
 
@@ -368,7 +564,7 @@ msgid "Filter testimonials by category"
 msgstr ""
 
 #: inc/Integrations/Elementor.php:52
-#: src/admin/utils/data.js:18
+#: dist/admin.js:1
 msgid "Testimonial"
 msgstr ""
 
@@ -389,7 +585,7 @@ msgid "Button label"
 msgstr ""
 
 #: inc/Integrations/Elementor/FormWidget.php:60
-#: inc/submission.php:435
+#: inc/submission.php:475
 msgid "Submit testimonial"
 msgstr ""
 
@@ -434,7 +630,7 @@ msgid "Thank-you message"
 msgstr ""
 
 #: inc/Integrations/Elementor/FormWidget.php:115
-#: inc/submission.php:427
+#: inc/submission.php:464
 msgid "Thank you. Your testimonial has been sent for review."
 msgstr ""
 
@@ -444,8 +640,7 @@ msgid "Rating Summary"
 msgstr ""
 
 #: inc/Integrations/Elementor/RatingWidget.php:49
-#: inc/metabox-free.php:296
-#: src/block/testimonial/settings.js:129
+#: inc/metabox-free.php:299
 msgid "Layout"
 msgstr ""
 
@@ -462,8 +657,8 @@ msgid "Breakdown bars"
 msgstr ""
 
 #: inc/Integrations/Elementor/RatingWidget.php:63
-#: inc/metabox-free.php:549
-#: inc/metabox-free.php:572
+#: inc/metabox-free.php:554
+#: inc/metabox-free.php:577
 msgid "Show"
 msgstr ""
 
@@ -509,22 +704,6 @@ msgstr ""
 msgid "Turn off if another plugin already outputs review markup on this page."
 msgstr ""
 
-#: inc/Integrations/Elementor/RatingWidget.php:105
-#: inc/metabox-free.php:472
-#: src/block/testimonial/settings.js:192
-#: src/block/testimonial/settings.js:240
-#: src/block/testimonial/settings.js:266
-msgid "On"
-msgstr ""
-
-#: inc/Integrations/Elementor/RatingWidget.php:106
-#: inc/metabox-free.php:473
-#: src/block/testimonial/settings.js:195
-#: src/block/testimonial/settings.js:243
-#: src/block/testimonial/settings.js:269
-msgid "Off"
-msgstr ""
-
 #: inc/Integrations/Elementor/RatingWidget.php:133
 msgid "No rated testimonials match these settings yet."
 msgstr ""
@@ -534,560 +713,542 @@ msgid "Testimonial Slider"
 msgstr ""
 
 #. translators: %s: link to the shortcode screen.
-#: inc/Integrations/Elementor/SliderWidget.php:59
+#: inc/Integrations/Elementor/SliderWidget.php:60
 msgid "No testimonial designs yet. <a href=\"%s\" target=\"_blank\">Create one first</a>, then choose it here."
 msgstr ""
 
-#: inc/Integrations/Elementor/SliderWidget.php:69
+#: inc/Integrations/Elementor/SliderWidget.php:77
 msgid "Design"
 msgstr ""
 
-#: inc/Integrations/Elementor/SliderWidget.php:87
+#: inc/Integrations/Elementor/SliderWidget.php:95
 msgid "Choose a testimonial design in the panel on the left."
-msgstr ""
-
-#: inc/metabox-free.php:154
-#: inc/metabox-free.php:161
-#: inc/metabox-free.php:168
-#: inc/metabox-free.php:176
-#: inc/metabox-free.php:184
-#: inc/metabox-free.php:193
-msgid "Name Color"
-msgstr ""
-
-#: inc/metabox-free.php:155
-#: inc/metabox-free.php:162
-#: inc/metabox-free.php:169
-#: inc/metabox-free.php:177
-#: inc/metabox-free.php:185
-#: inc/metabox-free.php:194
-msgid "Designation Color"
-msgstr ""
-
-#: inc/metabox-free.php:156
-#: inc/metabox-free.php:163
-#: inc/metabox-free.php:170
-#: inc/metabox-free.php:178
-#: inc/metabox-free.php:186
-#: inc/metabox-free.php:195
-msgid "Content Color"
 msgstr ""
 
 #: inc/metabox-free.php:157
 #: inc/metabox-free.php:164
 #: inc/metabox-free.php:171
-msgid "Item Background Color"
+#: inc/metabox-free.php:179
+#: inc/metabox-free.php:187
+#: inc/metabox-free.php:196
+msgid "Name Color"
 msgstr ""
 
 #: inc/metabox-free.php:158
 #: inc/metabox-free.php:165
+#: inc/metabox-free.php:172
+#: inc/metabox-free.php:180
+#: inc/metabox-free.php:188
+#: inc/metabox-free.php:197
+msgid "Designation Color"
+msgstr ""
+
+#: inc/metabox-free.php:159
+#: inc/metabox-free.php:166
 #: inc/metabox-free.php:173
-#: inc/metabox-free.php:179
-#: inc/metabox-free.php:187
-#: inc/metabox-free.php:196
+#: inc/metabox-free.php:181
+#: inc/metabox-free.php:189
+#: inc/metabox-free.php:198
+msgid "Content Color"
+msgstr ""
+
+#: inc/metabox-free.php:160
+#: inc/metabox-free.php:167
+#: inc/metabox-free.php:174
+msgid "Item Background Color"
+msgstr ""
+
+#: inc/metabox-free.php:161
+#: inc/metabox-free.php:168
+#: inc/metabox-free.php:176
+#: inc/metabox-free.php:182
+#: inc/metabox-free.php:190
+#: inc/metabox-free.php:199
 msgid "Read More Text Color"
 msgstr ""
 
-#: inc/metabox-free.php:172
+#: inc/metabox-free.php:175
 msgid "Item Top Box Background Color"
 msgstr ""
 
-#: inc/metabox-free.php:180
+#: inc/metabox-free.php:183
 msgid "Border Bottom Color"
 msgstr ""
 
-#: inc/metabox-free.php:181
+#: inc/metabox-free.php:184
 msgid "Box Shadow Color"
 msgstr ""
 
-#: inc/metabox-free.php:188
+#: inc/metabox-free.php:191
 msgid "Image Border Color"
 msgstr ""
 
-#: inc/metabox-free.php:189
+#: inc/metabox-free.php:192
 msgid "Testimonial Border Color"
 msgstr ""
 
-#: inc/metabox-free.php:190
+#: inc/metabox-free.php:193
 msgid "Quote Color"
 msgstr ""
 
-#: inc/metabox-free.php:197
+#: inc/metabox-free.php:200
 msgid "Testimonial Background"
 msgstr ""
 
-#: inc/metabox-free.php:228
+#: inc/metabox-free.php:231
 msgid "Options"
 msgstr ""
 
-#: inc/metabox-free.php:239
+#: inc/metabox-free.php:242
 msgid "Person Image"
 msgstr ""
 
-#: inc/metabox-free.php:240
+#: inc/metabox-free.php:243
 msgid "image"
 msgstr ""
 
-#: inc/metabox-free.php:241
+#: inc/metabox-free.php:244
 msgid "Add Image"
 msgstr ""
 
-#: inc/metabox-free.php:247
-#: inc/metabox-free.php:248
+#: inc/metabox-free.php:250
+#: inc/metabox-free.php:251
 msgid "Name"
 msgstr ""
 
-#: inc/metabox-free.php:253
-#: inc/metabox-free.php:254
+#: inc/metabox-free.php:256
+#: inc/metabox-free.php:257
 msgid "Designation"
 msgstr ""
 
-#: inc/metabox-free.php:259
+#: inc/metabox-free.php:262
 #: inc/submission.php:56
 msgid "Rating"
 msgstr ""
 
-#: inc/metabox-free.php:272
-#: inc/metabox-free.php:273
+#: inc/metabox-free.php:275
+#: inc/metabox-free.php:276
 msgid "Feedback Content"
 msgstr ""
 
-#: inc/metabox-free.php:290
-#: src/block/testimonial/settings.js:83
+#: inc/metabox-free.php:293
 msgid "General"
 msgstr ""
 
-#: inc/metabox-free.php:297
+#: inc/metabox-free.php:300
 msgid "Slider rotates the testimonials; the other three show them all at once and do not load the slider script."
 msgstr ""
 
-#: inc/metabox-free.php:299
-#: src/admin/utils/data.js:52
-#: src/block/testimonial/settings.js:140
+#: inc/metabox-free.php:302
+#: dist/admin.js:1
 msgid "Slider"
 msgstr ""
 
-#: inc/metabox-free.php:300
-#: src/block/testimonial/settings.js:141
+#: inc/metabox-free.php:303
 msgid "Grid"
 msgstr ""
 
-#: inc/metabox-free.php:301
-#: src/block/testimonial/settings.js:142
+#: inc/metabox-free.php:304
 msgid "Masonry"
 msgstr ""
 
-#: inc/metabox-free.php:302
-#: src/block/testimonial/settings.js:143
+#: inc/metabox-free.php:305
 msgid "List"
 msgstr ""
 
-#: inc/metabox-free.php:309
-#: src/block/testimonial/settings.js:147
+#: inc/metabox-free.php:312
 msgid "Select Template"
 msgstr ""
 
-#: inc/metabox-free.php:311
+#: inc/metabox-free.php:314
 msgid "Select a Template which you like"
 msgstr ""
 
-#: inc/metabox-free.php:313
+#: inc/metabox-free.php:316
 msgid "Design 1"
 msgstr ""
 
-#: inc/metabox-free.php:314
+#: inc/metabox-free.php:317
 msgid "Design 2"
 msgstr ""
 
-#: inc/metabox-free.php:315
+#: inc/metabox-free.php:318
 msgid "Design 3"
 msgstr ""
 
-#: inc/metabox-free.php:316
+#: inc/metabox-free.php:319
 msgid "Design 4"
 msgstr ""
 
-#: inc/metabox-free.php:317
+#: inc/metabox-free.php:320
 msgid "Design 5"
 msgstr ""
 
-#: inc/metabox-free.php:318
+#: inc/metabox-free.php:321
 msgid "Design 6"
 msgstr ""
 
-#: inc/metabox-free.php:319
+#: inc/metabox-free.php:322
 msgid "Design 7"
 msgstr ""
 
-#: inc/metabox-free.php:320
+#: inc/metabox-free.php:323
 msgid "Design 8"
 msgstr ""
 
-#: inc/metabox-free.php:321
+#: inc/metabox-free.php:324
 msgid "Design 9"
 msgstr ""
 
-#: inc/metabox-free.php:322
+#: inc/metabox-free.php:325
 msgid "Design 10"
 msgstr ""
 
-#: inc/metabox-free.php:323
+#: inc/metabox-free.php:326
 msgid "Design 11"
 msgstr ""
 
-#: inc/metabox-free.php:324
+#: inc/metabox-free.php:327
 msgid "Design 12"
 msgstr ""
 
-#: inc/metabox-free.php:325
+#: inc/metabox-free.php:328
 msgid "Design 13"
 msgstr ""
 
-#: inc/metabox-free.php:326
+#: inc/metabox-free.php:329
 msgid "Design 14"
 msgstr ""
 
-#: inc/metabox-free.php:327
+#: inc/metabox-free.php:330
 msgid "Design 15"
 msgstr ""
 
-#: inc/metabox-free.php:328
+#: inc/metabox-free.php:331
 msgid "Design 16"
 msgstr ""
 
-#: inc/metabox-free.php:329
+#: inc/metabox-free.php:332
 msgid "Design 17"
 msgstr ""
 
-#: inc/metabox-free.php:330
+#: inc/metabox-free.php:333
 msgid "Design 18"
 msgstr ""
 
-#: inc/metabox-free.php:331
+#: inc/metabox-free.php:334
 msgid "Design 19"
 msgstr ""
 
-#: inc/metabox-free.php:332
+#: inc/metabox-free.php:335
 msgid "Design 20"
 msgstr ""
 
-#: inc/metabox-free.php:333
+#: inc/metabox-free.php:336
 msgid "Design 21"
 msgstr ""
 
-#: inc/metabox-free.php:339
+#: inc/metabox-free.php:342
 msgid "Category Filter"
 msgstr ""
 
-#: inc/metabox-free.php:340
+#: inc/metabox-free.php:343
 msgid "Show buttons above the testimonials so visitors can filter by category. Needs at least two categories in the result."
 msgstr ""
 
-#: inc/metabox-free.php:341
-#: inc/metabox-free.php:513
-#: inc/metabox-free.php:522
-#: inc/metabox-free.php:531
-#: inc/metabox-free.php:583
-#: inc/metabox-free.php:638
-#: inc/metabox-free.php:646
-#: inc/metabox-free.php:654
-#: inc/metabox-free.php:662
-#: inc/metabox-free.php:671
+#: inc/metabox-free.php:344
+#: inc/metabox-free.php:518
+#: inc/metabox-free.php:527
+#: inc/metabox-free.php:536
+#: inc/metabox-free.php:588
+#: inc/metabox-free.php:643
+#: inc/metabox-free.php:651
+#: inc/metabox-free.php:659
+#: inc/metabox-free.php:667
+#: inc/metabox-free.php:676
 msgid "Yes"
 msgstr ""
 
-#: inc/metabox-free.php:342
-#: inc/metabox-free.php:514
-#: inc/metabox-free.php:523
-#: inc/metabox-free.php:532
-#: inc/metabox-free.php:584
-#: inc/metabox-free.php:639
-#: inc/metabox-free.php:647
-#: inc/metabox-free.php:655
-#: inc/metabox-free.php:663
-#: inc/metabox-free.php:672
+#: inc/metabox-free.php:345
+#: inc/metabox-free.php:519
+#: inc/metabox-free.php:528
+#: inc/metabox-free.php:537
+#: inc/metabox-free.php:589
+#: inc/metabox-free.php:644
+#: inc/metabox-free.php:652
+#: inc/metabox-free.php:660
+#: inc/metabox-free.php:668
+#: inc/metabox-free.php:677
 msgid "No"
 msgstr ""
 
-#: inc/metabox-free.php:348
+#: inc/metabox-free.php:351
 msgid "Filter \"All\" Label"
 msgstr ""
 
-#: inc/metabox-free.php:355
+#: inc/metabox-free.php:358
 msgid "Responsive Columns"
 msgstr ""
 
-#: inc/metabox-free.php:356
+#: inc/metabox-free.php:359
 msgid "Set number of columns for different devices to get a responsive view"
 msgstr ""
 
-#: inc/metabox-free.php:372
-#: inc/metabox-free.php:392
+#: inc/metabox-free.php:375
+#: inc/metabox-free.php:397
 msgid "Select Testimonials"
 msgstr ""
 
-#: inc/metabox-free.php:374
+#: inc/metabox-free.php:377
 msgid "Manually"
 msgstr ""
 
-#: inc/metabox-free.php:383
+#: inc/metabox-free.php:386
 msgid "Select Testimonials Manually"
 msgstr ""
 
-#: inc/metabox-free.php:397
+#: inc/metabox-free.php:402
 msgid "Select Testimonials Category"
 msgstr ""
 
-#: inc/metabox-free.php:403
+#: inc/metabox-free.php:408
 msgid "Select Category"
 msgstr ""
 
-#: inc/metabox-free.php:410
+#: inc/metabox-free.php:415
 msgid "Character Show Limit"
 msgstr ""
 
-#: inc/metabox-free.php:411
+#: inc/metabox-free.php:416
 msgid "Set how many characters of the review to show"
 msgstr ""
 
-#: inc/metabox-free.php:413
+#: inc/metabox-free.php:418
 msgid "number like 200,300, 400 or any numeric value"
 msgstr ""
 
-#: inc/metabox-free.php:418
+#: inc/metabox-free.php:423
 msgid "Limit"
 msgstr ""
 
-#: inc/metabox-free.php:419
+#: inc/metabox-free.php:424
 msgid "set -1 to show all testimonial"
 msgstr ""
 
-#: inc/metabox-free.php:420
+#: inc/metabox-free.php:425
 msgid "Limit number of testimonial to show"
 msgstr ""
 
-#: inc/metabox-free.php:426
+#: inc/metabox-free.php:431
 msgid "Order By"
 msgstr ""
 
-#: inc/metabox-free.php:427
+#: inc/metabox-free.php:432
 msgid "select order by option"
 msgstr ""
 
-#: inc/metabox-free.php:429
+#: inc/metabox-free.php:434
 msgid "Custom order (drag and drop)"
 msgstr ""
 
-#: inc/metabox-free.php:431
+#: inc/metabox-free.php:435
+msgid "Testimonial ID"
+msgstr ""
+
+#: inc/metabox-free.php:436
 #: inc/PostType/btsshortcode.php:113
 msgid "Date"
 msgstr ""
 
-#: inc/metabox-free.php:432
+#: inc/metabox-free.php:437
 msgid "Title"
 msgstr ""
 
-#: inc/metabox-free.php:433
+#: inc/metabox-free.php:438
 msgid "Modified"
 msgstr ""
 
-#: inc/metabox-free.php:434
+#: inc/metabox-free.php:439
 msgid "Random Order"
 msgstr ""
 
-#: inc/metabox-free.php:441
+#: inc/metabox-free.php:446
 msgid "Order Type"
 msgstr ""
 
-#: inc/metabox-free.php:443
+#: inc/metabox-free.php:448
 msgid "Descending"
 msgstr ""
 
-#: inc/metabox-free.php:444
+#: inc/metabox-free.php:449
 msgid "Ascending"
 msgstr ""
 
-#: inc/metabox-free.php:451
+#: inc/metabox-free.php:456
 msgid "Read More Text"
 msgstr ""
 
-#: inc/metabox-free.php:452
+#: inc/metabox-free.php:457
 #: inc/shortcode-free.php:324
 msgid "Read More"
 msgstr ""
 
-#: inc/metabox-free.php:457
+#: inc/metabox-free.php:462
 msgid "Read Less Text"
 msgstr ""
 
-#: inc/metabox-free.php:458
+#: inc/metabox-free.php:463
 #: inc/shortcode-free.php:325
 msgid "Read Less"
 msgstr ""
 
-#: inc/metabox-free.php:464
-#: src/block/testimonial/settings.js:88
-#: src/block/testimonial/settings.js:166
+#: inc/metabox-free.php:469
 msgid "Slider Settings"
 msgstr ""
 
-#: inc/metabox-free.php:470
+#: inc/metabox-free.php:475
 msgid "Autoplay"
 msgstr ""
 
-#: inc/metabox-free.php:474
+#: inc/metabox-free.php:479
 msgid "Off on Mobile"
 msgstr ""
 
-#: inc/metabox-free.php:482
+#: inc/metabox-free.php:487
 msgid "Autoplay Speed"
 msgstr ""
 
-#: inc/metabox-free.php:483
+#: inc/metabox-free.php:488
 msgid "Set the autoplay speed in milliseconds"
 msgstr ""
 
-#: inc/metabox-free.php:490
-#: src/block/testimonial/settings.js:209
+#: inc/metabox-free.php:495
 msgid "Pagination Speed"
 msgstr ""
 
-#: inc/metabox-free.php:491
+#: inc/metabox-free.php:496
 msgid "Set Pagination Speed in millisecond"
 msgstr ""
 
-#: inc/metabox-free.php:498
-#: src/block/testimonial/settings.js:214
+#: inc/metabox-free.php:503
 msgid "Margin Right"
 msgstr ""
 
-#: inc/metabox-free.php:499
+#: inc/metabox-free.php:504
 msgid "Space after every Testimonial"
 msgstr ""
 
-#: inc/metabox-free.php:512
-#: src/block/testimonial/settings.js:219
+#: inc/metabox-free.php:517
 msgid "Loop"
 msgstr ""
 
-#: inc/metabox-free.php:521
+#: inc/metabox-free.php:526
 msgid "Mouse Drag"
 msgstr ""
 
-#: inc/metabox-free.php:530
+#: inc/metabox-free.php:535
 msgid "Touch Drag"
 msgstr ""
 
-#: inc/metabox-free.php:539
-#: src/block/testimonial/settings.js:232
+#: inc/metabox-free.php:544
 msgid "Start Position"
 msgstr ""
 
-#: inc/metabox-free.php:540
+#: inc/metabox-free.php:545
 msgid "Set Start Position"
 msgstr ""
 
-#: inc/metabox-free.php:547
-#: src/block/testimonial/settings.js:236
+#: inc/metabox-free.php:552
 msgid "Navigation"
 msgstr ""
 
-#: inc/metabox-free.php:550
-#: inc/metabox-free.php:573
+#: inc/metabox-free.php:555
+#: inc/metabox-free.php:578
 msgid "Hide"
 msgstr ""
 
-#: inc/metabox-free.php:551
-#: inc/metabox-free.php:574
+#: inc/metabox-free.php:556
+#: inc/metabox-free.php:579
 msgid "Hide On Mobile"
 msgstr ""
 
-#: inc/metabox-free.php:559
-#: src/block/testimonial/settings.js:251
+#: inc/metabox-free.php:564
 msgid "Navigation Position"
 msgstr ""
 
-#: inc/metabox-free.php:561
-#: src/block/components/BSpacer.js:89
-#: src/block/components/BSpacer.js:185
-#: src/block/testimonial/settings.js:258
+#: inc/metabox-free.php:566
 msgid "Bottom"
 msgstr ""
 
-#: inc/metabox-free.php:562
-#: src/block/testimonial/settings.js:255
+#: inc/metabox-free.php:567
 msgid "Middle"
 msgstr ""
 
-#: inc/metabox-free.php:570
-#: src/block/testimonial/settings.js:262
+#: inc/metabox-free.php:575
 msgid "Pagination"
 msgstr ""
 
-#: inc/metabox-free.php:582
-#: src/block/testimonial/settings.js:277
+#: inc/metabox-free.php:587
 msgid "Auto Play pause on mouse hover"
 msgstr ""
 
-#: inc/metabox-free.php:592
-#: src/block/testimonial/settings.js:93
-#: src/block/testimonial/settings.js:289
+#: inc/metabox-free.php:597
 msgid "Style"
 msgstr ""
 
-#: inc/metabox-free.php:598
+#: inc/metabox-free.php:603
 msgid "Navigation Color"
 msgstr ""
 
-#: inc/metabox-free.php:600
+#: inc/metabox-free.php:605
 msgid "Color"
 msgstr ""
 
-#: inc/metabox-free.php:601
+#: inc/metabox-free.php:606
 msgid "Hover Color"
 msgstr ""
 
-#: inc/metabox-free.php:602
+#: inc/metabox-free.php:607
 msgid "Background"
 msgstr ""
 
-#: inc/metabox-free.php:603
+#: inc/metabox-free.php:608
 msgid "Hover Background"
 msgstr ""
 
-#: inc/metabox-free.php:615
+#: inc/metabox-free.php:620
 msgid "Navigation Font Size"
 msgstr ""
 
-#: inc/metabox-free.php:622
+#: inc/metabox-free.php:627
 msgid "Testimonial Container Padding"
 msgstr ""
 
-#: inc/metabox-free.php:630
+#: inc/metabox-free.php:635
 msgid "Display Settings"
 msgstr ""
 
-#: inc/metabox-free.php:636
+#: inc/metabox-free.php:641
 msgid "Show Picture"
 msgstr ""
 
-#: inc/metabox-free.php:644
+#: inc/metabox-free.php:649
 msgid "Show Name"
 msgstr ""
 
-#: inc/metabox-free.php:652
+#: inc/metabox-free.php:657
 msgid "Show Designation"
 msgstr ""
 
-#: inc/metabox-free.php:660
+#: inc/metabox-free.php:665
 msgid "Show Content"
 msgstr ""
 
-#: inc/metabox-free.php:668
+#: inc/metabox-free.php:673
 msgid "Show Rating"
 msgstr ""
 
-#: inc/metabox-free.php:669
+#: inc/metabox-free.php:674
 msgid "Designs 9, 10 and 11 have no star rating."
 msgstr ""
 
@@ -1189,7 +1350,7 @@ msgstr ""
 
 #: inc/PostType/btsshortcode.php:112
 #: inc/PostType/btsshortcode.php:162
-#: src/admin/utils/data.js:87
+#: dist/admin.js:1
 msgid "Shortcode"
 msgstr ""
 
@@ -1217,10 +1378,6 @@ msgstr ""
 msgid "Or call it directly from a PHP template file."
 msgstr ""
 
-#: inc/PostType/btsshortcode.php:185
-msgid "Save"
-msgstr ""
-
 #. translators: %s: number of reviews.
 #: inc/rating-summary.php:194
 msgid "%s review"
@@ -1235,11 +1392,11 @@ msgid_plural "%s stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/schema.php:57
+#: inc/schema.php:60
 msgid "Anonymous"
 msgstr ""
 
-#: inc/schema.php:91
+#: inc/schema.php:94
 msgid "Our service"
 msgstr ""
 
@@ -1279,12 +1436,28 @@ msgid "%s is required."
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/submission.php:323
+#: inc/submission.php:347
+msgid "[%s] New testimonial published"
+msgstr ""
+
+#. translators: %s: site name.
+#: inc/submission.php:347
 msgid "[%s] New testimonial awaiting review"
 msgstr ""
 
-#. translators: 1: submitter name, 2: rating, 3: review text, 4: edit link.
-#: inc/submission.php:329
+#: inc/submission.php:354
+msgid ""
+"%1$s left a testimonial. It is already online.\n"
+"\n"
+"Rating: %2$s\n"
+"\n"
+"%3$s\n"
+"\n"
+"Edit it here:\n"
+"%4$s"
+msgstr ""
+
+#: inc/submission.php:355
 msgid ""
 "%1$s left a testimonial.\n"
 "\n"
@@ -1296,42 +1469,46 @@ msgid ""
 "%4$s"
 msgstr ""
 
-#: inc/submission.php:331
+#: inc/submission.php:357
 msgid "not given"
 msgstr ""
 
-#: inc/submission.php:364
+#: inc/submission.php:390
 msgid "Please log in to leave a testimonial."
 msgstr ""
 
-#: inc/submission.php:402
+#: inc/submission.php:433
 msgid "This form expired. Please try again."
 msgstr ""
 
-#: inc/submission.php:408
+#: inc/submission.php:439
 msgid "Your testimonial could not be submitted. Please try again."
 msgstr ""
 
-#: inc/submission.php:458
+#: inc/submission.php:463
+msgid "Thank you. Your testimonial is now online."
+msgstr ""
+
+#: inc/submission.php:500
 msgid "Leave this field empty"
 msgstr ""
 
 #. translators: %d: number of stars.
-#: inc/submission.php:496
+#: inc/submission.php:538
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/submission.php:542
+#: inc/submission.php:584
 msgid "Source"
 msgstr ""
 
-#: inc/submission.php:559
+#: inc/submission.php:601
 msgid "Visitor"
 msgstr ""
 
-#: inc/submission.php:576
+#: inc/submission.php:619
 msgid "Editor"
 msgstr ""
 
@@ -1340,325 +1517,464 @@ msgstr ""
 msgid "If you like <strong>Testimonial</strong>, please <a href=\"%s\" target=\"_blank\">leave a review</a> on WordPress.org. It helps us a lot."
 msgstr ""
 
-#: src/admin/Components/App.js:18
-msgid "Welcome"
+#: dist/admin.js:1
+msgid "Failed to save setting."
 msgstr ""
 
-#: src/admin/Components/App.js:19
+#: dist/admin.js:1
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Plugin settings and options"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: dist/admin.js:1
 msgid "Settings"
 msgstr ""
 
-#: src/admin/utils/data.js:19
-msgid "Testimonial: Build trust with rotating customer stories"
+#: dist/admin.js:1
+msgid "Manage plugin preferences"
 msgstr ""
 
-#: src/admin/utils/data.js:20
-msgid "Collect your customer stories in one place and show them anywhere, as a block, or as a shortcode in any post, page, widget or template."
+#: dist/admin.js:1
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
 msgstr ""
 
-#: src/admin/utils/data.js:40
-msgid "Create a testimonial page"
+#: dist/admin.js:1
+msgid "Data deletion is enabled"
 msgstr ""
 
-#: src/admin/utils/data.js:50
+#: dist/admin.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "All plugin data will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Danger Zone"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Deletion is ON"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Deletion is OFF"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Saving…"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Dismiss"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Close"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Enable deletion"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Welcome to %s"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "View Demos"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Read Documentation →"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Watch Tutorial"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Request a Feature"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: dist/admin.js:1
+msgid "Welcome"
+msgstr ""
+
+#: dist/admin.js:1
 msgid "Includes"
 msgstr ""
 
-#: src/admin/utils/data.js:53
+#: dist/admin.js:1
 msgid "Carousel"
 msgstr ""
 
-#: src/admin/utils/data.js:54
+#: dist/admin.js:1
 msgid "Star ratings"
 msgstr ""
 
-#: src/admin/utils/data.js:55
+#: dist/admin.js:1
 msgid "Categories"
 msgstr ""
 
-#: src/admin/utils/data.js:56
+#: dist/admin.js:1
 msgid "Rich snippets"
 msgstr ""
 
-#: src/admin/utils/data.js:57
+#: dist/admin.js:1
 msgid "No jQuery"
 msgstr ""
 
-#: src/admin/utils/data.js:63
+#: dist/admin.js:1
 msgid "Block editor"
 msgstr ""
 
-#: src/admin/utils/data.js:68
+#: dist/admin.js:1
 msgid "Insert the block"
 msgstr ""
 
-#: src/admin/utils/data.js:69
+#: dist/admin.js:1
 msgid "Click <strong>+</strong> in the editor and search for <strong>Testimonial</strong>."
 msgstr ""
 
-#: src/admin/utils/data.js:70
+#: dist/admin.js:1
 msgid "Open the editor"
 msgstr ""
 
-#: src/admin/utils/data.js:74
+#: dist/admin.js:1
 msgid "Pick a design"
 msgstr ""
 
-#: src/admin/utils/data.js:75
+#: dist/admin.js:1
 msgid "Choose one of the ready-made designs in the block sidebar, then add your testimonials."
 msgstr ""
 
-#: src/admin/utils/data.js:79
+#: dist/admin.js:1
 msgid "Style it"
 msgstr ""
 
-#: src/admin/utils/data.js:80
+#: dist/admin.js:1
 msgid "Set colours, font sizes, columns, autoplay and navigation, all in the sidebar."
 msgstr ""
 
-#: src/admin/utils/data.js:82
+#: dist/admin.js:1
 msgid "Publish"
 msgstr ""
 
-#: src/admin/utils/data.js:82
+#: dist/admin.js:1
 msgid "Hit Publish and you are done."
 msgstr ""
 
-#: src/admin/utils/data.js:92
+#: dist/admin.js:1
 msgid "Add your testimonials"
 msgstr ""
 
-#: src/admin/utils/data.js:93
+#: dist/admin.js:1
 msgid "Go to <strong>Testimonial &rsaquo; Add New</strong> and enter the name, photo, rating and review."
 msgstr ""
 
-#: src/admin/utils/data.js:94
+#: dist/admin.js:1
 msgid "Add a testimonial"
 msgstr ""
 
-#: src/admin/utils/data.js:98
+#: dist/admin.js:1
 msgid "Generate a shortcode"
 msgstr ""
 
-#: src/admin/utils/data.js:99
+#: dist/admin.js:1
 msgid "Open <strong>Shortcode Generator</strong>, pick a design and configure the slider."
 msgstr ""
 
-#: src/admin/utils/data.js:100
+#: dist/admin.js:1
 msgid "Generate one"
 msgstr ""
 
-#: src/admin/utils/data.js:104
+#: dist/admin.js:1
 msgid "Copy it"
 msgstr ""
 
-#: src/admin/utils/data.js:105
+#: dist/admin.js:1
 msgid "Click the shortcode chip to copy <code>[b_testimonial id=…]</code> to your clipboard."
 msgstr ""
 
-#: src/admin/utils/data.js:109
+#: dist/admin.js:1
 msgid "Paste it anywhere"
 msgstr ""
 
-#: src/admin/utils/data.js:110
+#: dist/admin.js:1
 msgid "Any post, page, widget, template part or page builder will render it."
 msgstr ""
 
-#: src/admin/utils/data.js:121
+#: dist/admin.js:1
 msgid "Sliders work on right-to-left sites, and the block shows real grid and masonry columns."
 msgstr ""
 
-#: src/admin/utils/data.js:122
+#: dist/admin.js:1
 msgid "Blocks saved by 1.2.4 open in the editor without the invalid content message."
 msgstr ""
 
-#: src/admin/utils/data.js:123
+#: dist/admin.js:1
 msgid "Draft and password protected shortcodes are hidden from visitors."
 msgstr ""
 
-#: src/admin/utils/data.js:124
+#: dist/admin.js:1
 msgid "The testimonial form no longer ends on a page not found page."
 msgstr ""
 
-#: src/admin/utils/data.js:125
+#: dist/admin.js:1
 msgid "The plugin loads nothing from other sites: photo, banner, fonts and icons ship with it."
 msgstr ""
 
-#: src/admin/utils/data.js:132
+#: dist/admin.js:1
 msgid "Security: Backup, import and reset actions now require administrator permission; fixed a crash caused by custom rating sentences; hardened structured-data output; restricted REST access to internal post types; removed unused code."
 msgstr ""
 
-#: src/admin/utils/data.js:139
+#: dist/admin.js:1
 msgid "jQuery and Owl Carousel replaced with a dependency-free slider, around 90KB less JavaScript per page."
 msgstr ""
 
-#: src/admin/utils/data.js:140
+#: dist/admin.js:1
 msgid "The block moved to block API version 3; everything already saved keeps working."
 msgstr ""
 
-#: src/admin/utils/data.js:141
+#: dist/admin.js:1
 msgid "Duplicate element IDs removed from slider and rating markup."
 msgstr ""
 
-#: src/admin/utils/data.js:142
+#: dist/admin.js:1
 msgid "Keyboard navigation, ARIA labels, and autoplay that respects reduced-motion."
 msgstr ""
 
-#: src/admin/utils/data.js:143
+#: dist/admin.js:1
 msgid "Admin screens restyled to the bPlugins design system."
 msgstr ""
 
-#: src/admin/utils/data.js:150
+#: dist/admin.js:1
 msgid "Star ratings were invisible to logged-out visitors — the icon font was never loaded on the frontend."
 msgstr ""
 
-#: src/admin/utils/data.js:151
+#: dist/admin.js:1
 msgid "Sliders did not start when the shortcode was used in a widget, template part or page builder."
 msgstr ""
 
-#: src/admin/utils/data.js:152
+#: dist/admin.js:1
 msgid "Read more truncation broke multibyte text such as Bangla, Arabic and emoji."
 msgstr ""
 
-#: src/admin/utils/data.js:153
+#: dist/admin.js:1
 msgid "Several security fixes, including escaping of all colour and size values."
 msgstr ""
 
-#: src/admin/utils/data.js:154
+#: dist/admin.js:1
 msgid "Added Schema.org review markup for Google rich results."
 msgstr ""
 
-#: src/admin/utils/data.js:160
+#: dist/admin.js:1
 msgid "Fixed a stray tag showing in testimonial content."
 msgstr ""
 
-#: src/admin/utils/data.js:164
+#: dist/admin.js:1
 msgid "Show older releases"
 msgstr ""
 
-#: src/admin/utils/data.js:173
+#: dist/admin.js:1
 msgid "Every testimonial you have created"
 msgstr ""
 
-#: src/admin/utils/data.js:174
+#: dist/admin.js:1
 msgid "Every saved shortcode preset"
 msgstr ""
 
-#: src/admin/utils/data.js:175
+#: dist/admin.js:1
 msgid "Testimonial categories"
 msgstr ""
 
-#: src/admin/utils/data.js:176
+#: dist/admin.js:1
 msgid "All plugin options"
 msgstr ""
 
-#: src/block/components/BSpacer.js:53
-#: src/block/components/BSpacer.js:148
-msgid "Top"
+#: dist/admin.js:1
+msgid "Testimonial: Build trust with rotating customer stories"
 msgstr ""
 
-#: src/block/components/BSpacer.js:71
-#: src/block/components/BSpacer.js:167
-msgid "Right"
+#: dist/admin.js:1
+msgid "Collect your customer stories in one place and show them anywhere, as a block, or as a shortcode in any post, page, widget or template."
 msgstr ""
 
-#: src/block/components/BSpacer.js:107
-#: src/block/components/BSpacer.js:203
-msgid "Left"
+#: dist/admin.js:1
+msgid "Create a testimonial page"
 msgstr ""
 
-#: src/block/components/BSpacer.js:127
-msgid "Block Padding"
-msgstr ""
-
-#: src/block/testimonial/edit.js:111
-msgid "This design is no longer available. Pick another one in the block settings."
-msgstr ""
-
-#: src/block/testimonial/edit.js:113
+#: dist/blocks.js:1
 msgid "Please add at least one testimonial."
 msgstr ""
 
-#: src/block/testimonial/settings.js:105
-msgid "General Content"
-msgstr ""
-
-#: src/block/testimonial/settings.js:136
-msgid "Laid out with CSS only - the slider script is not loaded at all."
-msgstr ""
-
-#: src/block/testimonial/settings.js:137
-msgid "Testimonials rotate. Slider Settings apply to this layout only."
-msgstr ""
-
-#: src/block/testimonial/settings.js:150
-msgid "Hide Designation"
-msgstr ""
-
-#: src/block/testimonial/settings.js:154
-msgid "Hide Rating"
-msgstr ""
-
-#. translators: %d: number of columns.
-#: src/block/testimonial/settings.js:169
-msgid "Testimonial Column { %d }"
-msgstr ""
-
-#: src/block/testimonial/settings.js:187
-msgid "Auto Play"
-msgstr ""
-
-#: src/block/testimonial/settings.js:198
-#: src/block/testimonial/settings.js:246
-#: src/block/testimonial/settings.js:272
-msgid "Off On Mobile"
-msgstr ""
-
-#: src/block/testimonial/settings.js:204
-msgid "Auto Play Speed"
-msgstr ""
-
-#: src/block/testimonial/settings.js:224
-msgid "Mouse Drag Enabled"
-msgstr ""
-
-#: src/block/testimonial/settings.js:228
-msgid "Touch Drag Enabled"
-msgstr ""
-
-#: src/block/testimonial/settings.js:291
-msgid "Section Background"
-msgstr ""
-
-#: src/block/testimonial/settings.js:300
-msgid "Block Margin"
-msgstr ""
-
-#: src/block/testimonial/settings.js:301
-msgid "Navigation Top Margin"
-msgstr ""
-
-#: src/block/testimonial/settings.js:303
-msgid "Pagination Top Margin"
-msgstr ""
-
-#: src/block/testimonial/settings.js:308
-msgid "Font Size"
-msgstr ""
-
-#. translators: %d: font size in pixels.
-#: src/block/testimonial/settings.js:328
-msgid "Name Font Size { %d }"
-msgstr ""
-
-#. translators: %d: font size in pixels.
-#: src/block/testimonial/settings.js:339
-msgid "Content Font Size { %d }"
-msgstr ""
-
-#. translators: %d: font size in pixels.
-#: src/block/testimonial/settings.js:350
-msgid "Designation Font Size { %d }"
+#: dist/blocks.js:1
+msgid "This design is no longer available. Pick another one in the block settings."
 msgstr ""
 
 #: blocks/b-testimonial/block.json

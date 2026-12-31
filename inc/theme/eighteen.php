@@ -33,7 +33,7 @@ $v_quote = btstm_sanitize_css_color( $this->get_option( $sid, 'bts_quote_color_e
 		$id   = get_the_ID();
 		$star = $this->get_testimonial( $id, 'bts_ratting', null, $rating );
 		?>
-	<div class="testimonial item" style="<?php echo esc_attr( btstm_tpl_style( array( 'background' => $v_bg ) ) ); ?>" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+	<div class="testimonial item" style="<?php echo esc_attr( btstm_tpl_style( array( 'background' => $v_bg ) ) ); ?>" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
 		<?php
 		echo wp_kses( btstm_tpl_image( $this->get_testimonial( $id, 'bts_image', '', $picture ) ), $allowed_html );
 		echo '<div class="testimonial-title">';

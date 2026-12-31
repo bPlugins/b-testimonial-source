@@ -63,6 +63,9 @@ export function modifySliderSettings(settings) {
   return settings;
 }
 
+// A block typed by hand can hold empty entries, which would crash the editor.
+export const validItems = (items) => (Array.isArray(items) ? items : []).filter((item) => item && typeof item === "object");
+
 const CSS_ATTRIBUTES = /^(clientId|color|navColor|sectionBackground|\w+FontSize|section(Margin|Padding)\w+|(navigation|pagination)TopMargin)$/;
 
 const cleanCss = (value) => {
@@ -77,8 +80,10 @@ const cleanCss = (value) => {
  * These attributes are printed inside a <style> tag. A value that could end its rule or
  * load a file is emptied. Every value the settings can produce passes unchanged.
  */
-export const cleanAttributes = (attributes) =>
-  Object.fromEntries(Object.entries(attributes).map(([key, value]) => [key, CSS_ATTRIBUTES.test(key) ? cleanCss(value) : value]));
+export const cleanAttributes = (attributes) => ({
+  ...Object.fromEntries(Object.entries(attributes).map(([key, value]) => [key, CSS_ATTRIBUTES.test(key) ? cleanCss(value) : value])),
+  sliderContent: validItems(attributes.sliderContent),
+});
 
 export default {
   testimonialStyle,

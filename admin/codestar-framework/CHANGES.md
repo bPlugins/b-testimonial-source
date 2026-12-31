@@ -8,6 +8,9 @@ This copy is based on Codestar Framework 2.3.1, Premium edition (https://codesta
 - **Option classes:** Customizer, widget, nav menu, profile, taxonomy, comment and shortcode, plus `functions/customize.php`. Only admin options and metaboxes remain. The `CSF::create*()` methods for removed types are kept, so a host that calls one doesn't fatal; they do nothing.
 - **Extras:** `samples/` and the whole `views/` folder: Codestar's own welcome page (it wrote an option from `$_GET` with no capability check or nonce) with its header, footer, support, release-notes, about, documentation, free-vs-premium and quickstart views and its two logo images. Also `functions/walker.php` (nav-menu option class) and `assets/js/gutenberg.js` (shortcode option class), whose classes are removed.
 - **JavaScript:** the handlers for the removed fields (`code_editor` with its jsDelivr URLs, `icon`, `map`, `link`, `typography` with Google Fonts) and for the taxonomy, shortcode, widget and nav-menu frameworks, in `assets/js/main.js`.
+- **Styles:** the welcome page section (`assets/scss/partials/_welcome.scss`), which only the removed views used.
+- **flatpickr:** only the `datetime` field used it, and that field does not ship here.
+- **Chosen, Chosen Order and ajax-chosen:** no longer maintained. A multiple or ajax `select` with `chosen` uses the picker in `assets/js/main.js` (`csf_picker()`, `assets/scss/partials/_picker.scss`), and a single one is a plain select. The field options and the saved values are the same as before. Saved entries that the query does not return stay in the list.
 
 ## Remote assets
 
@@ -31,22 +34,19 @@ This copy is based on Codestar Framework 2.3.1, Premium edition (https://codesta
 - Output CSS goes through `wp_add_inline_style()` on `wp_enqueue_scripts`, not `wp_head`.
 - Assets load only on screens that show framework fields. `csf-plugins` declares its jQuery dependency.
 - Translations load with `determine_locale()`, so the admin's profile language is used.
+- The text domain is `b-testimonial`, the one of this plugin. Its language pack loads first, the files in `languages/` fill in the rest.
 
 ## Bundled libraries (`assets/js/plugins.js`)
 
 | Library | Version | Licence |
 |---|---|---|
-| flatpickr | 4.6.13 (was 4.6.9) | MIT |
-| Chosen (Harvest), customized by Codestar | 1.8.7 | MIT |
-| Chosen Order | 1.2.1 | MIT |
-| ajax-chosen, customized by Codestar | – | MIT |
 | jQuery Interdependencies, customized by Codestar | – | MIT |
 | jQuery serializeObject, customized by Codestar | 2.5.0 | BSD |
 | Font Awesome Free (`assets/fontawesome/`) | 7.3.1 | CC BY 4.0, SIL OFL 1.1, MIT |
 
-The Chosen, Chosen Order and Interdependencies licence lines were missing and are restored. `main.min.js` and `plugins.min.js` are rebuilt from their sources with terser.
+The Interdependencies licence line was missing and is restored. `main.min.js` and `plugins.min.js` are rebuilt from their sources with terser.
 
 ## Not changed
 
-- Text domain `csf`. The class names `CSF` and `CSF_Setup` and the load guard `class_exists( 'CSF_Setup' )` are kept (only the first Codestar copy that loads runs; the bpl-codestar README explains what that means for plugins).
+- The class names `CSF` and `CSF_Setup` and the load guard `class_exists( 'CSF_Setup' )` are kept (only the first Codestar copy that loads runs; the bpl-codestar README explains what that means for plugins).
 - `Version: 2.3.1` in `codestar-framework.php`. Plugins' wp.org checks read it for the readme's Third-Party Libraries entry.

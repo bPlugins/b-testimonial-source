@@ -27,7 +27,7 @@
 <?php $this->css .= ob_get_clean(); ?>
 <div class="<?php echo esc_attr( $layout_class ); ?> carousel<?php echo esc_attr($id); ?> rating show_all_less equal_height_description <?php echo esc_attr($nav_position); ?> bts<?php echo esc_attr($sid); ?> bts-t11">
     <?php while($query->have_posts()): $query->the_post(); $id = get_the_ID(); $star = $this->get_testimonial($id, 'bts_ratting', null, $rating);?>
-    <div class="testimonial item" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+    <div class="testimonial item" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
         <div class="testimonial-review">
             <div class="description">
                 <p class="show_all"><?php echo wp_kses_post($this->get_testimonial($id, 'bts_feedback', '', $content)); ?>

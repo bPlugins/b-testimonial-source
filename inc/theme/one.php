@@ -24,7 +24,7 @@
     ?>
     <?php while($query->have_posts()): $query->the_post(); ?>
     <?php $id = get_the_ID(); $star = $this->get_testimonial($id, 'bts_ratting', null, $rating); ?>
-    <div class="item" data-bts-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
+    <div class="item" data-btstm-terms="<?php echo esc_attr( btstm_item_terms( $id ) ); ?>">
         <img src="<?php echo esc_url($this->get_testimonial($id, 'bts_image', '', $picture)) ?>" alt="">
         <h3><?php echo esc_html($this->get_testimonial($id, 'bts_name', '', $name)) ?></h3>
         <h4><?php echo esc_html($this->get_testimonial($id, 'bts_designation', '', $designation)) ?></h4>

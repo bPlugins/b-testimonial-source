@@ -1,3 +1,5 @@
+import { validItems } from "./functions";
+
 /**
  * Default testimonial photo.
  *
@@ -35,18 +37,15 @@ const DIRECT_SRC = ["eleven", "twelve", "thirteen"];
  */
 export const withLegacyImages = (props) => {
   const { attributes } = props;
-
-  if (DIRECT_SRC.includes(attributes.template)) {
-    return props;
-  }
+  const items = validItems(attributes.sliderContent);
 
   return {
     ...props,
     attributes: {
       ...attributes,
-      sliderContent: (attributes.sliderContent || []).map((item) =>
-        item.personImageUrl ? item : { ...item, personImageUrl: LEGACY_IMAGE }
-      ),
+      sliderContent: DIRECT_SRC.includes(attributes.template)
+        ? items
+        : items.map((item) => (item.personImageUrl ? item : { ...item, personImageUrl: LEGACY_IMAGE })),
     },
   };
 };
@@ -54,7 +53,7 @@ export const withLegacyImages = (props) => {
 // Deprecation migrate: missing and stock photos become the local avatar.
 export const migrateImages = (attributes) => ({
   ...attributes,
-  sliderContent: (attributes.sliderContent || []).map((item) =>
+  sliderContent: validItems(attributes.sliderContent).map((item) =>
     !item.personImageUrl || isLegacy(item.personImageUrl) ? { ...item, personImageUrl: placeholderImage() } : item
   ),
 });

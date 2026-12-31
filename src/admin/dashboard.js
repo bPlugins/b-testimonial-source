@@ -12,7 +12,7 @@ import { dashboardInfo } from "./utils/data";
 const { createRoot } = wp.element;
 
 document.addEventListener("DOMContentLoaded", () => {
-  const el = document.getElementById("btsDashboard");
+  const el = document.getElementById("btstmDashboard");
 
   if (!el || !el.dataset.info) {
     return;

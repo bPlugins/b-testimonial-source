@@ -202,6 +202,27 @@ function btstm_submission_count( $add = false ) {
 }
 
 /**
+ * Whether the same testimonial was sent before, for example because the visitor reloaded the page.
+ *
+ * @param string $hash Hash of the cleaned values, stored with the testimonial.
+ * @return bool
+ */
+function btstm_submission_exists( $hash ) {
+	$found = get_posts(
+		array(
+			'post_type'   => 'btstestimonial',
+			'post_status' => array( 'pending', 'draft', 'future', 'private', 'publish' ),
+			'numberposts' => 1,
+			'fields'      => 'ids',
+			'meta_key'    => '_btstm_sent', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one lookup per sent form.
+			'meta_value'  => $hash, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+		)
+	);
+
+	return ! empty( $found );
+}
+
+/**
  * Save a validated submission as a pending testimonial.
  *
  * @param array $values Output of btstm_validate_submission().
@@ -318,15 +339,20 @@ function btstm_notify_submission( $post_id, $values ) {
 		return;
 	}
 
+	// With auto_publish the testimonial can be online already.
+	$live = 'publish' === get_post_status( $post_id );
+
 	$subject = sprintf(
 		/* translators: %s: site name. */
-		__( '[%s] New testimonial awaiting review', 'b-testimonial' ),
+		$live ? __( '[%s] New testimonial published', 'b-testimonial' ) : __( '[%s] New testimonial awaiting review', 'b-testimonial' ),
 		wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
 	);
 
 	$body = sprintf(
 		/* translators: 1: submitter name, 2: rating, 3: review text, 4: edit link. */
-		__( "%1\$s left a testimonial.\n\nRating: %2\$s\n\n%3\$s\n\nReview and publish it here:\n%4\$s", 'b-testimonial' ),
+		$live
+			? __( "%1\$s left a testimonial. It is already online.\n\nRating: %2\$s\n\n%3\$s\n\nEdit it here:\n%4\$s", 'b-testimonial' )
+			: __( "%1\$s left a testimonial.\n\nRating: %2\$s\n\n%3\$s\n\nReview and publish it here:\n%4\$s", 'b-testimonial' ),
 		$values['name'],
 		'' === $values['rating'] ? __( 'not given', 'b-testimonial' ) : $values['rating'] . '/5',
 		$values['content'],
@@ -360,7 +386,7 @@ function btstm_submission_form_shortcode( $atts ) {
 	);
 
 	if ( 'yes' === $atts['login'] && ! is_user_logged_in() ) {
-		return '<div class="btsForm__notice btsForm__notice--info">'
+		return '<div class="btstmForm__notice btstmForm__notice--info">'
 			. esc_html__( 'Please log in to leave a testimonial.', 'b-testimonial' )
 			. '</div>';
 	}
@@ -379,9 +405,14 @@ function btstm_submission_form_shortcode( $atts ) {
 	 */
 	static $handled = null;
 
-	if ( null !== $handled ) {
+	// Two forms on one page: only the one that was sent stores the review and shows the answer.
+	$form      = md5( wp_json_encode( $atts ) );
+	$sent_form = isset( $_POST['btstm_form'] ) ? sanitize_key( wp_unslash( $_POST['btstm_form'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- only compared, the nonce is checked below.
+	$is_sent   = '' === $sent_form || $form === $sent_form;
+
+	if ( $is_sent && null !== $handled ) {
 		list( $errors, $values, $success ) = $handled;
-	} elseif ( isset( $_POST['btstm_submit'] ) && isset( $_POST['btstm_nonce'] ) ) {
+	} elseif ( $is_sent && isset( $_POST['btstm_submit'] ) && isset( $_POST['btstm_nonce'] ) ) {
 		// A plain POST, so the form works with JavaScript switched off.
 		$nonce = sanitize_text_field( wp_unslash( $_POST['btstm_nonce'] ) );
 
@@ -396,11 +427,11 @@ function btstm_submission_form_shortcode( $atts ) {
 		// The form shows the cleaned text again when something goes wrong.
 		$checked = btstm_validate_submission( $input );
 		$values  = $checked['values'];
-		$sent    = 'btstm_sent_' . md5( wp_json_encode( $values ) );
+		$hash    = md5( wp_json_encode( $values ) );
 
 		if ( ! wp_verify_nonce( $nonce, 'btstm_submit_testimonial' ) ) {
 			$errors['_form'] = __( 'This form expired. Please try again.', 'b-testimonial' );
-		} elseif ( get_transient( $sent ) ) {
+		} elseif ( btstm_submission_exists( $hash ) ) {
 			// The same text again: the visitor reloaded the page.
 			$success = true;
 		} elseif ( '' !== btstm_submission_is_spam( $input ) ) {
@@ -415,37 +446,48 @@ function btstm_submission_form_shortcode( $atts ) {
 				$errors['_form'] = $stored->get_error_message();
 			} else {
 				$success = true;
-				set_transient( $sent, 1, HOUR_IN_SECONDS );
+				update_post_meta( $stored, '_btstm_sent', $hash );
 			}
 		}
 
 		$handled = array( $errors, $values, $success );
 	}
 
-	$success_text = '' !== trim( (string) $atts['success'] )
-		? $atts['success']
+	static $live = false;
+
+	if ( isset( $stored ) && ! is_wp_error( $stored ) ) {
+		$live = 'publish' === get_post_status( $stored );
+	}
+
+	$success_text = $live
+		? __( 'Thank you. Your testimonial is now online.', 'b-testimonial' )
 		: __( 'Thank you. Your testimonial has been sent for review.', 'b-testimonial' );
+	$success_text = '' !== trim( (string) $atts['success'] ) ? $atts['success'] : $success_text;
 
 	if ( $success ) {
-		return '<div class="btsForm__notice btsForm__notice--success" role="status">'
+		return '<div class="btstmForm__notice btstmForm__notice--success" role="status">'
 			. esc_html( $success_text )
 			. '</div>';
 	}
 
+	// Own ids for every form, or a label of the second form sets a field of the first.
+	$prefix = wp_unique_id( 'btstm_form_' ) . '_';
 	$button = '' !== trim( (string) $atts['button'] ) ? $atts['button'] : __( 'Submit testimonial', 'b-testimonial' );
 
 	ob_start();
 	?>
-	<form class="btsForm" method="post" novalidate>
+	<form class="btstmForm" method="post" novalidate>
 		<?php if ( '' !== trim( (string) $atts['title'] ) ) : ?>
-			<h3 class="btsForm__title"><?php echo esc_html( $atts['title'] ); ?></h3>
+			<h3 class="btstmForm__title"><?php echo esc_html( $atts['title'] ); ?></h3>
 		<?php endif; ?>
 
 		<?php if ( isset( $errors['_form'] ) ) : ?>
-			<div class="btsForm__notice btsForm__notice--error" role="alert"><?php echo esc_html( $errors['_form'] ); ?></div>
+			<div class="btstmForm__notice btstmForm__notice--error" role="alert"><?php echo esc_html( $errors['_form'] ); ?></div>
 		<?php endif; ?>
 
-		<?php wp_nonce_field( 'btstm_submit_testimonial', 'btstm_nonce' ); ?>
+		<?php // Not wp_nonce_field(): it prints an id, which two forms on a page would share. ?>
+		<input type="hidden" name="btstm_nonce" value="<?php echo esc_attr( wp_create_nonce( 'btstm_submit_testimonial' ) ); ?>" />
+		<input type="hidden" name="btstm_form" value="<?php echo esc_attr( $form ); ?>" />
 		<input type="hidden" name="btstm_started" value="<?php echo esc_attr( time() ); ?>" />
 
 		<?php
@@ -454,9 +496,9 @@ function btstm_submission_form_shortcode( $atts ) {
 		 * aria-hidden, but left in the DOM for bots to fill in.
 		 */
 		?>
-		<div class="btsForm__hp" aria-hidden="true">
-			<label for="btstm_website"><?php esc_html_e( 'Leave this field empty', 'b-testimonial' ); ?></label>
-			<input type="text" id="btstm_website" name="btstm_website" tabindex="-1" autocomplete="off" value="" />
+		<div class="btstmForm__hp" aria-hidden="true">
+			<label for="<?php echo esc_attr( $prefix ); ?>website"><?php esc_html_e( 'Leave this field empty', 'b-testimonial' ); ?></label>
+			<input type="text" id="<?php echo esc_attr( $prefix ); ?>website" name="btstm_website" tabindex="-1" autocomplete="off" value="" />
 		</div>
 
 		<?php foreach ( btstm_submission_fields() as $key => $field ) : ?>
@@ -465,26 +507,26 @@ function btstm_submission_form_shortcode( $atts ) {
 				continue;
 			}
 
-			$id      = 'btstm_field_' . $key;
+			$id      = $prefix . $key;
 			$invalid = isset( $errors[ $key ] );
 			?>
-			<p class="btsForm__row btsForm__row--<?php echo esc_attr( $key ); ?><?php echo $invalid ? ' has-error' : ''; ?>">
-				<label class="btsForm__label" for="<?php echo esc_attr( $id ); ?>">
+			<p class="btstmForm__row btstmForm__row--<?php echo esc_attr( $key ); ?><?php echo $invalid ? ' has-error' : ''; ?>">
+				<label class="btstmForm__label" id="<?php echo esc_attr( $id ); ?>_label"<?php if ( 'rating' !== $field['type'] ) : ?> for="<?php echo esc_attr( $id ); ?>"<?php endif; ?>>
 					<?php echo esc_html( $field['label'] ); ?>
 					<?php if ( ! empty( $field['required'] ) ) : ?>
-						<span class="btsForm__required" aria-hidden="true">*</span>
+						<span class="btstmForm__required" aria-hidden="true">*</span>
 					<?php endif; ?>
 				</label>
 
 				<?php if ( 'textarea' === $field['type'] ) : ?>
-					<textarea class="btsForm__input" id="<?php echo esc_attr( $id ); ?>" name="btstm_<?php echo esc_attr( $key ); ?>" rows="5"
+					<textarea class="btstmForm__input" id="<?php echo esc_attr( $id ); ?>" name="btstm_<?php echo esc_attr( $key ); ?>" rows="5"
 						<?php echo ! empty( $field['required'] ) ? 'required' : ''; ?>
 						maxlength="<?php echo (int) $field['max']; ?>"
 						<?php if ( $invalid ) : ?>aria-describedby="<?php echo esc_attr( $id ); ?>_error"<?php endif; ?>
 					><?php echo esc_textarea( $values[ $key ] ); ?></textarea>
 
 				<?php elseif ( 'rating' === $field['type'] ) : ?>
-					<span class="btsForm__rating">
+					<span class="btstmForm__rating" role="radiogroup" aria-labelledby="<?php echo esc_attr( $id ); ?>_label">
 						<?php for ( $star = 5; $star >= 1; $star-- ) : ?>
 							<input type="radio" id="<?php echo esc_attr( $id . '_' . $star ); ?>" name="btstm_rating" value="<?php echo (int) $star; ?>"
 								<?php checked( (int) $values[ $key ], $star ); ?> />
@@ -504,7 +546,7 @@ function btstm_submission_form_shortcode( $atts ) {
 					</span>
 
 				<?php else : ?>
-					<input class="btsForm__input" type="<?php echo esc_attr( $field['type'] ); ?>" id="<?php echo esc_attr( $id ); ?>"
+					<input class="btstmForm__input" type="<?php echo esc_attr( $field['type'] ); ?>" id="<?php echo esc_attr( $id ); ?>"
 						name="btstm_<?php echo esc_attr( $key ); ?>" value="<?php echo esc_attr( $values[ $key ] ); ?>"
 						<?php echo ! empty( $field['required'] ) ? 'required' : ''; ?>
 						maxlength="<?php echo (int) $field['max']; ?>"
@@ -512,13 +554,13 @@ function btstm_submission_form_shortcode( $atts ) {
 				<?php endif; ?>
 
 				<?php if ( $invalid ) : ?>
-					<span class="btsForm__error" id="<?php echo esc_attr( $id ); ?>_error"><?php echo esc_html( $errors[ $key ] ); ?></span>
+					<span class="btstmForm__error" id="<?php echo esc_attr( $id ); ?>_error"><?php echo esc_html( $errors[ $key ] ); ?></span>
 				<?php endif; ?>
 			</p>
 		<?php endforeach; ?>
 
-		<p class="btsForm__row btsForm__row--submit">
-			<button type="submit" class="btsForm__button" name="btstm_submit" value="1"><?php echo esc_html( $button ); ?></button>
+		<p class="btstmForm__row btstmForm__row--submit">
+			<button type="submit" class="btstmForm__button" name="btstm_submit" value="1"><?php echo esc_html( $button ); ?></button>
 		</p>
 	</form>
 	<?php
@@ -539,7 +581,7 @@ add_shortcode( 'b_testimonial_form', 'btstm_submission_form_shortcode' );
  * @return string[]
  */
 function btstm_submitted_column( $columns ) {
-	$columns['bts_source'] = __( 'Source', 'b-testimonial' );
+	$columns['btstm_source'] = __( 'Source', 'b-testimonial' );
 
 	return $columns;
 }
@@ -549,7 +591,7 @@ add_filter( 'manage_btstestimonial_posts_columns', 'btstm_submitted_column' );
 add_action(
 	'manage_btstestimonial_posts_custom_column',
 	function ( $column, $post_id ) {
-		if ( 'bts_source' !== $column ) {
+		if ( 'btstm_source' !== $column ) {
 			return;
 		}
 
@@ -558,7 +600,8 @@ add_action(
 
 			echo '<span class="bts-source bts-source--visitor">' . esc_html__( 'Visitor', 'b-testimonial' ) . '</span>';
 
-			if ( $email ) {
+			// Contributors see this list too. The address is for people who can moderate the review.
+			if ( $email && current_user_can( 'edit_post', $post_id ) ) {
 				echo '<br /><a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
 			}
 

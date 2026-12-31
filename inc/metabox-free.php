@@ -16,6 +16,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 function btstm_load_codestar() {
 	if ( ! class_exists( 'CSF' ) && ! class_exists( 'CSF_Setup' ) ) {
 		require_once BTSTM_PLUGIN_PATH . 'admin/codestar-framework/codestar-framework.php';
+	} elseif ( class_exists( 'CSF_Abstract' ) && ! class_exists( 'CSF_Metabox' ) ) {
+		// The free edition of Codestar has no metaboxes. The running copy picks this one up.
+		require_once BTSTM_PLUGIN_PATH . 'admin/codestar-framework/classes/metabox-options.class.php';
 	}
 }
 add_action( 'after_setup_theme', 'btstm_load_codestar', 20 );
@@ -28,7 +31,7 @@ add_action( 'after_setup_theme', 'btstm_load_codestar', 20 );
 function btstm_load_codestar_field( $type ) {
 	$file = BTSTM_PLUGIN_PATH . "admin/codestar-framework/fields/$type/$type.php";
 
-	if ( ! class_exists( "CSF_Field_$type" ) && class_exists( 'CSF_Fields' ) && ! btstm_codestar_uses_slashes() && file_exists( $file ) ) {
+	if ( ! class_exists( "CSF_Field_$type" ) && class_exists( 'CSF_Fields' ) && method_exists( 'CSF', 'allowed_html' ) && file_exists( $file ) ) {
 		require_once $file;
 	}
 }
@@ -39,7 +42,7 @@ function btstm_load_codestar_field( $type ) {
  * @return bool
  */
 function btstm_codestar_uses_slashes() {
-	return ! method_exists( 'CSF', 'allowed_html' );
+	return ! method_exists( 'CSF', 'allowed_html' ) && ! defined( 'CSF_Metabox::UNSLASHED' );
 }
 
 /**
@@ -383,7 +386,9 @@ function btstm_register_metaboxes() {
 					'title' => __( 'Select Testimonials Manually', 'b-testimonial' ),
 					'options' => 'posts',
 					'query_args' => array(
-						'post_type' => 'btstestimonial'
+						'post_type' => 'btstestimonial',
+						'posts_per_page' => -1,
+						'no_found_rows' => true,
 					),
 					'sortable' => true,
 					'multiple' => true,
@@ -427,7 +432,7 @@ function btstm_register_metaboxes() {
 				'subtitle' => __( 'select order by option', 'b-testimonial' ),
 				'options' => array(
 					'menu_order' => __( 'Custom order (drag and drop)', 'b-testimonial' ),
-					'id' => 'Testimonial ID',
+					'id' => __( 'Testimonial ID', 'b-testimonial' ),
 					'date' => __( 'Date', 'b-testimonial' ),
 					'title' => __( 'Title', 'b-testimonial' ),
 					'modified' => __( 'Modified', 'b-testimonial' ),
@@ -474,7 +479,7 @@ function btstm_register_metaboxes() {
 					'mobile' => __( 'Off on Mobile', 'b-testimonial' ),
 				),
 				'default' => 'on',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_autoplay_timeout',
@@ -482,7 +487,7 @@ function btstm_register_metaboxes() {
 				'title' => __( 'Autoplay Speed', 'b-testimonial' ),
 				'desc' => __( 'Set the autoplay speed in milliseconds', 'b-testimonial' ),
 				'default' => 3000,
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_pagination_speed',
@@ -490,7 +495,7 @@ function btstm_register_metaboxes() {
 				'title' => __( 'Pagination Speed', 'b-testimonial' ),
 				'desc' => __( 'Set Pagination Speed in millisecond', 'b-testimonial' ),
 				'default' => '600',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_margin',
@@ -513,7 +518,7 @@ function btstm_register_metaboxes() {
 				'text_on' => __( 'Yes', 'b-testimonial' ),
 				'text_off' => __( 'No', 'b-testimonial' ),
 				'default' => '0',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_mousedrag',
@@ -522,7 +527,7 @@ function btstm_register_metaboxes() {
 				'text_on' => __( 'Yes', 'b-testimonial' ),
 				'text_off' => __( 'No', 'b-testimonial' ),
 				'default' => '1',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_touchdrag',
@@ -531,7 +536,7 @@ function btstm_register_metaboxes() {
 				'text_on' => __( 'Yes', 'b-testimonial' ),
 				'text_off' => __( 'No', 'b-testimonial' ),
 				'default' => '1',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_start_position',
@@ -539,7 +544,7 @@ function btstm_register_metaboxes() {
 				'title' => __( 'Start Position', 'b-testimonial' ),
 				'subtitle' => __( 'Set Start Position', 'b-testimonial' ),
 				'default' => 0,
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_nav',
@@ -551,7 +556,7 @@ function btstm_register_metaboxes() {
 					'mobile' => __( 'Hide On Mobile', 'b-testimonial' ),
 				),
 				'default' => 'hide',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_nav_position',
@@ -562,7 +567,7 @@ function btstm_register_metaboxes() {
 					'nav_middle' => __( 'Middle', 'b-testimonial' ),
 				),
 				'default' => 'nav_bottom',
-				'dependency' => array( array('bts_nav', '!=', 'hide'), array('bts_layout', '==', 'slider') ),
+				'dependency' => array( array('bts_nav', '!=', 'hide'), array('bts_layout', '==', 'slider', 'all') ),
 			),
 			array(
 				'id' => 'bts_dots',
@@ -574,7 +579,7 @@ function btstm_register_metaboxes() {
 					'mobile' => __( 'Hide On Mobile', 'b-testimonial' ),
 				),
 				'default' => 'show',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 			array(
 				'id' => 'bts_pause_on_hover',
@@ -583,7 +588,7 @@ function btstm_register_metaboxes() {
 				'text_on' => __( 'Yes', 'b-testimonial' ),
 				'text_off' => __( 'No', 'b-testimonial' ),
 				'default' => '1',
-				'dependency' => array('bts_layout', '==', 'slider'),
+				'dependency' => array('bts_layout', '==', 'slider', 'all'),
 			),
 		)
 	));

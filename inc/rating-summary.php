@@ -175,19 +175,19 @@ function btstm_rating_summary_shortcode( $atts ) {
 	$parts = array();
 
 	if ( in_array( 'stars', $show, true ) ) {
-		$parts[] = '<span class="btsRatingSummary__stars testimonial-rating"><ul class="d-flex">'
+		$parts[] = '<span class="btstmRatingSummary__stars testimonial-rating"><ul class="d-flex">'
 			. btstm_stars_markup( $data['average'] )
 			. '</ul></span>';
 	}
 
 	if ( in_array( 'average', $show, true ) ) {
-		$parts[] = '<span class="btsRatingSummary__average">'
+		$parts[] = '<span class="btstmRatingSummary__average">'
 			. esc_html( number_format_i18n( $data['average'], 1 ) )
 			. '</span>';
 	}
 
 	if ( in_array( 'count', $show, true ) ) {
-		$parts[] = '<span class="btsRatingSummary__count">'
+		$parts[] = '<span class="btstmRatingSummary__count">'
 			. esc_html(
 				sprintf(
 					/* translators: %s: number of reviews. */
@@ -201,7 +201,7 @@ function btstm_rating_summary_shortcode( $atts ) {
 	// A custom sentence replaces the assembled parts entirely.
 	if ( '' !== trim( (string) $atts['text'] ) ) {
 		$parts = array(
-			'<span class="btsRatingSummary__text">'
+			'<span class="btstmRatingSummary__text">'
 				. esc_html(
 					btstm_format_rating_sentence(
 						(string) $atts['text'],
@@ -218,26 +218,26 @@ function btstm_rating_summary_shortcode( $atts ) {
 		if ( in_array( 'stars', $show, true ) ) {
 			array_unshift(
 				$parts,
-				'<span class="btsRatingSummary__stars testimonial-rating"><ul class="d-flex">'
+				'<span class="btstmRatingSummary__stars testimonial-rating"><ul class="d-flex">'
 					. btstm_stars_markup( $data['average'] )
 					. '</ul></span>'
 			);
 		}
 	}
 
-	$html = '<div class="btsRatingSummary btsRatingSummary--' . esc_attr( $layout ) . '">' . implode( '', $parts );
+	$html = '<div class="btstmRatingSummary btstmRatingSummary--' . esc_attr( $layout ) . '">' . implode( '', $parts );
 
 	if ( 'breakdown' === $layout ) {
-		$html .= '<ul class="btsRatingSummary__breakdown">';
+		$html .= '<ul class="btstmRatingSummary__breakdown">';
 
 		for ( $stars = 5; $stars >= 1; $stars-- ) {
 			$n       = $data['breakdown'][ $stars ];
 			$percent = $data['count'] ? round( ( $n / $data['count'] ) * 100 ) : 0;
 
 			$html .= sprintf(
-				'<li><span class="btsRatingSummary__label">%1$s</span>'
-					. '<span class="btsRatingSummary__bar"><span style="width:%2$d%%"></span></span>'
-					. '<span class="btsRatingSummary__n">%3$s</span></li>',
+				'<li><span class="btstmRatingSummary__label">%1$s</span>'
+					. '<span class="btstmRatingSummary__bar"><span style="width:%2$d%%"></span></span>'
+					. '<span class="btstmRatingSummary__n">%3$s</span></li>',
 				esc_html( sprintf( /* translators: %s: number of stars. */ _n( '%s star', '%s stars', $stars, 'b-testimonial' ), number_format_i18n( $stars ) ) ),
 				(int) $percent,
 				esc_html( number_format_i18n( $n ) )

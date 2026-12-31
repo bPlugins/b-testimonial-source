@@ -43,6 +43,9 @@ function btstm_build_testimonial_schema( $reviews ) {
 	$rated      = array();
 
 	foreach ( $reviews as $review ) {
+		// A block can be saved with lists where texts belong.
+		$review = array_filter( $review, 'is_scalar' );
+
 		$body = isset( $review['content'] ) ? wp_strip_all_tags( (string) $review['content'] ) : '';
 		$name = isset( $review['name'] ) ? wp_strip_all_tags( (string) $review['name'] ) : '';
 
@@ -185,18 +188,37 @@ function btstm_block_schema( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$reviews = array();
+	$reviews  = array();
+	$text     = html_entity_decode( wp_strip_all_tags( $block_content ), ENT_QUOTES, 'UTF-8' );
+	$stars    = false !== strpos( $block_content, '#btstm-star' );
+	$type     = WP_Block_Type_Registry::get_instance()->get_registered( 'bplugins/b-testimonial' );
+	$examples = array();
+
+	foreach ( $type->attributes['sliderContent']['default'] ?? array() as $example ) {
+		$examples[] = array( trim( $example['personName'] ), trim( $example['reviewContent'] ) );
+	}
 
 	foreach ( $items as $item ) {
 		if ( ! is_array( $item ) ) {
 			continue;
 		}
 
+		$item = array_filter( $item, 'is_scalar' ) + array( 'personName' => '', 'reviewContent' => '', 'designation' => '', 'ratingStar' => 0 );
+
+		// The three example reviews of a new block are not reviews. The editor stores them
+		// as soon as it adds the default photos.
+		if ( in_array( array( trim( $item['personName'] ), trim( $item['reviewContent'] ) ), $examples, true ) ) {
+			continue;
+		}
+
+		$job = trim( wp_strip_all_tags( $item['designation'] ) );
+
+		// Only what the page shows. Some designs have no job title or no stars.
 		$reviews[] = array(
-			'name'        => isset( $item['personName'] ) ? $item['personName'] : '',
-			'content'     => isset( $item['reviewContent'] ) ? $item['reviewContent'] : '',
-			'designation' => isset( $item['designation'] ) && empty( $block['attrs']['hideDesignation'] ) ? $item['designation'] : '',
-			'rating'      => isset( $item['ratingStar'] ) && empty( $block['attrs']['hideRating'] ) ? $item['ratingStar'] : 0,
+			'name'        => $item['personName'],
+			'content'     => $item['reviewContent'],
+			'designation' => '' !== $job && false !== strpos( $text, html_entity_decode( $job, ENT_QUOTES, 'UTF-8' ) ) ? $job : '',
+			'rating'      => $stars ? $item['ratingStar'] : 0,
 		);
 	}
 

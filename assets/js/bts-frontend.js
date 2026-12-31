@@ -200,11 +200,13 @@
     });
   }
 
-  ready(function () {
-    bindReadMore();
+  ready(bindReadMore);
 
-    // Grid, masonry and list pages need nothing else.
+  ready(function start() {
+    // Grid, masonry and list pages stop here. With deferred or async scripts the engine can
+    // still be on its way: it announces itself.
     if (!hasSlider()) {
+      document.addEventListener("btstm-slider-ready", start, { once: true });
       return;
     }
 
