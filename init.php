@@ -32,6 +32,7 @@ define( 'BTSTM__FILE__', __FILE__ );
 
 require_once BTSTM_PLUGIN_PATH . 'src/init.php';
 require_once BTSTM_PLUGIN_PATH . 'assets_cpt.php';
+require_once BTSTM_PLUGIN_PATH . 'inc/new-markup.php';
 require_once BTSTM_PLUGIN_PATH . 'inc/class-btstm.php';
 require_once BTSTM_PLUGIN_PATH . 'inc/theme/parts.php';
 require_once BTSTM_PLUGIN_PATH . 'inc/shortcode-free.php';

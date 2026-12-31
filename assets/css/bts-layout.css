@@ -34,11 +34,13 @@
 }
 
 /* Every design keeps its own margins: some place a photo or a name in them. */
-.bts-layout > .item {
+.bts-layout > .item,
+.bts-layout > .btstm-item {
   box-sizing: border-box;
 }
 
-.bts-layout .item img {
+.bts-layout .item img,
+.bts-layout .btstm-item img {
   max-width: 100%;
 }
 
@@ -55,7 +57,8 @@
   column-gap: var(--btstm-gap);
 }
 
-.bts-layout--masonry > .item {
+.bts-layout--masonry > .item,
+.bts-layout--masonry > .btstm-item {
   break-inside: avoid;
   display: inline-block;
   vertical-align: top;
@@ -65,7 +68,8 @@
   width: -webkit-fill-available;
 }
 
-:where(.bts-layout--masonry > .item) {
+:where(.bts-layout--masonry > .item),
+:where(.bts-layout--masonry > .btstm-item) {
   margin-bottom: var(--btstm-gap);
 }
 
@@ -204,7 +208,8 @@
    beyond the items themselves. */
 
 /* Designs and the masonry layout set their own display value. */
-.btstm-shortcode .item[hidden] {
+.btstm-shortcode .item[hidden],
+.btstm-shortcode .btstm-item[hidden] {
   display: none !important;
 }
 

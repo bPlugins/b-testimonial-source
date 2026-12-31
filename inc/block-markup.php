@@ -127,7 +127,7 @@ function btstm_normalise_block_markup( $block_content, $block ) {
 		BTSTM::need_star_sprite();
 	}
 
-	return $block_content;
+	return (int) ( $block['attrs']['markup'] ?? 0 ) >= 2 ? btstm_new_markup( $block_content ) : $block_content;
 }
 
 /**
@@ -207,6 +207,52 @@ function btstm_restore_block_styles( $html, $attrs ) {
 	// Which values hold on phones and which from 576px on, the same way the editor saves it.
 	$slider['responsive'] = array( 576 => array_filter( array_diff_key( $slider, array( 'responsive' => 1 ) ), 'is_bool' ) );
 
+	// New blocks: one column on phones, at most two on tablets.
+	if ( (int) ( $attrs['markup'] ?? 0 ) >= 2 ) {
+		$columns = max( 1, absint( $slider['items'] ?? 1 ) );
+		$wide    = $slider['responsive'][576];
+
+		foreach ( array( 'nav', 'dots', 'autoplay' ) as $part ) {
+			if ( 'mobile' === ( $slider[ $part ] ?? '' ) ) {
+				$wide[ $part ]   = true;
+				$slider[ $part ] = false;
+			}
+		}
+
+		$slider['responsive'] = array(
+			0   => array( 'items' => 1 ),
+			576 => array( 'items' => min( 2, $columns ) ) + $wide,
+			992 => array( 'items' => $columns ) + $wide,
+		);
+	}
+
+	// Values that WordPress would have removed from a style attribute, see src/block/testimonial/plain.js.
+	$tags = new WP_HTML_Tag_Processor( $html );
+
+	while ( $tags->next_tag() ) {
+		$extra = $tags->get_attribute( 'data-btstm-style' );
+
+		if ( is_string( $extra ) ) {
+			$tags->remove_attribute( 'data-btstm-style' );
+			$tags->set_attribute( 'style', trim( $tags->get_attribute( 'style' ) . ';' . btstm_safe_block_style( $extra ), ';' ) );
+		}
+	}
+
+	$html = $tags->get_updated_html();
+
+	// The quote drawings, at the places the editor marked.
+	$html = preg_replace_callback(
+		'#<span class="btstm-quote btstm-quote-(\d+)((?: btstm-quote-\w+)*)"></span>#',
+		static function ( $mark ) use ( $colors ) {
+			$style = 'fill:' . btstm_sanitize_css_color( $colors['quoteColor'] ?? '', 'currentColor' );
+			$style .= strpos( $mark[2], '-turned' ) ? ';transform:rotate(180deg)' : '';
+			preg_match( '/quote-(before|after)/', $mark[2], $side );
+
+			return btstm_quote_left( $mark[1], $style, $side[1] ?? '' );
+		},
+		$html
+	);
+
 	$tags = new WP_HTML_Tag_Processor( $html );
 
 	if ( $tags->next_tag( array( 'class_name' => 'bTestimonialSettings' ) ) && null === $tags->get_attribute( 'settings' ) ) {
@@ -214,6 +260,23 @@ function btstm_restore_block_styles( $html, $attrs ) {
 	}
 
 	return $tags->get_updated_html();
+}
+
+/**
+ * Only colours, shadows and the display value, and nothing that could load a file.
+ *
+ * @param string $style Value of a data-btstm-style attribute. Any author can write it.
+ * @return string
+ */
+function btstm_safe_block_style( $style ) {
+	$rules = array_filter(
+		explode( ';', $style ),
+		static function ( $rule ) {
+			return preg_match( '/^(?:color|background|border-color|box-shadow|display):(?:[\w#%.,\s-]|(?:rgba?|hsla?|(?:repeating-)?(?:linear|radial|conic)-gradient)\(|\))+$/', $rule );
+		}
+	);
+
+	return implode( ';', $rules );
 }
 
 /**
@@ -271,6 +334,23 @@ function btstm_block_layout_markup( $html ) {
 	$tags->set_attribute( 'style', sprintf( '--btstm-cols:%d;--btstm-cols-md:%d;--btstm-gap:%dpx', $columns, min( 2, $columns ), absint( $settings['margin'] ?? 10 ) ) );
 
 	return $tags->get_updated_html();
+}
+
+/**
+ * The quote sign of the block designs. The same drawing as in src/block/components/icon.js.
+ *
+ * @param int    $size  Width and height.
+ * @param string $style Value of the style attribute.
+ * @param string $class Class name.
+ * @return string
+ */
+function btstm_quote_left( $size, $style, $class = '' ) {
+	return sprintf(
+		'<svg style="%1$s" width="%2$d" height="%2$d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"%3$s><path d="M10 3 9 5.5C6.5 6.5 5 8.5 5 11h5v9H1v-9c0-4.5 3-7 9-8zM23 3l-1 2.500c-2.5 1-4 3-4 5.500h5v9h-9v-9c0-4.5 3-7 9-8z"></path></svg>',
+		esc_attr( $style ),
+		(int) $size,
+		'' === $class ? '' : ' class="' . esc_attr( $class ) . '"'
+	);
 }
 
 /**

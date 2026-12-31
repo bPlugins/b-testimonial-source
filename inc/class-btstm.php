@@ -93,6 +93,9 @@ class BTSTM {
 		$margin  = is_array( $margin ) ? $margin : array();
 		$columns = is_array( $columns ) ? $columns : array();
 
+		// Older shortcodes show a part that is off on phones all the same.
+		$old = ! btstm_is_new_shortcode( $id );
+
 		return array(
 			'carousel'           => 'carousel' . $id,
 			'margin'             => isset( $margin['right'] ) ? absint( $margin['right'] ) : 10,
@@ -110,11 +113,11 @@ class BTSTM {
 			'autoplayTimeout'    => absint( $this->get_shortcode_meta( $id, 'bts_autoplay_timeout', 3000 ) ),
 			'smartSpeed'         => absint( $this->get_shortcode_meta( $id, 'bts_pagination_speed', 600 ) ),
 			'dots'               => ( 'show' === $bts_dots || 'mobile' === $bts_dots ),
-			'dotsMobile'         => ( 'mobile' !== $bts_dots ),
+			'dotsMobile'         => ( 'show' === $bts_dots || ( $old && 'mobile' !== $bts_dots ) ),
 			'nav'                => ( 'show' === $bts_nav || 'mobile' === $bts_nav ),
-			'navMobile'          => ( 'mobile' !== $bts_nav ),
+			'navMobile'          => ( 'show' === $bts_nav || ( $old && 'mobile' !== $bts_nav ) ),
 			'autoplay'           => ( 'on' === $bts_autoplay || 'mobile' === $bts_autoplay ),
-			'autoplayMobile'     => ( 'mobile' !== $bts_autoplay ),
+			'autoplayMobile'     => ( 'on' === $bts_autoplay || ( $old && 'mobile' !== $bts_autoplay ) ),
 		);
 	}
 

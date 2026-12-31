@@ -176,6 +176,12 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: long reviews can be read in full when JavaScript is switched off in the browser.
 * Added: the shortcode has color settings for all 21 designs. The colors of your pages stay as they are.
 * Added: a testimonial can be removed in the block editor in every design, not only in six of them.
+* Fixed: blocks saved by Authors and Contributors open in the editor without the "invalid content" message. This works for blocks saved before too.
+* Fixed: opening a post with a testimonial block no longer marks the post as changed.
+* Fixed for new shortcodes: "Hide" and "Off" of the arrows, dots and autoplay also count on phones, the order by "Testimonial ID" goes by the ID, and testimonials selected by hand keep the order of the list. Shortcodes you already have stay as they are.
+* Fixed for new shortcodes and new blocks: design 7 shows its quote sign, and the class names have the prefix of the plugin, so a theme cannot change the testimonials by accident.
+* Fixed for new shortcodes: testimonials without a photo show the avatar of the plugin.
+* Fixed for new blocks: sliders with several columns show one testimonial on phones and two on tablets.
 * Fixed: the example reviews of a new block are not in the structured data of the page.
 * Fixed: blocks saved by Authors and Contributors keep their design, colors and slider on the page.
 * Fixed: sliders start when another plugin delays the scripts.

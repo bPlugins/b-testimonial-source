@@ -161,10 +161,13 @@
   }
 
   function equaliseAll() {
-    equaliseHeight(".btstm-shortcode.bts-t3, .equal_height_item", ".item", 40);
-    equaliseHeight(".equal_height, .equal_height_description", ".item .description", 0);
-    equaliseHeight(".equal_height_description_40", ".item .description", 40);
-    equaliseHeight(".equal_height_description_20", ".item .description", 20);
+    // Content made before 1.5.2 has the names without the prefix.
+    var description = ".item .description, .btstm-item .btstm-description";
+
+    equaliseHeight(".btstm-shortcode.bts-t3, .equal_height_item, .btstm-equal_height_item", ".item, .btstm-item", 40);
+    equaliseHeight(".equal_height, .equal_height_description, .btstm-equal_height, .btstm-equal_height_description", description, 0);
+    equaliseHeight(".equal_height_description_40, .btstm-equal_height_description_40", description, 40);
+    equaliseHeight(".equal_height_description_20, .btstm-equal_height_description_20", description, 20);
   }
 
   /**
@@ -190,7 +193,7 @@
         return;
       }
 
-      var target = description.querySelector(showAll ? ".show_all" : ".show_less");
+      var target = description.querySelector(showAll ? ".show_all, .btstm-show_all" : ".show_less, .btstm-show_less");
 
       paragraph.style.display = "none";
 

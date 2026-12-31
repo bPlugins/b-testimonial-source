@@ -175,7 +175,7 @@ function btstm_rating_summary_shortcode( $atts ) {
 	$parts = array();
 
 	if ( in_array( 'stars', $show, true ) ) {
-		$parts[] = '<span class="btstmRatingSummary__stars testimonial-rating"><ul class="d-flex">'
+		$parts[] = '<span class="btstmRatingSummary__stars btstm-testimonial-rating"><ul class="btstm-d-flex">'
 			. btstm_stars_markup( $data['average'] )
 			. '</ul></span>';
 	}
@@ -218,7 +218,7 @@ function btstm_rating_summary_shortcode( $atts ) {
 		if ( in_array( 'stars', $show, true ) ) {
 			array_unshift(
 				$parts,
-				'<span class="btstmRatingSummary__stars testimonial-rating"><ul class="d-flex">'
+				'<span class="btstmRatingSummary__stars btstm-testimonial-rating"><ul class="btstm-d-flex">'
 					. btstm_stars_markup( $data['average'] )
 					. '</ul></span>'
 			);

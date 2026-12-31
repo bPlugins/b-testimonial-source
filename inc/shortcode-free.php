@@ -256,6 +256,7 @@ class BTSTM_Shortcode {
 			wp_enqueue_style( 'btstm-layout' );
 		}
 
+		$is_new  = btstm_is_new_shortcode( $sid );
 		$limit   = (int) $this->get_option( $sid, 'bts_limit', -1 );
 		$orderby = sanitize_key( $this->get_option( $sid, 'bts_orderby', 'date' ) );
 
@@ -263,6 +264,8 @@ class BTSTM_Shortcode {
 		// settings screen can actually produce and keeps a stale value from silently
 		// changing the order.
 		$orderby = in_array( $orderby, array( 'menu_order', 'id', 'date', 'title', 'modified', 'rand' ), true ) ? $orderby : 'date';
+		// WordPress only knows ID in capital letters. Older shortcodes keep the order by date they always had.
+		$orderby = 'id' === $orderby ? ( $is_new ? 'ID' : 'date' ) : $orderby;
 		$order   = strtoupper( (string) $this->get_option( $sid, 'bts_ordertype', 'DESC' ) );
 		$order   = in_array( $order, array( 'ASC', 'DESC' ), true ) ? $order : 'DESC';
 
@@ -287,8 +290,9 @@ class BTSTM_Shortcode {
 			}
 
 			$query_args['post__in'] = $ids;
-			$query_args['orderby']  = 'post__in';
-			unset( $query_args['order'] );
+			// In the order of the list. Older shortcodes show the newest first, as before 1.5.2.
+			$query_args['orderby']  = $is_new ? 'post__in' : 'date';
+			$query_args['order']    = 'DESC';
 		} elseif ( 'category' === $select ) {
 			$terms = array_filter( array_map( 'absint', (array) $this->get_option( $sid, 'bts_testimonial_category', array() ) ) );
 
@@ -410,7 +414,23 @@ class BTSTM_Shortcode {
 
 		include BTSTM_PLUGIN_PATH . 'inc/theme/' . $template . '.php';
 
+		$html = ob_get_clean();
+
+		if ( $is_new ) {
+			$photo = $picture ? BTSTM_PLUGIN_URL . 'assets/images/avatar.svg' : '';
+
+			// The name of design 3 stands on the photo, so its place stays when photos are hidden.
+			if ( ! $picture && 'three' === $template ) {
+				$photo = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+			}
+
+			$html      = btstm_new_markup( $html, $photo );
+			$this->css = btstm_prefix_css( $this->css );
+		}
+
+		ob_start();
 		$this->enqueue_css( $sid );
+		$html = ob_get_clean() . $html;
 
 		wp_reset_postdata();
 
@@ -424,7 +444,7 @@ class BTSTM_Shortcode {
 		}
 
 		// The last part is the structured data for Google rich results.
-		return $filter . ob_get_clean() . btstm_testimonial_schema_from_query( $query, $hidden );
+		return $filter . $html . btstm_testimonial_schema_from_query( $query, $hidden );
 	}
 }
 

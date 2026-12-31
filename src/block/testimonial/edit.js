@@ -18,8 +18,19 @@ import Template from "./template";
 import fn, { cleanAttributes } from "./functions";
 import { placeholderImage } from "./placeholder";
 
+// Whether a block further up in the post has the same stored id.
+const isCopy = (clientId, storedId) => {
+  const { getClientIdsWithDescendants, getBlockName, getBlockAttributes } = wp.data.select("core/block-editor");
+  const same = getClientIdsWithDescendants().filter(
+    (id) => getBlockName(id) === "bplugins/b-testimonial" && getBlockAttributes(id).clientId === storedId
+  );
+
+  return same.length > 1 && same[0] !== clientId;
+};
+
 export default function Edit(props) {
-  const { setAttributes, isSelected, clientId } = props;
+  const { isSelected, clientId } = props;
+  const setAttributes = (changes) => props.setAttributes({ clientId, ...changes });
   const attributes = cleanAttributes(props.attributes);
 
   const {
@@ -46,11 +57,14 @@ export default function Edit(props) {
     sliderContent,
   } = attributes;
 
-  // save() renders `#block-{clientId}` selectors, so the id has to be stored. Only
-  // write it when it actually changed - the old code called setAttributes on every
-  // single update, which kept marking the post dirty.
+  // save() renders `#block-{clientId}` selectors, so the id has to be stored. An id that is
+  // already there stays until the block is changed, or opening a post would mark it as changed.
+  // A copy inside the same post gets its own id at once.
   useEffect(() => {
-    if (attributes.clientId !== clientId) {
+    if (!attributes.clientId) {
+      // A new block. inc/new-markup.php says what "markup" is for.
+      setAttributes({ clientId, markup: 2 });
+    } else if (attributes.clientId !== clientId && isCopy(clientId, attributes.clientId)) {
       setAttributes({ clientId });
     }
   }, [clientId, attributes.clientId]);

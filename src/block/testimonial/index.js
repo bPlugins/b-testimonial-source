@@ -4,6 +4,7 @@ import "./../../assets/css/editor.style.css";
 import Edit from "./edit";
 import Save from "./save-v2";
 import { V1 } from "./save";
+import { asAuthor, AUTHOR_FORMS } from "./plain";
 import Template from "./template";
 import { legacyAttributes, withLegacyImages, migrateImages } from "./placeholder";
 
@@ -83,6 +84,22 @@ const deprecated = [
     migrate: migrateImages,
   },
 ];
+
+// The same blocks saved by an Author or Contributor. They get the form that survives.
+[{ attributes: v2Attributes, save: Save }, ...deprecated].forEach(({ save, ...version }) => {
+  AUTHOR_FORMS.forEach((form) =>
+    deprecated.push({
+      supports: metadata.supports,
+      ...version,
+      save: (props) => {
+        const element = version.apiVersion === 1 ? new save(props).render() : save(props);
+
+        return element && asAuthor(element, form);
+      },
+      migrate: (attributes) => ({ ...migrateImages(attributes), markup: 1 }),
+    })
+  );
+});
 
 registerBlockType(metadata, {
   edit: Edit,

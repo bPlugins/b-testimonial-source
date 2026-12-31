@@ -1,4 +1,5 @@
 const { Component, Fragment } = wp.element;
+import { Quote } from "../../components/icon";
 import componentForEdit from "./child/editSingleComponent";
 import componentForSave from "./child/saveSingleComponent";
 
@@ -28,7 +29,7 @@ class Edit extends Component {
         <div className={"bts-t7 owl-carousel bTestimonial " + navPosition}>
           {sliderContent.map(({ personImageUrl, personName, designation, reviewContent, ratingStar }, index) => (
             <div className="testimonial item">
-              <span className="icon fa fa-quote-left"></span>
+              {this.props.attributes.markup >= 2 ? <span className="icon"><Quote size="80" style={{ fill: "currentColor" }} /></span> : <span className="icon fa fa-quote-left"></span>}
               <div className="description">
                 <ReviewContent
                   parentClass="noClass"

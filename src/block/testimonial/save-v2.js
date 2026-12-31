@@ -12,8 +12,9 @@
 const { useBlockProps } = wp.blockEditor;
 import Template from "./template";
 import fn, { cleanAttributes } from "./functions";
+import { withMarks } from "./plain";
 
-export default function Save({ attributes, ...rest }) {
+function render({ attributes, ...rest }) {
   const props = { ...rest, attributes: cleanAttributes(attributes) };
   const {
     attributes: {
@@ -45,7 +46,7 @@ export default function Save({ attributes, ...rest }) {
 
   const contentColor = color[template] || {};
   const fontSize = { navFontSize, titleFontSize, contentFontSize, nameFontSize, designationFontSize };
-  const settings = fn.modifySliderSettings({ ...sliderSettings });
+  const settings = attributes.markup ? undefined : JSON.stringify(fn.modifySliderSettings({ ...sliderSettings }));
   const TemplateSave = Template(template);
 
   const classNames = ["bTestimonialSettings"];
@@ -71,7 +72,7 @@ export default function Save({ attributes, ...rest }) {
   const blockProps = useBlockProps.save({
     className: classNames.join(" "),
     id: "block-" + clientId,
-    settings: JSON.stringify(settings),
+    settings,
     style: {
       marginTop: sectionMarginTop + "px",
       marginRight: !alignment && sectionMarginRight ? sectionMarginRight + "px" : undefined,
@@ -104,4 +105,12 @@ export default function Save({ attributes, ...rest }) {
       </div>
     </div>
   );
+}
+
+/**
+ * Blocks with the "markup" attribute save only what WordPress leaves alone for every role.
+ * PHP adds the styles, the settings and the drawings, see btstm_restore_block_styles().
+ */
+export default function Save(props) {
+  return props.attributes.markup ? withMarks(render(props)) : render(props);
 }

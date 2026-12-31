@@ -377,6 +377,9 @@
     "clientId": {
       "type": "string",
       "default": ""
+    },
+    "markup": {
+      "type": "number"
     }
   },
   "supports": {
