@@ -618,6 +618,7 @@ if ( ! class_exists( 'CSF_Setup' ) ) {
           'searching_text'  => esc_html__( 'Searching...', 'b-testimonial' ),
           'no_results_text' => esc_html__( 'No results found.', 'b-testimonial' ),
           'remove_text'     => esc_html__( 'Remove', 'b-testimonial' ),
+          'transparent'     => esc_html__( 'transparent', 'b-testimonial' ),
         ),
       ) );
 

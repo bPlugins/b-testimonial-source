@@ -855,9 +855,6 @@
   margin-bottom: 0;
 }
 @media screen and (max-width: 990px) {
-  .bts-t12 .testimonial-parallax h2 {
-    margin-bottom: 40px;
-  }
   .bts-t12 .testimonial {
     margin: 0;
   }
@@ -920,18 +917,6 @@
 .bts-t13 .testimonial .description a {
   color: #fff;
   text-align: right;
-}
-.bts-t13 .testimonial .social-links {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.bts-t13 .testimonial .social-links li {
-  display: inline-block;
-  margin-right: 10px;
-}
-.bts-t13 .testimonial .social-links li a {
-  color: #fff;
 }
 @media only screen and (max-width: 767px) {
   .bts-t13 .testimonial {

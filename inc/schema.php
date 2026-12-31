@@ -26,6 +26,16 @@ function btstm_schema_enabled() {
 }
 
 /**
+ * Plain text for the structured data. WordPress stores & as &amp; for authors and in the site title.
+ *
+ * @param string $value Text, HTML allowed.
+ * @return string
+ */
+function btstm_schema_text( $value ) {
+	return html_entity_decode( wp_strip_all_tags( (string) $value ), ENT_QUOTES, 'UTF-8' );
+}
+
+/**
  * Build the JSON-LD script tag from a normalised list of reviews.
  *
  * @param array $reviews List of arrays with name, content, rating, designation keys.
@@ -36,7 +46,7 @@ function btstm_build_testimonial_schema( $reviews ) {
 		return '';
 	}
 
-	$item_name = wp_strip_all_tags( get_bloginfo( 'name' ) );
+	$item_name = btstm_schema_text( get_bloginfo( 'name' ) );
 	$item_name = apply_filters( 'btstm_schema_item_name', $item_name );
 
 	$structured = array();
@@ -46,8 +56,8 @@ function btstm_build_testimonial_schema( $reviews ) {
 		// A block can be saved with lists where texts belong.
 		$review = array_filter( $review, 'is_scalar' );
 
-		$body = isset( $review['content'] ) ? wp_strip_all_tags( (string) $review['content'] ) : '';
-		$name = isset( $review['name'] ) ? wp_strip_all_tags( (string) $review['name'] ) : '';
+		$body = isset( $review['content'] ) ? btstm_schema_text( $review['content'] ) : '';
+		$name = isset( $review['name'] ) ? btstm_schema_text( $review['name'] ) : '';
 
 		if ( '' === $body && '' === $name ) {
 			continue;
@@ -66,7 +76,7 @@ function btstm_build_testimonial_schema( $reviews ) {
 		}
 
 		if ( ! empty( $review['designation'] ) ) {
-			$entry['author']['jobTitle'] = wp_strip_all_tags( (string) $review['designation'] );
+			$entry['author']['jobTitle'] = btstm_schema_text( $review['designation'] );
 		}
 
 		$rating = isset( $review['rating'] ) ? (float) $review['rating'] : 0;

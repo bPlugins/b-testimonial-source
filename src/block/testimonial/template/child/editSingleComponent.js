@@ -1,8 +1,9 @@
-const { __ } = wp.i18n;
+import { __, sprintf } from "@wordpress/i18n";
 const { RichText } = wp.blockEditor;
 const { Button } = wp.components;
 import ImageUpload from "./imageUpload";
 import { displayImage } from "../../placeholder";
+import RemoveButton from "../../../components/RemoveButton";
 
 //PersonName Component
 const PersonName = (props) => {
@@ -99,12 +100,14 @@ const StarIcon = ({ filled }) => (
 //Rating Component
 const Rating = (props) => {
   const { value, className, onChange, ulStyle, style } = props;
+  // translators: %d: number of stars.
+  const label = (count) => sprintf(__("%d star", "b-testimonial"), count);
   function star(value) {
     let rating = [];
     for (let i = 1; i <= 5; i++) {
       if (i <= value) {
         rating.push(
-          <Button className="bts-star-button" onClick={() => onChange(i)} label={`${i} star`}>
+          <Button className="bts-star-button" onClick={() => onChange(i)} label={label(i)}>
             <span className="gs-Star-Solid">
               <StarIcon filled />
             </span>
@@ -112,7 +115,7 @@ const Rating = (props) => {
         );
       } else {
         rating.push(
-          <Button className="bts-star-button" onClick={() => onChange(i)} label={`${i} star`}>
+          <Button className="bts-star-button" onClick={() => onChange(i)} label={label(i)}>
             <span className="gs-Star-Empty">
               <StarIcon />
             </span>
@@ -123,25 +126,10 @@ const Rating = (props) => {
     return rating;
   }
 
-  // console.log("star", star(value));
   return (
     <div className={"btstm-rating " + (className || "testimonial-rating")} style={style}>
       <ul style={ulStyle || { margin: 0, padding: 0 }}>{star(value)}</ul>
     </div>
-  );
-};
-
-const RemoveButton = ({ index, array, onRemove }) => {
-  return (
-    <span
-      className="btRemoveButton"
-      onClick={() => {
-        let newArray = array.filter((NULL, i) => i !== index);
-        onRemove(newArray);
-      }}
-    >
-      X
-    </span>
   );
 };
 

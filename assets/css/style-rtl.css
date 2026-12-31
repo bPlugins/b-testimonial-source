@@ -24,6 +24,16 @@
 .bts-t5 .show_all {
   display: none;
 }
+/* Without JavaScript the full review is shown. */
+@media (scripting: none) {
+  .btstm-shortcode .show_all {
+    display: block !important;
+  }
+  .btstm-shortcode .show_less,
+  .btstm-shortcode .bts3-show-less {
+    display: none !important;
+  }
+}
 :where(.btstm-slider).nav_bottom .testimonial-text a,
 :where(.btstm-shortcode).show_all_less .description a {
   display: block;

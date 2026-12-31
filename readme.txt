@@ -125,7 +125,7 @@ Testimonial photos are the images you pick from your own Media Library. Testimon
 
 The files in `dist/` are minified. Their full source is in the `src/` folder of this plugin, together with `package.json`, `package-lock.json` and `webpack.config.js` to build it (`npm ci`, then `npm run build`). The same code is public at https://github.com/bPlugins/b-testimonial-source.
 
-The dashboard uses shared components from bpl-tools, which is public: https://github.com/bPlugins/bpl-tools (GPL-2.0-or-later, version 3.2.1, commit 35b497d). The build expects it next to this plugin's folder.
+The dashboard uses shared components from bpl-tools, which is public: https://github.com/bPlugins/bpl-tools (GPL-2.0-or-later, version 3.2.1, commit 0d99103). The build expects it next to this plugin's folder.
 
 == Credits ==
 
@@ -168,6 +168,14 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: the settings boxes stay and saved settings no longer get lost when another plugin or theme on the site brings its own copy of Codestar Framework.
 * Security: the email address of a visitor who sent a testimonial is only shown to people who can edit that testimonial.
 * Fixed: deleting a second copy of the plugin no longer removes the settings or the testimonials of the active copy.
+* Fixed: two active copies of the plugin no longer stop the site on servers with OPcache.
+* Fixed: the texts of the block settings can be translated on WordPress.org.
+* Fixed: names with an "&" and the site title are right in the structured data, and designs without stars leave the rating out of it.
+* Fixed: a CSV row with the status "Draft" or "Private" is no longer published. Scheduled testimonials are exported too.
+* Fixed: the "Shortcode" steps of the Demo & Help page show up on right-to-left sites.
+* Fixed: long reviews can be read in full when JavaScript is switched off in the browser.
+* Added: the shortcode has color settings for all 21 designs. The colors of your pages stay as they are.
+* Added: a testimonial can be removed in the block editor in every design, not only in six of them.
 * Fixed: the example reviews of a new block are not in the structured data of the page.
 * Fixed: blocks saved by Authors and Contributors keep their design, colors and slider on the page.
 * Fixed: sliders start when another plugin delays the scripts.

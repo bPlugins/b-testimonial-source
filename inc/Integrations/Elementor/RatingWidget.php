@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class RatingWidget extends Widget_Base {
 
 	public function get_name() {
-		return 'bts-rating-summary';
+		return 'btstm-rating-summary';
 	}
 
 	public function get_title() {

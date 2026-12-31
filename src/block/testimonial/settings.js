@@ -1,4 +1,4 @@
-const { __, sprintf } = wp.i18n;
+import { __, sprintf } from "@wordpress/i18n";
 import DefaultColorPalette from "../components/DefaultColorPalette";
 import { TEMPLATE_LIST } from "./template";
 import BFontSizePicker from "../components/fontSizePicker";
@@ -86,16 +86,16 @@ class Settings extends Component {
           sprintf(__("Testimonial Column { %d }", "b-testimonial"), items)
         }</PanelLabel>
         <PanelRow>
-          <Button className={items == 1 && "cActive"} onClick={() => handleSliderSettings("items", 1)}>
+          <Button className={items == 1 && "btstmActive"} onClick={() => handleSliderSettings("items", 1)}>
             <ColumnIcon />
           </Button>
-          <Button className={items == 2 && "cActive"} onClick={() => handleSliderSettings("items", 2)}>
+          <Button className={items == 2 && "btstmActive"} onClick={() => handleSliderSettings("items", 2)}>
             <ColumnIcon column="2" />
           </Button>
-          <Button className={items == 3 && "cActive"} onClick={() => handleSliderSettings("items", 3)}>
+          <Button className={items == 3 && "btstmActive"} onClick={() => handleSliderSettings("items", 3)}>
             <ColumnIcon column="3" />
           </Button>
-          <Button className={items == 4 && "cActive"} onClick={() => handleSliderSettings("items", 4)}>
+          <Button className={items == 4 && "btstmActive"} onClick={() => handleSliderSettings("items", 4)}>
             <ColumnIcon column="4" />
           </Button>
         </PanelRow>
@@ -138,7 +138,7 @@ class Settings extends Component {
                 {tab.name == "general" && (
                   <span>
                     {
-                      <Panel className="btgeneral">
+                      <Panel className="btstmGeneral">
                         <PanelBody title={__("General Content", "b-testimonial")} initialOpen={true}>
                           <Button
                             isPrimary="true"
@@ -201,7 +201,7 @@ class Settings extends Component {
                   </span>
                 )}
                 {tab.name == "slider" && !isSlider && (
-                  <Panel className="btslider">
+                  <Panel className="btstmSliderPanel">
                     <PanelBody title={__("Layout", "b-testimonial")}>
                       {layout !== "list" && columns}
                       {gap}
@@ -211,7 +211,7 @@ class Settings extends Component {
                 {tab.name == "slider" && isSlider && (
                   <span>
                     {
-                      <Panel className="btslider">
+                      <Panel className="btstmSliderPanel">
                         <PanelBody title={__("Slider Settings", "b-testimonial")}>
                           {columns}
 
@@ -314,11 +314,12 @@ class Settings extends Component {
                 {tab.name == "style" && (
                   <span>
                     {
-                      <Panel className="btstyle">
+                      <Panel className="btstmStylePanel">
                         <PanelBody title={__("Style", "b-testimonial")} initialOpen={false}>
                           <PanelRow>
                             <PanelLabel>{__("Section Background", "b-testimonial")} </PanelLabel>
                             <BColor
+                              label={__("Section Background", "b-testimonial")}
                               value={sectionBackground}
                               onChange={(sectionBackground) => {
                                 return setAttributes({ sectionBackground });
@@ -334,7 +335,7 @@ class Settings extends Component {
                         </PanelBody>
                         <DefaultColorPalette setAttributes={setAttributes} color={{ ...color[template] }} template={template} colors={{ ...color }} navColor={navColor} />
 
-                        <PanelBody className="bFontSizePicker" title={__("Font Size", "b-testimonial")} initialOpen={false}>
+                        <PanelBody className="btstmFontSizePicker" title={__("Font Size", "b-testimonial")} initialOpen={false}>
                           {/* <h3>Navigation Font Size {`{ ${navFontSize} }`} </h3>
                           <BFontSizePicker
                             fallback="25"

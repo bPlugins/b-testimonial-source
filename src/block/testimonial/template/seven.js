@@ -18,7 +18,7 @@ class Edit extends Component {
       clientId,
     } = this.props;
 
-    const { PersonName, Designation, ReviewContent, PersonImage, Rating } = componentForEdit;
+    const { PersonName, Designation, ReviewContent, PersonImage, Rating, RemoveButton } = componentForEdit;
 
     return (
       <Fragment>
@@ -47,6 +47,13 @@ class Edit extends Component {
                 <PersonName value={personName} onChange={(name) => onChange(index, "personName", name)} />
                 <Designation value={designation} onChange={(post) => onChange(index, "designation", post)} />
               </div>
+              <RemoveButton
+                index={index}
+                array={sliderContent}
+                onRemove={(newArray) => {
+                  this.props.setAttributes({ sliderContent: newArray });
+                }}
+              />
             </div>
           ))}
         </div>

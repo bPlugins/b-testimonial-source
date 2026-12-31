@@ -11,7 +11,7 @@
  * key it destructures. The block saves static markup, so a design that throws while
  * saving leaves permanently invalid content behind.
  */
-const { __, sprintf } = wp.i18n;
+import { __, sprintf } from "@wordpress/i18n";
 import One from "./template/one";
 import Two from "./template/two";
 import Three from "./template/three";

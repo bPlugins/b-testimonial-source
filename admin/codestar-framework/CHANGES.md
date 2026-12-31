@@ -8,7 +8,7 @@ This copy is based on Codestar Framework 2.3.1, Premium edition (https://codesta
 - **Option classes:** Customizer, widget, nav menu, profile, taxonomy, comment and shortcode, plus `functions/customize.php`. Only admin options and metaboxes remain. The `CSF::create*()` methods for removed types are kept, so a host that calls one doesn't fatal; they do nothing.
 - **Extras:** `samples/` and the whole `views/` folder: Codestar's own welcome page (it wrote an option from `$_GET` with no capability check or nonce) with its header, footer, support, release-notes, about, documentation, free-vs-premium and quickstart views and its two logo images. Also `functions/walker.php` (nav-menu option class) and `assets/js/gutenberg.js` (shortcode option class), whose classes are removed.
 - **JavaScript:** the handlers for the removed fields (`code_editor` with its jsDelivr URLs, `icon`, `map`, `link`, `typography` with Google Fonts) and for the taxonomy, shortcode, widget and nav-menu frameworks, in `assets/js/main.js`.
-- **Styles:** the welcome page section (`assets/scss/partials/_welcome.scss`), which only the removed views used.
+- **Styles:** the welcome page section, the styles of every field that does not ship here, and the partials for widgets, the Customizer, taxonomies, nav menus, profiles and modals.
 - **flatpickr:** only the `datetime` field used it, and that field does not ship here.
 - **Chosen, Chosen Order and ajax-chosen:** no longer maintained. A multiple or ajax `select` with `chosen` uses the picker in `assets/js/main.js` (`csf_picker()`, `assets/scss/partials/_picker.scss`), and a single one is a plain select. The field options and the saved values are the same as before. Saved entries that the query does not return stay in the list.
 

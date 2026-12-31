@@ -18,7 +18,7 @@ class Edit extends Component {
       isSelected,
     } = this.props;
 
-    const { PersonName, Designation, ReviewContent, PersonImage, Rating } = componentForEdit;
+    const { PersonName, Designation, ReviewContent, PersonImage, Rating, RemoveButton } = componentForEdit;
 
     return (
       <div>
@@ -53,6 +53,13 @@ class Edit extends Component {
                   onChange={(rating) => onChange(index, "ratingStar", rating)}
                 />
               </div>
+              <RemoveButton
+                index={index}
+                array={sliderContent}
+                onRemove={(newArray) => {
+                  this.props.setAttributes({ sliderContent: newArray });
+                }}
+              />
             </div>
           ))}
         </div>

@@ -1,7 +1,6 @@
 const { Component } = wp.element;
 import componentForEdit from "./child/editSingleComponent";
 import componentForSave from "./child/saveSingleComponent";
-import RemoveButton from "./../../components/RemoveButton";
 
 class Edit extends Component {
   render() {

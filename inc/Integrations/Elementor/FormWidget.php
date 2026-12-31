@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class FormWidget extends Widget_Base {
 
 	public function get_name() {
-		return 'bts-testimonial-form';
+		return 'btstm-testimonial-form';
 	}
 
 	public function get_title() {

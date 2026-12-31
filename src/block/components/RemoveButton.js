@@ -1,16 +1,14 @@
-const { Button } = wp.components;
-const RemoveButton = ({ index, array, onRemove }) => {
-  return (
-    <span
-      className="btRemoveButton"
-      onClick={() => {
-        let newArray = array.filter((NULL, i) => i !== index);
-        onRemove(newArray);
-      }}
-    >
-      X
-    </span>
-  );
-};
+import { __ } from "@wordpress/i18n";
+
+const RemoveButton = ({ index, array, onRemove }) => (
+  <button
+    type="button"
+    className="btstmRemoveButton"
+    aria-label={__("Remove", "b-testimonial")}
+    onClick={() => onRemove(array.filter((item, i) => i !== index))}
+  >
+    X
+  </button>
+);
 
 export default RemoveButton;

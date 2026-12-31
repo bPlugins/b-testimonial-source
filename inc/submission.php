@@ -264,8 +264,8 @@ function btstm_store_submission( $values, $args = array() ) {
 	);
 
 	// Kept out of bts_meta so it can never be printed by a design template.
-	update_post_meta( $post_id, '_bts_submitter_email', wp_slash( $values['email'] ) );
-	update_post_meta( $post_id, '_bts_submitted', 1 );
+	update_post_meta( $post_id, '_btstm_submitter_email', wp_slash( $values['email'] ) );
+	update_post_meta( $post_id, '_btstm_submitted', 1 );
 
 	btstm_submission_count( true );
 
@@ -595,8 +595,10 @@ add_action(
 			return;
 		}
 
-		if ( get_post_meta( $post_id, '_bts_submitted', true ) ) {
-			$email = get_post_meta( $post_id, '_bts_submitter_email', true );
+		// The _bts_ names are from the test versions 1.3 to 1.5.
+		if ( get_post_meta( $post_id, '_btstm_submitted', true ) || get_post_meta( $post_id, '_bts_submitted', true ) ) {
+			$email = get_post_meta( $post_id, '_btstm_submitter_email', true );
+			$email = $email ? $email : get_post_meta( $post_id, '_bts_submitter_email', true );
 
 			echo '<span class="bts-source bts-source--visitor">' . esc_html__( 'Visitor', 'b-testimonial' ) . '</span>';
 
@@ -608,7 +610,8 @@ add_action(
 			return;
 		}
 
-		$migrated = get_post_meta( $post_id, '_bts_migrated_from', true );
+		$migrated = get_post_meta( $post_id, '_btstm_migrated_from', true );
+		$migrated = $migrated ? $migrated : get_post_meta( $post_id, '_bts_migrated_from', true );
 
 		if ( $migrated ) {
 			echo '<span class="bts-source">' . esc_html( $migrated ) . '</span>';

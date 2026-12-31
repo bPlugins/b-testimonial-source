@@ -19,7 +19,7 @@ class Edit extends Component {
       isSelected,
     } = this.props;
 
-    const { PersonName, Designation, ReviewContent, PersonImage, Rating } = componentForEdit;
+    const { PersonName, Designation, ReviewContent, PersonImage, Rating, RemoveButton } = componentForEdit;
 
     return (
       <Fragment>
@@ -56,6 +56,13 @@ class Edit extends Component {
                 />
                 <Quote size="20" style={{ fill: quoteColor, transform: "rotate(180deg)" }} />
               </div>
+              <RemoveButton
+                index={index}
+                array={sliderContent}
+                onRemove={(newArray) => {
+                  this.props.setAttributes({ sliderContent: newArray });
+                }}
+              />
             </div>
           ))}
         </div>

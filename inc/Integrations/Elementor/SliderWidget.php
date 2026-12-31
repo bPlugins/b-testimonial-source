@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class SliderWidget extends Widget_Base {
 
 	public function get_name() {
-		return 'bts-testimonial-slider';
+		return 'btstm-testimonial-slider';
 	}
 
 	public function get_title() {

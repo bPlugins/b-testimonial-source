@@ -147,7 +147,7 @@ function btstm_add_metabox_section( $prefix, $section ) {
 }
 
 /**
- * The colour fields of the designs that have them. Each is shown with its own design.
+ * The colour fields of every design. Each is shown with its own design.
  *
  * @return array
  */
@@ -198,6 +198,120 @@ function btstm_design_color_fields() {
 			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#222222' ),
 			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
 			'review_background_color' => array( __( 'Testimonial Background', 'b-testimonial' ), '#e6e6e6' ),
+		),
+		'six' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#3a3a3a' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#5d7aa7' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'content_box_color' => array( __( 'Content Box Color', 'b-testimonial' ), '#1F487E' ),
+			'content_box_shadow_color' => array( __( 'Content Box Shadow Color', 'b-testimonial' ), '#5D7AA7' ),
+		),
+		'seven' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#222222' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#222222' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#222222' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'content_box_color' => array( __( 'Content Box Color', 'b-testimonial' ), '#ffffff' ),
+		),
+		'eight' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#3d3d3d' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#eabd44' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#222222' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'footer_hover_background' => array( __( 'Footer Box Hover Background', 'b-testimonial' ), '#1d3033' ),
+			'name_hover_color' => array( __( 'Name Hover Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_hover_color' => array( __( 'Designation Hover Color', 'b-testimonial' ), '#ffffff' ),
+		),
+		'nine' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffc33c' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#222222' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#222222' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'top_bottom_border_color' => array( __( 'Top Bottom Border Color', 'b-testimonial' ), '#ffc33c' ),
+		),
+		'ten' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#4a5184' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#4a5184' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#4a5184' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'edge_color' => array( __( 'Right And Bottom Border Color', 'b-testimonial' ), '#4a5184' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#d7d7d7' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#ffffff' ),
+		),
+		'twelve' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#ffffff' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#2b3a4f' ),
+		),
+		'thirteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#ffffff' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+		),
+		'fourteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#848484' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#848484' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#848484' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#d7d7d7' ),
+			'border_color' => array( __( 'Border Color', 'b-testimonial' ), '#ea816b' ),
+		),
+		'fifteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#ffffff' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#2b3a4f' ),
+		),
+		'sixteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#3a3a3a' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#3a3a3a' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#3a3a3a' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'image_stand_color' => array( __( 'Image Stand Color', 'b-testimonial' ), '#ea816b' ),
+		),
+		'seventeen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#3a3a3a' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#848484' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#3a3a3a' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'middle_line_color' => array( __( 'Middle Line Color', 'b-testimonial' ), '#ea816b' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#d7d7d7' ),
+		),
+		'eighteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#c8c8c8' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#2b3a4f' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#48566a' ),
+		),
+		'nineteen' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#3a3a3a' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#848484' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#3a3a3a' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'border_color' => array( __( 'Border Color', 'b-testimonial' ), '#6ab33e' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#d7d7d7' ),
+		),
+		'twenty' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#c8c8c8' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#2b3a4f' ),
+			'quote_color' => array( __( 'Quote Color', 'b-testimonial' ), '#48566a' ),
+		),
+		'twentyone' => array(
+			'name_color' => array( __( 'Name Color', 'b-testimonial' ), '#ffffff' ),
+			'designation_color' => array( __( 'Designation Color', 'b-testimonial' ), '#c8c8c8' ),
+			'content_color' => array( __( 'Content Color', 'b-testimonial' ), '#ffffff' ),
+			'readmore_color' => array( __( 'Read More Text Color', 'b-testimonial' ), '#0274be' ),
+			'background' => array( __( 'Testimonial Background', 'b-testimonial' ), '#2b3a4f' ),
+			'corner_color' => array( __( 'Top Left Corner Color', 'b-testimonial' ), '#6ab33e' ),
 		),
 	);
 

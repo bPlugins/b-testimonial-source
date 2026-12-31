@@ -162,7 +162,9 @@ class BTSTM_Shortcode {
 		$handle = 'btstm-shortcode-' . $sid;
 
 		if ( ! wp_style_is( $handle, 'registered' ) ) {
-			wp_register_style( $handle, false, array( 'btstm-style' ), BTSTM_VER );
+			// In AJAX and REST answers the page already has the base style, and it is not registered.
+			$needs = wp_style_is( 'btstm-style', 'registered' ) ? array( 'btstm-style' ) : array();
+			wp_register_style( $handle, false, $needs, BTSTM_VER );
 			wp_add_inline_style( $handle, $this->css );
 		}
 
@@ -415,6 +417,11 @@ class BTSTM_Shortcode {
 		$hidden = array_keys( array_filter( compact( 'name', 'content', 'designation', 'rating' ), static function ( $shown ) {
 			return ! $shown;
 		} ) );
+
+		// These designs have no stars, so their ratings are not in the structured data.
+		if ( in_array( $template, array( 'nine', 'ten', 'eleven' ), true ) ) {
+			$hidden[] = 'rating';
+		}
 
 		// The last part is the structured data for Google rich results.
 		return $filter . ob_get_clean() . btstm_testimonial_schema_from_query( $query, $hidden );

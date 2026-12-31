@@ -1,4 +1,4 @@
-const { __ } = wp.i18n;
+import { __ } from "@wordpress/i18n";
 const { Component, Fragment } = wp.element;
 const { ColorPicker, PanelBody, PanelRow } = wp.components;
 import { BColor } from "../components/BColor";
@@ -53,12 +53,12 @@ class DefaultColorPalette extends Component {
     const color = Object.fromEntries(Object.entries(this.props.color).filter(([key]) => !(unused[template] || []).includes(key)));
 
     return (
-      <div className="bcolor">
+      <div className="btstmColors">
         <PanelBody title={__("Content Color", "b-testimonial")}>
           {Object.entries(color).map(([property, color]) => (
             <PanelRow>
               <PanelLabel>{LABELS[property] || property}</PanelLabel>
-              <BColor value={color} onChange={(color) => this.savePickColor(template, property, color)} />
+              <BColor label={LABELS[property] || property} value={color} onChange={(color) => this.savePickColor(template, property, color)} />
             </PanelRow>
           ))}
         </PanelBody>
@@ -66,7 +66,7 @@ class DefaultColorPalette extends Component {
           {Object.entries(navColor).map(([property, color]) => (
             <PanelRow>
               <PanelLabel>{LABELS[property] || property}</PanelLabel>
-              <BColor value={color} onChange={(color) => this.saveNavPickColor(property, color)} />
+              <BColor label={LABELS[property] || property} value={color} onChange={(color) => this.saveNavPickColor(property, color)} />
             </PanelRow>
           ))}
         </PanelBody>

@@ -1,11 +1,11 @@
-const { __ } = wp.i18n;
+import { __ } from "@wordpress/i18n";
 const { useState } = wp.element;
 const { Button } = wp.components;
 
 const { Dropdown, ColorPicker } = wp.components;
 
 export const BColor = (props) => {
-  const { value, defaultColor, onChange, className, disableAlpha } = props;
+  const { value, defaultColor, onChange, label, className, disableAlpha } = props;
   const [state, setState] = useState(value);
   return (
     <Dropdown
@@ -15,7 +15,9 @@ export const BColor = (props) => {
           <div style={{ display: "flex" }}>
             <div className="btstmColorButtonContainer">
               <button
+                type="button"
                 className="btstmColorButton"
+                aria-label={label}
                 onClick={onToggle}
                 aria-expanded={isOpen}
                 style={value ? { backgroundColor: value } : { backgroundColor: "transparent" }}

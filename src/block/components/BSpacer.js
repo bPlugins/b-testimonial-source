@@ -1,4 +1,4 @@
-const { __ } = wp.i18n;
+import { __ } from "@wordpress/i18n";
 const { Fragment } = wp.element;
 const { Dropdown, Button, Dashicon, PanelRow, __experimentalNumberControl: NumberControl } = wp.components;
 const PanelLabel = ({ children, fontSize, height, top = "15px", bottom = "10px" }) => {
@@ -32,7 +32,7 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
           <PanelLabel>{label}</PanelLabel>
           <Button
             style={{ background: linkBlockMargin && "#333" }}
-            bbutton-active={linkBlockMargin && "true"}
+            className={linkBlockMargin && "btstmLinked"}
             onClick={() => {
               !linkBlockMargin &&
                 setAttributes({
@@ -127,7 +127,7 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
           <PanelLabel>{__("Block Padding", "b-testimonial")}</PanelLabel>
           <Button
             style={{ background: linkBlockPadding && "#333" }}
-            bbutton-active={linkBlockPadding && "true"}
+            className={linkBlockPadding && "btstmLinked"}
             onClick={() => {
               !linkBlockPadding &&
                 setAttributes({

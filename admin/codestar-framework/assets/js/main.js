@@ -1789,7 +1789,7 @@
                                 '<div class="csf--transparent-slider"></div>' +
                                 '<div class="csf--transparent-offset"></div>' +
                                 '<div class="csf--transparent-text"></div>' +
-                                '<div class="csf--transparent-button">transparent <i class="fas fa-toggle-off"></i></div>' +
+                                '<div class="csf--transparent-button">' + window.csf_vars.i18n.transparent + ' <i class="fas fa-toggle-off"></i></div>' +
                                 '</div>').appendTo( $container.find('.wp-picker-holder') ),
               $transparent_slider = $transparent_wrap.find('.csf--transparent-slider'),
               $transparent_text   = $transparent_wrap.find('.csf--transparent-text'),

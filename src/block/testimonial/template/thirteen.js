@@ -13,7 +13,7 @@ const Edit = (props) => {
     isSelected,
   } = props;
 
-  const { PersonName, Designation, ReviewContent, PersonImage, Rating } = componentForEdit;
+  const { PersonName, Designation, ReviewContent, PersonImage, Rating, RemoveButton } = componentForEdit;
 
   return (
     <Fragment>
@@ -37,6 +37,13 @@ const Edit = (props) => {
             <ReviewContent value={reviewContent} onChange={(c) => onChange(index, "reviewContent", c)} />
             </div>
         </div>
+          <RemoveButton
+            index={index}
+            array={sliderContent}
+            onRemove={(newArray) => {
+              props.setAttributes({ sliderContent: newArray });
+            }}
+          />
         </div>
       ))}
     </div>

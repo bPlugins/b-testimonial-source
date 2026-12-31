@@ -17,11 +17,12 @@ const dropGoogleFontImports = {
   },
 };
 
-// Shared styles for things this plugin does not have: an upgrade button, a plan badge and extra links.
+// Shared styles for things this plugin does not have: an upgrade button, a plan badge, extra links,
+// a video and the other kinds of button.
 const dropUnusedStyles = {
   postcssPlugin: "drop-unused-styles",
   Rule: (rule) => {
-    if (rule.selectors.every((selector) => /\.(upgrade|isFree|ghostBtn|linkButton)/.test(selector))) {
+    if (rule.selectors.every((selector) => /\.(upgrade|isFree|ghostBtn|linkButton|planBadge|videoBtn|bPlDashboardButtons|outline|white)/.test(selector))) {
       rule.remove();
     }
   },

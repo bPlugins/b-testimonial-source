@@ -25,7 +25,7 @@ class ImportExport {
 	const COLUMNS = array( 'name', 'designation', 'rating', 'content', 'image', 'categories', 'date', 'status' );
 
 	/** Statuses that are exported and kept on import. */
-	const STATUSES = array( 'publish', 'draft', 'pending', 'private' );
+	const STATUSES = array( 'publish', 'draft', 'pending', 'private', 'future' );
 
 	/**
 	 * The CSV escape character.
@@ -173,6 +173,7 @@ class ImportExport {
 	public function create_testimonial( $row ) {
 		$name    = sanitize_text_field( $row['name'] ?? '' );
 		$content = (string) ( $row['content'] ?? '' );
+		$status  = strtolower( trim( (string) ( $row['status'] ?? '' ) ) );
 
 		if ( '' === trim( $name ) && '' === trim( $content ) ) {
 			return new \WP_Error( 'bts_empty_row', __( 'Row has neither a name nor any review text.', 'b-testimonial' ) );
@@ -182,7 +183,7 @@ class ImportExport {
 			'post_type'   => 'btstestimonial',
 			'post_title'  => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '' ),
 			// A review nobody approved yet must stay unpublished.
-			'post_status' => in_array( $row['status'] ?? '', self::STATUSES, true ) ? $row['status'] : 'publish',
+			'post_status' => in_array( $status, self::STATUSES, true ) ? $status : 'publish',
 		);
 
 		$date = trim( (string) ( $row['date'] ?? '' ) );
@@ -578,9 +579,9 @@ class ImportExport {
 		$done = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT src.meta_value FROM {$wpdb->postmeta} src
-				 INNER JOIN {$wpdb->postmeta} from_ ON from_.post_id = src.post_id AND from_.meta_key = '_bts_migrated_from'
+				 INNER JOIN {$wpdb->postmeta} from_ ON from_.post_id = src.post_id AND from_.meta_key IN ( '_btstm_migrated_from', '_bts_migrated_from' )
 				 INNER JOIN {$wpdb->posts} p ON p.ID = src.post_id AND p.post_type = 'btstestimonial'
-				 WHERE src.meta_key = '_bts_source_id' AND from_.meta_value = %s",
+				 WHERE src.meta_key IN ( '_btstm_source_id', '_bts_source_id' ) AND from_.meta_value = %s",
 				$source
 			)
 		);
@@ -629,8 +630,8 @@ class ImportExport {
 
 			// Remember where it came from, so a repeated migration can be spotted and
 			// so anyone debugging can trace a testimonial back to its original.
-			update_post_meta( $created, '_bts_migrated_from', $source );
-			update_post_meta( $created, '_bts_source_id', $post->ID );
+			update_post_meta( $created, '_btstm_migrated_from', $source );
+			update_post_meta( $created, '_btstm_source_id', $post->ID );
 
 			$result['imported']++;
 		}

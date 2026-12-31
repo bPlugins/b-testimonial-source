@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T05:15:32+00:00\n"
+"POT-Creation-Date: 2026-12-31T10:14:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonial\n"
@@ -93,6 +93,7 @@ msgstr ""
 #: admin/codestar-framework/classes/admin-options.class.php:538
 #: admin/codestar-framework/classes/admin-options.class.php:661
 #: admin/codestar-framework/classes/metabox-options.class.php:287
+#: dist/blocks.js:1
 msgid "Reset"
 msgstr ""
 
@@ -136,15 +137,20 @@ msgstr ""
 
 #: admin/codestar-framework/classes/setup.class.php:620
 #: admin/codestar-framework/fields/upload/upload.php:26
+#: dist/blocks.js:1
 msgid "Remove"
 msgstr ""
 
-#: admin/codestar-framework/classes/setup.class.php:676
+#: admin/codestar-framework/classes/setup.class.php:621
+msgid "transparent"
+msgstr ""
+
+#: admin/codestar-framework/classes/setup.class.php:677
 msgid "Oops! Not allowed."
 msgstr ""
 
-#: admin/codestar-framework/classes/setup.class.php:744
-#: admin/codestar-framework/classes/setup.class.php:748
+#: admin/codestar-framework/classes/setup.class.php:745
+#: admin/codestar-framework/classes/setup.class.php:749
 msgid "Field not found!"
 msgstr ""
 
@@ -170,13 +176,15 @@ msgstr ""
 
 #: admin/codestar-framework/fields/switcher/switcher.php:21
 #: inc/Integrations/Elementor/RatingWidget.php:105
-#: inc/metabox-free.php:477
+#: inc/metabox-free.php:591
+#: dist/blocks.js:1
 msgid "On"
 msgstr ""
 
 #: admin/codestar-framework/fields/switcher/switcher.php:22
 #: inc/Integrations/Elementor/RatingWidget.php:106
-#: inc/metabox-free.php:478
+#: inc/metabox-free.php:592
+#: dist/blocks.js:1
 msgid "Off"
 msgstr ""
 
@@ -298,6 +306,7 @@ msgid "Add New"
 msgstr ""
 
 #: assets_cpt.php:149
+#: dist/blocks.js:1
 msgid "Add New Testimonial"
 msgstr ""
 
@@ -391,7 +400,7 @@ msgid "Customer testimonials."
 msgstr ""
 
 #: assets_cpt.php:198
-#: inc/metabox-free.php:378
+#: inc/metabox-free.php:492
 msgid "Category"
 msgstr ""
 
@@ -424,107 +433,107 @@ msgstr ""
 msgid "Import / Export"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:178
+#: inc/Admin/ImportExport.php:179
 msgid "Row has neither a name nor any review text."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:319
+#: inc/Admin/ImportExport.php:320
 msgid "You are not allowed to export testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:367
+#: inc/Admin/ImportExport.php:368
 msgid "The file is empty."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:409
+#: inc/Admin/ImportExport.php:410
 msgid "No \"name\" or \"content\" column found. The first row must be a header row."
 msgstr ""
 
 #. translators: 1: line number, 2: reason.
-#: inc/Admin/ImportExport.php:441
+#: inc/Admin/ImportExport.php:442
 msgid "Line %1$d skipped: %2$s"
 msgstr ""
 
 #. translators: 1: line number, 2: the date in the file.
-#: inc/Admin/ImportExport.php:451
+#: inc/Admin/ImportExport.php:452
 msgid "Line %1$d: the date \"%2$s\" was not understood, today is used. Write dates as 2026-12-31."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:498
-#: inc/Admin/ImportExport.php:643
+#: inc/Admin/ImportExport.php:499
+#: inc/Admin/ImportExport.php:644
 msgid "You are not allowed to import testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:504
+#: inc/Admin/ImportExport.php:505
 msgid "No file was uploaded."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:513
+#: inc/Admin/ImportExport.php:514
 msgid "That file is not a CSV."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:548
+#: inc/Admin/ImportExport.php:549
 msgid "Unknown source plugin."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:695
+#: inc/Admin/ImportExport.php:696
 msgid "Import / Export Testimonials"
 msgstr ""
 
 #. translators: 1: number imported, 2: number skipped.
-#: inc/Admin/ImportExport.php:703
+#: inc/Admin/ImportExport.php:704
 msgid "Imported %1$s testimonials. Skipped %2$s."
 msgstr ""
 
 #. translators: %s: number already migrated.
-#: inc/Admin/ImportExport.php:713
+#: inc/Admin/ImportExport.php:714
 msgid "%s was brought over by an earlier migration and was left alone."
 msgid_plural "%s were brought over by an earlier migration and were left alone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Admin/ImportExport.php:727
+#: inc/Admin/ImportExport.php:728
 msgid "Export"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:729
+#: inc/Admin/ImportExport.php:730
 msgid "Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:733
+#: inc/Admin/ImportExport.php:734
 msgid "Download CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:739
+#: inc/Admin/ImportExport.php:740
 msgid "Import from CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:742
+#: inc/Admin/ImportExport.php:743
 msgid "The first row must be a header row. Recognised columns:"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:745
+#: inc/Admin/ImportExport.php:746
 msgid "Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:750
+#: inc/Admin/ImportExport.php:751
 msgid "Import"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:756
+#: inc/Admin/ImportExport.php:757
 msgid "Move from another plugin"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:759
+#: inc/Admin/ImportExport.php:760
 msgid "No testimonials from Strong Testimonials or Real Testimonials were found on this site."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:761
+#: inc/Admin/ImportExport.php:762
 msgid "Nothing is changed or deleted in the other plugin - this only makes copies."
 msgstr ""
 
 #. translators: 1: plugin name, 2: number of testimonials.
-#: inc/Admin/ImportExport.php:771
+#: inc/Admin/ImportExport.php:772
 msgid "Import %1$s testimonials from %2$s"
 msgstr ""
 
@@ -553,9 +562,14 @@ msgstr ""
 msgid "Nothing to save."
 msgstr ""
 
+#. translators: %s: link to the plugin review form.
+#: inc/class-btstm.php:179
+msgid "If you like <strong>Testimonial</strong>, please <a href=\"%s\" target=\"_blank\">leave a review</a> on WordPress.org. It helps us a lot."
+msgstr ""
+
 #: inc/filter.php:94
-#: inc/metabox-free.php:352
-#: inc/metabox-free.php:379
+#: inc/metabox-free.php:466
+#: inc/metabox-free.php:493
 msgid "All"
 msgstr ""
 
@@ -640,7 +654,8 @@ msgid "Rating Summary"
 msgstr ""
 
 #: inc/Integrations/Elementor/RatingWidget.php:49
-#: inc/metabox-free.php:299
+#: inc/metabox-free.php:413
+#: dist/blocks.js:1
 msgid "Layout"
 msgstr ""
 
@@ -657,8 +672,8 @@ msgid "Breakdown bars"
 msgstr ""
 
 #: inc/Integrations/Elementor/RatingWidget.php:63
-#: inc/metabox-free.php:554
-#: inc/metabox-free.php:577
+#: inc/metabox-free.php:668
+#: inc/metabox-free.php:691
 msgid "Show"
 msgstr ""
 
@@ -731,6 +746,21 @@ msgstr ""
 #: inc/metabox-free.php:179
 #: inc/metabox-free.php:187
 #: inc/metabox-free.php:196
+#: inc/metabox-free.php:203
+#: inc/metabox-free.php:210
+#: inc/metabox-free.php:217
+#: inc/metabox-free.php:226
+#: inc/metabox-free.php:233
+#: inc/metabox-free.php:242
+#: inc/metabox-free.php:249
+#: inc/metabox-free.php:255
+#: inc/metabox-free.php:263
+#: inc/metabox-free.php:270
+#: inc/metabox-free.php:277
+#: inc/metabox-free.php:285
+#: inc/metabox-free.php:293
+#: inc/metabox-free.php:301
+#: inc/metabox-free.php:309
 msgid "Name Color"
 msgstr ""
 
@@ -740,6 +770,22 @@ msgstr ""
 #: inc/metabox-free.php:180
 #: inc/metabox-free.php:188
 #: inc/metabox-free.php:197
+#: inc/metabox-free.php:204
+#: inc/metabox-free.php:211
+#: inc/metabox-free.php:218
+#: inc/metabox-free.php:227
+#: inc/metabox-free.php:234
+#: inc/metabox-free.php:243
+#: inc/metabox-free.php:250
+#: inc/metabox-free.php:256
+#: inc/metabox-free.php:264
+#: inc/metabox-free.php:271
+#: inc/metabox-free.php:278
+#: inc/metabox-free.php:286
+#: inc/metabox-free.php:294
+#: inc/metabox-free.php:302
+#: inc/metabox-free.php:310
+#: dist/blocks.js:1
 msgid "Designation Color"
 msgstr ""
 
@@ -749,12 +795,29 @@ msgstr ""
 #: inc/metabox-free.php:181
 #: inc/metabox-free.php:189
 #: inc/metabox-free.php:198
+#: inc/metabox-free.php:205
+#: inc/metabox-free.php:212
+#: inc/metabox-free.php:219
+#: inc/metabox-free.php:228
+#: inc/metabox-free.php:235
+#: inc/metabox-free.php:244
+#: inc/metabox-free.php:251
+#: inc/metabox-free.php:257
+#: inc/metabox-free.php:265
+#: inc/metabox-free.php:272
+#: inc/metabox-free.php:279
+#: inc/metabox-free.php:287
+#: inc/metabox-free.php:295
+#: inc/metabox-free.php:303
+#: inc/metabox-free.php:311
+#: dist/blocks.js:1
 msgid "Content Color"
 msgstr ""
 
 #: inc/metabox-free.php:160
 #: inc/metabox-free.php:167
 #: inc/metabox-free.php:174
+#: dist/blocks.js:1
 msgid "Item Background Color"
 msgstr ""
 
@@ -764,491 +827,602 @@ msgstr ""
 #: inc/metabox-free.php:182
 #: inc/metabox-free.php:190
 #: inc/metabox-free.php:199
+#: inc/metabox-free.php:213
+#: inc/metabox-free.php:220
+#: inc/metabox-free.php:229
+#: inc/metabox-free.php:236
+#: inc/metabox-free.php:245
+#: inc/metabox-free.php:252
+#: inc/metabox-free.php:258
+#: inc/metabox-free.php:266
+#: inc/metabox-free.php:273
+#: inc/metabox-free.php:280
+#: inc/metabox-free.php:288
+#: inc/metabox-free.php:296
+#: inc/metabox-free.php:304
+#: inc/metabox-free.php:312
 msgid "Read More Text Color"
 msgstr ""
 
 #: inc/metabox-free.php:175
+#: dist/blocks.js:1
 msgid "Item Top Box Background Color"
 msgstr ""
 
 #: inc/metabox-free.php:183
+#: dist/blocks.js:1
 msgid "Border Bottom Color"
 msgstr ""
 
 #: inc/metabox-free.php:184
+#: dist/blocks.js:1
 msgid "Box Shadow Color"
 msgstr ""
 
 #: inc/metabox-free.php:191
+#: dist/blocks.js:1
 msgid "Image Border Color"
 msgstr ""
 
 #: inc/metabox-free.php:192
+#: dist/blocks.js:1
 msgid "Testimonial Border Color"
 msgstr ""
 
 #: inc/metabox-free.php:193
+#: inc/metabox-free.php:238
+#: inc/metabox-free.php:259
+#: inc/metabox-free.php:282
+#: inc/metabox-free.php:290
+#: inc/metabox-free.php:298
+#: inc/metabox-free.php:306
+#: dist/blocks.js:1
 msgid "Quote Color"
 msgstr ""
 
 #: inc/metabox-free.php:200
+#: inc/metabox-free.php:239
+#: inc/metabox-free.php:246
+#: inc/metabox-free.php:267
+#: inc/metabox-free.php:289
+#: inc/metabox-free.php:305
+#: inc/metabox-free.php:313
+#: dist/blocks.js:1
 msgid "Testimonial Background"
 msgstr ""
 
-#: inc/metabox-free.php:231
+#: inc/metabox-free.php:206
+#: inc/metabox-free.php:214
+#: dist/blocks.js:1
+msgid "Content Box Color"
+msgstr ""
+
+#: inc/metabox-free.php:207
+#: dist/blocks.js:1
+msgid "Content Box Shadow Color"
+msgstr ""
+
+#: inc/metabox-free.php:221
+#: dist/blocks.js:1
+msgid "Footer Box Hover Background"
+msgstr ""
+
+#: inc/metabox-free.php:222
+#: dist/blocks.js:1
+msgid "Name Hover Color"
+msgstr ""
+
+#: inc/metabox-free.php:223
+#: dist/blocks.js:1
+msgid "Designation Hover Color"
+msgstr ""
+
+#: inc/metabox-free.php:230
+#: dist/blocks.js:1
+msgid "Top Bottom Border Color"
+msgstr ""
+
+#: inc/metabox-free.php:237
+#: dist/blocks.js:1
+msgid "Right And Bottom Border Color"
+msgstr ""
+
+#: inc/metabox-free.php:260
+#: inc/metabox-free.php:297
+#: dist/blocks.js:1
+msgid "Border Color"
+msgstr ""
+
+#: inc/metabox-free.php:274
+#: dist/blocks.js:1
+msgid "Image Stand Color"
+msgstr ""
+
+#: inc/metabox-free.php:281
+#: dist/blocks.js:1
+msgid "Middle Line Color"
+msgstr ""
+
+#: inc/metabox-free.php:314
+#: dist/blocks.js:1
+msgid "Top Left Corner Color"
+msgstr ""
+
+#: inc/metabox-free.php:345
 msgid "Options"
 msgstr ""
 
-#: inc/metabox-free.php:242
+#: inc/metabox-free.php:356
 msgid "Person Image"
 msgstr ""
 
-#: inc/metabox-free.php:243
+#: inc/metabox-free.php:357
 msgid "image"
 msgstr ""
 
-#: inc/metabox-free.php:244
+#: inc/metabox-free.php:358
 msgid "Add Image"
 msgstr ""
 
-#: inc/metabox-free.php:250
-#: inc/metabox-free.php:251
+#: inc/metabox-free.php:364
+#: inc/metabox-free.php:365
 msgid "Name"
 msgstr ""
 
-#: inc/metabox-free.php:256
-#: inc/metabox-free.php:257
+#: inc/metabox-free.php:370
+#: inc/metabox-free.php:371
+#: dist/blocks.js:1
 msgid "Designation"
 msgstr ""
 
-#: inc/metabox-free.php:262
+#: inc/metabox-free.php:376
 #: inc/submission.php:56
 msgid "Rating"
 msgstr ""
 
-#: inc/metabox-free.php:275
-#: inc/metabox-free.php:276
+#: inc/metabox-free.php:389
+#: inc/metabox-free.php:390
 msgid "Feedback Content"
 msgstr ""
 
-#: inc/metabox-free.php:293
+#: inc/metabox-free.php:407
+#: dist/blocks.js:1
 msgid "General"
 msgstr ""
 
-#: inc/metabox-free.php:300
+#: inc/metabox-free.php:414
 msgid "Slider rotates the testimonials; the other three show them all at once and do not load the slider script."
 msgstr ""
 
-#: inc/metabox-free.php:302
+#: inc/metabox-free.php:416
 #: dist/admin.js:1
+#: dist/blocks.js:1
 msgid "Slider"
 msgstr ""
 
-#: inc/metabox-free.php:303
+#: inc/metabox-free.php:417
+#: dist/blocks.js:1
 msgid "Grid"
 msgstr ""
 
-#: inc/metabox-free.php:304
+#: inc/metabox-free.php:418
+#: dist/blocks.js:1
 msgid "Masonry"
 msgstr ""
 
-#: inc/metabox-free.php:305
+#: inc/metabox-free.php:419
+#: dist/blocks.js:1
 msgid "List"
 msgstr ""
 
-#: inc/metabox-free.php:312
+#: inc/metabox-free.php:426
+#: dist/blocks.js:1
 msgid "Select Template"
 msgstr ""
 
-#: inc/metabox-free.php:314
+#: inc/metabox-free.php:428
 msgid "Select a Template which you like"
 msgstr ""
 
-#: inc/metabox-free.php:316
+#: inc/metabox-free.php:430
 msgid "Design 1"
 msgstr ""
 
-#: inc/metabox-free.php:317
+#: inc/metabox-free.php:431
 msgid "Design 2"
 msgstr ""
 
-#: inc/metabox-free.php:318
+#: inc/metabox-free.php:432
 msgid "Design 3"
 msgstr ""
 
-#: inc/metabox-free.php:319
+#: inc/metabox-free.php:433
 msgid "Design 4"
 msgstr ""
 
-#: inc/metabox-free.php:320
+#: inc/metabox-free.php:434
 msgid "Design 5"
 msgstr ""
 
-#: inc/metabox-free.php:321
+#: inc/metabox-free.php:435
 msgid "Design 6"
 msgstr ""
 
-#: inc/metabox-free.php:322
+#: inc/metabox-free.php:436
 msgid "Design 7"
 msgstr ""
 
-#: inc/metabox-free.php:323
+#: inc/metabox-free.php:437
 msgid "Design 8"
 msgstr ""
 
-#: inc/metabox-free.php:324
+#: inc/metabox-free.php:438
 msgid "Design 9"
 msgstr ""
 
-#: inc/metabox-free.php:325
+#: inc/metabox-free.php:439
 msgid "Design 10"
 msgstr ""
 
-#: inc/metabox-free.php:326
+#: inc/metabox-free.php:440
 msgid "Design 11"
 msgstr ""
 
-#: inc/metabox-free.php:327
+#: inc/metabox-free.php:441
 msgid "Design 12"
 msgstr ""
 
-#: inc/metabox-free.php:328
+#: inc/metabox-free.php:442
 msgid "Design 13"
 msgstr ""
 
-#: inc/metabox-free.php:329
+#: inc/metabox-free.php:443
 msgid "Design 14"
 msgstr ""
 
-#: inc/metabox-free.php:330
+#: inc/metabox-free.php:444
 msgid "Design 15"
 msgstr ""
 
-#: inc/metabox-free.php:331
+#: inc/metabox-free.php:445
 msgid "Design 16"
 msgstr ""
 
-#: inc/metabox-free.php:332
+#: inc/metabox-free.php:446
 msgid "Design 17"
 msgstr ""
 
-#: inc/metabox-free.php:333
+#: inc/metabox-free.php:447
 msgid "Design 18"
 msgstr ""
 
-#: inc/metabox-free.php:334
+#: inc/metabox-free.php:448
 msgid "Design 19"
 msgstr ""
 
-#: inc/metabox-free.php:335
+#: inc/metabox-free.php:449
 msgid "Design 20"
 msgstr ""
 
-#: inc/metabox-free.php:336
+#: inc/metabox-free.php:450
 msgid "Design 21"
 msgstr ""
 
-#: inc/metabox-free.php:342
+#: inc/metabox-free.php:456
 msgid "Category Filter"
 msgstr ""
 
-#: inc/metabox-free.php:343
+#: inc/metabox-free.php:457
 msgid "Show buttons above the testimonials so visitors can filter by category. Needs at least two categories in the result."
 msgstr ""
 
-#: inc/metabox-free.php:344
-#: inc/metabox-free.php:518
-#: inc/metabox-free.php:527
-#: inc/metabox-free.php:536
-#: inc/metabox-free.php:588
-#: inc/metabox-free.php:643
-#: inc/metabox-free.php:651
-#: inc/metabox-free.php:659
-#: inc/metabox-free.php:667
-#: inc/metabox-free.php:676
+#: inc/metabox-free.php:458
+#: inc/metabox-free.php:632
+#: inc/metabox-free.php:641
+#: inc/metabox-free.php:650
+#: inc/metabox-free.php:702
+#: inc/metabox-free.php:757
+#: inc/metabox-free.php:765
+#: inc/metabox-free.php:773
+#: inc/metabox-free.php:781
+#: inc/metabox-free.php:790
 msgid "Yes"
 msgstr ""
 
-#: inc/metabox-free.php:345
-#: inc/metabox-free.php:519
-#: inc/metabox-free.php:528
-#: inc/metabox-free.php:537
-#: inc/metabox-free.php:589
-#: inc/metabox-free.php:644
-#: inc/metabox-free.php:652
-#: inc/metabox-free.php:660
-#: inc/metabox-free.php:668
-#: inc/metabox-free.php:677
+#: inc/metabox-free.php:459
+#: inc/metabox-free.php:633
+#: inc/metabox-free.php:642
+#: inc/metabox-free.php:651
+#: inc/metabox-free.php:703
+#: inc/metabox-free.php:758
+#: inc/metabox-free.php:766
+#: inc/metabox-free.php:774
+#: inc/metabox-free.php:782
+#: inc/metabox-free.php:791
 msgid "No"
 msgstr ""
 
-#: inc/metabox-free.php:351
+#: inc/metabox-free.php:465
 msgid "Filter \"All\" Label"
 msgstr ""
 
-#: inc/metabox-free.php:358
+#: inc/metabox-free.php:472
 msgid "Responsive Columns"
 msgstr ""
 
-#: inc/metabox-free.php:359
+#: inc/metabox-free.php:473
 msgid "Set number of columns for different devices to get a responsive view"
 msgstr ""
 
-#: inc/metabox-free.php:375
-#: inc/metabox-free.php:397
+#: inc/metabox-free.php:489
+#: inc/metabox-free.php:511
 msgid "Select Testimonials"
 msgstr ""
 
-#: inc/metabox-free.php:377
+#: inc/metabox-free.php:491
 msgid "Manually"
 msgstr ""
 
-#: inc/metabox-free.php:386
+#: inc/metabox-free.php:500
 msgid "Select Testimonials Manually"
 msgstr ""
 
-#: inc/metabox-free.php:402
+#: inc/metabox-free.php:516
 msgid "Select Testimonials Category"
 msgstr ""
 
-#: inc/metabox-free.php:408
+#: inc/metabox-free.php:522
 msgid "Select Category"
 msgstr ""
 
-#: inc/metabox-free.php:415
+#: inc/metabox-free.php:529
 msgid "Character Show Limit"
 msgstr ""
 
-#: inc/metabox-free.php:416
+#: inc/metabox-free.php:530
 msgid "Set how many characters of the review to show"
 msgstr ""
 
-#: inc/metabox-free.php:418
+#: inc/metabox-free.php:532
 msgid "number like 200,300, 400 or any numeric value"
 msgstr ""
 
-#: inc/metabox-free.php:423
+#: inc/metabox-free.php:537
 msgid "Limit"
 msgstr ""
 
-#: inc/metabox-free.php:424
+#: inc/metabox-free.php:538
 msgid "set -1 to show all testimonial"
 msgstr ""
 
-#: inc/metabox-free.php:425
+#: inc/metabox-free.php:539
 msgid "Limit number of testimonial to show"
 msgstr ""
 
-#: inc/metabox-free.php:431
+#: inc/metabox-free.php:545
 msgid "Order By"
 msgstr ""
 
-#: inc/metabox-free.php:432
+#: inc/metabox-free.php:546
 msgid "select order by option"
 msgstr ""
 
-#: inc/metabox-free.php:434
+#: inc/metabox-free.php:548
 msgid "Custom order (drag and drop)"
 msgstr ""
 
-#: inc/metabox-free.php:435
+#: inc/metabox-free.php:549
 msgid "Testimonial ID"
 msgstr ""
 
-#: inc/metabox-free.php:436
+#: inc/metabox-free.php:550
 #: inc/PostType/btsshortcode.php:113
 msgid "Date"
 msgstr ""
 
-#: inc/metabox-free.php:437
+#: inc/metabox-free.php:551
+#: dist/blocks.js:1
 msgid "Title"
 msgstr ""
 
-#: inc/metabox-free.php:438
+#: inc/metabox-free.php:552
 msgid "Modified"
 msgstr ""
 
-#: inc/metabox-free.php:439
+#: inc/metabox-free.php:553
 msgid "Random Order"
 msgstr ""
 
-#: inc/metabox-free.php:446
+#: inc/metabox-free.php:560
 msgid "Order Type"
 msgstr ""
 
-#: inc/metabox-free.php:448
+#: inc/metabox-free.php:562
 msgid "Descending"
 msgstr ""
 
-#: inc/metabox-free.php:449
+#: inc/metabox-free.php:563
 msgid "Ascending"
 msgstr ""
 
-#: inc/metabox-free.php:456
+#: inc/metabox-free.php:570
 msgid "Read More Text"
 msgstr ""
 
-#: inc/metabox-free.php:457
-#: inc/shortcode-free.php:324
+#: inc/metabox-free.php:571
+#: inc/shortcode-free.php:326
 msgid "Read More"
 msgstr ""
 
-#: inc/metabox-free.php:462
+#: inc/metabox-free.php:576
 msgid "Read Less Text"
 msgstr ""
 
-#: inc/metabox-free.php:463
-#: inc/shortcode-free.php:325
+#: inc/metabox-free.php:577
+#: inc/shortcode-free.php:327
 msgid "Read Less"
 msgstr ""
 
-#: inc/metabox-free.php:469
+#: inc/metabox-free.php:583
+#: dist/blocks.js:1
 msgid "Slider Settings"
 msgstr ""
 
-#: inc/metabox-free.php:475
+#: inc/metabox-free.php:589
 msgid "Autoplay"
 msgstr ""
 
-#: inc/metabox-free.php:479
+#: inc/metabox-free.php:593
 msgid "Off on Mobile"
 msgstr ""
 
-#: inc/metabox-free.php:487
+#: inc/metabox-free.php:601
 msgid "Autoplay Speed"
 msgstr ""
 
-#: inc/metabox-free.php:488
+#: inc/metabox-free.php:602
 msgid "Set the autoplay speed in milliseconds"
 msgstr ""
 
-#: inc/metabox-free.php:495
+#: inc/metabox-free.php:609
+#: dist/blocks.js:1
 msgid "Pagination Speed"
 msgstr ""
 
-#: inc/metabox-free.php:496
+#: inc/metabox-free.php:610
 msgid "Set Pagination Speed in millisecond"
 msgstr ""
 
-#: inc/metabox-free.php:503
+#: inc/metabox-free.php:617
+#: dist/blocks.js:1
 msgid "Margin Right"
 msgstr ""
 
-#: inc/metabox-free.php:504
+#: inc/metabox-free.php:618
 msgid "Space after every Testimonial"
 msgstr ""
 
-#: inc/metabox-free.php:517
+#: inc/metabox-free.php:631
+#: dist/blocks.js:1
 msgid "Loop"
 msgstr ""
 
-#: inc/metabox-free.php:526
+#: inc/metabox-free.php:640
 msgid "Mouse Drag"
 msgstr ""
 
-#: inc/metabox-free.php:535
+#: inc/metabox-free.php:649
 msgid "Touch Drag"
 msgstr ""
 
-#: inc/metabox-free.php:544
+#: inc/metabox-free.php:658
+#: dist/blocks.js:1
 msgid "Start Position"
 msgstr ""
 
-#: inc/metabox-free.php:545
+#: inc/metabox-free.php:659
 msgid "Set Start Position"
 msgstr ""
 
-#: inc/metabox-free.php:552
+#: inc/metabox-free.php:666
+#: dist/blocks.js:1
 msgid "Navigation"
 msgstr ""
 
-#: inc/metabox-free.php:555
-#: inc/metabox-free.php:578
+#: inc/metabox-free.php:669
+#: inc/metabox-free.php:692
 msgid "Hide"
 msgstr ""
 
-#: inc/metabox-free.php:556
-#: inc/metabox-free.php:579
+#: inc/metabox-free.php:670
+#: inc/metabox-free.php:693
 msgid "Hide On Mobile"
 msgstr ""
 
-#: inc/metabox-free.php:564
+#: inc/metabox-free.php:678
+#: dist/blocks.js:1
 msgid "Navigation Position"
 msgstr ""
 
-#: inc/metabox-free.php:566
+#: inc/metabox-free.php:680
+#: dist/blocks.js:1
 msgid "Bottom"
 msgstr ""
 
-#: inc/metabox-free.php:567
+#: inc/metabox-free.php:681
+#: dist/blocks.js:1
 msgid "Middle"
 msgstr ""
 
-#: inc/metabox-free.php:575
+#: inc/metabox-free.php:689
+#: dist/blocks.js:1
 msgid "Pagination"
 msgstr ""
 
-#: inc/metabox-free.php:587
+#: inc/metabox-free.php:701
+#: dist/blocks.js:1
 msgid "Auto Play pause on mouse hover"
 msgstr ""
 
-#: inc/metabox-free.php:597
+#: inc/metabox-free.php:711
+#: dist/blocks.js:1
 msgid "Style"
 msgstr ""
 
-#: inc/metabox-free.php:603
+#: inc/metabox-free.php:717
+#: dist/blocks.js:1
 msgid "Navigation Color"
 msgstr ""
 
-#: inc/metabox-free.php:605
+#: inc/metabox-free.php:719
 msgid "Color"
 msgstr ""
 
-#: inc/metabox-free.php:606
+#: inc/metabox-free.php:720
 msgid "Hover Color"
 msgstr ""
 
-#: inc/metabox-free.php:607
+#: inc/metabox-free.php:721
 msgid "Background"
 msgstr ""
 
-#: inc/metabox-free.php:608
+#: inc/metabox-free.php:722
 msgid "Hover Background"
 msgstr ""
 
-#: inc/metabox-free.php:620
+#: inc/metabox-free.php:734
 msgid "Navigation Font Size"
 msgstr ""
 
-#: inc/metabox-free.php:627
+#: inc/metabox-free.php:741
 msgid "Testimonial Container Padding"
 msgstr ""
 
-#: inc/metabox-free.php:635
+#: inc/metabox-free.php:749
 msgid "Display Settings"
 msgstr ""
 
-#: inc/metabox-free.php:641
+#: inc/metabox-free.php:755
 msgid "Show Picture"
 msgstr ""
 
-#: inc/metabox-free.php:649
+#: inc/metabox-free.php:763
 msgid "Show Name"
 msgstr ""
 
-#: inc/metabox-free.php:657
+#: inc/metabox-free.php:771
 msgid "Show Designation"
 msgstr ""
 
-#: inc/metabox-free.php:665
+#: inc/metabox-free.php:779
 msgid "Show Content"
 msgstr ""
 
-#: inc/metabox-free.php:673
+#: inc/metabox-free.php:787
 msgid "Show Rating"
 msgstr ""
 
-#: inc/metabox-free.php:674
+#: inc/metabox-free.php:788
 msgid "Designs 9, 10 and 11 have no star rating."
 msgstr ""
 
@@ -1392,11 +1566,11 @@ msgid_plural "%s stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/schema.php:60
+#: inc/schema.php:70
 msgid "Anonymous"
 msgstr ""
 
-#: inc/schema.php:94
+#: inc/schema.php:104
 msgid "Our service"
 msgstr ""
 
@@ -1495,6 +1669,7 @@ msgstr ""
 
 #. translators: %d: number of stars.
 #: inc/submission.php:538
+#: dist/blocks.js:1
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] ""
@@ -1504,17 +1679,12 @@ msgstr[1] ""
 msgid "Source"
 msgstr ""
 
-#: inc/submission.php:601
+#: inc/submission.php:603
 msgid "Visitor"
 msgstr ""
 
-#: inc/submission.php:619
+#: inc/submission.php:622
 msgid "Editor"
-msgstr ""
-
-#. translators: %s: link to the plugin review form.
-#: init.php:200
-msgid "If you like <strong>Testimonial</strong>, please <a href=\"%s\" target=\"_blank\">leave a review</a> on WordPress.org. It helps us a lot."
 msgstr ""
 
 #: dist/admin.js:1
@@ -1535,10 +1705,6 @@ msgstr ""
 
 #: dist/admin.js:1
 msgid "Taxonomy terms and associations"
-msgstr ""
-
-#: dist/admin.js:1
-msgid "All tracking and analytics data"
 msgstr ""
 
 #: dist/admin.js:1
@@ -1650,6 +1816,10 @@ msgid "Toggle navigation"
 msgstr ""
 
 #: dist/admin.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: dist/admin.js:1
 msgid "Plugin active"
 msgstr ""
 
@@ -1663,10 +1833,6 @@ msgstr ""
 
 #: dist/admin.js:1
 msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: dist/admin.js:1
-msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: dist/admin.js:1
@@ -1967,6 +2133,150 @@ msgstr ""
 
 #: dist/admin.js:1
 msgid "Create a testimonial page"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Person Name Color"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Review Content Color"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Review Title Color"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonial One Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonial Two Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonial Three Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonial Right And Bottom Bg"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Navigation Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Navigation Hover Color"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Navigation Hover Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Person Name"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Review content will go here"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Design %d"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Top"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Right"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Left"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Block Padding"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonial Column { %d }"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "General Content"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Laid out with CSS only - the slider script is not loaded at all."
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Testimonials rotate. Slider Settings apply to this layout only."
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Hide Designation"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Hide Rating"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Auto Play"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Off On Mobile"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Auto Play Speed"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Mouse Drag Enabled"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Touch Drag Enabled"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Section Background"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Block Margin"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Navigation Top Margin"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Pagination Top Margin"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Font Size"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Name Font Size { %d }"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Content Font Size { %d }"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Designation Font Size { %d }"
 msgstr ""
 
 #: dist/blocks.js:1
