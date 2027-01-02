@@ -165,6 +165,16 @@ class ImportExport {
 	}
 
 	/**
+	 * Status for a copy. A copy has no password, so a protected testimonial becomes private.
+	 *
+	 * @param WP_Post $post Testimonial.
+	 * @return string
+	 */
+	private function status_of( $post ) {
+		return '' !== $post->post_password && in_array( $post->post_status, array( 'publish', 'future' ), true ) ? 'private' : $post->post_status;
+	}
+
+	/**
 	 * Create one testimonial from a normalised row.
 	 *
 	 * @param array $row Keys as in self::COLUMNS.
@@ -282,7 +292,7 @@ class ImportExport {
 						$meta['bts_image'] ?? '',
 						implode( '|', $terms ),
 						get_the_date( 'Y-m-d', $id ),
-						get_post_status( $id ),
+						$this->status_of( get_post( $id ) ),
 					)
 				),
 				',',
@@ -310,7 +320,12 @@ class ImportExport {
 	 * @return string
 	 */
 	private function csv_cell( $value ) {
-		$value = (string) $value;
+		// Fields of an older release can hold a list. Take the value the designs show.
+		if ( is_array( $value ) ) {
+			$value = $value['url'] ?? reset( $value );
+		}
+
+		$value = is_scalar( $value ) ? (string) $value : '';
 
 		return ( '' !== $value && false !== strpos( "=+-@\t\r", $value[0] ) ) ? "'" . $value : $value;
 	}
@@ -614,7 +629,7 @@ class ImportExport {
 					'image'       => $image,
 					'categories'  => implode( '|', $terms ),
 					'date'        => $post->post_date,
-					'status'      => $post->post_status,
+					'status'      => $this->status_of( $post ),
 				)
 			);
 
@@ -727,7 +742,7 @@ class ImportExport {
 			<div class="btstmAdminCard">
 				<div class="btstmAdminCard__header"><h2 class="btstmAdminCard__title"><?php esc_html_e( 'Export', 'b-testimonial' ); ?></h2></div>
 				<div class="btstmAdminCard__body">
-					<p class="btstmAdminText"><?php esc_html_e( 'Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back.', 'b-testimonial' ); ?></p>
+					<p class="btstmAdminText"><?php esc_html_e( 'Download every testimonial as a CSV file - a backup, or a list for another site. Importing it here adds every testimonial again and leaves the old ones in place.', 'b-testimonial' ); ?></p>
 					<form method="post" action="<?php echo esc_url( $action ); ?>">
 						<?php wp_nonce_field( 'btstm_export_csv' ); ?>
 						<input type="hidden" name="action" value="btstm_export_csv" />

@@ -250,6 +250,9 @@ function btstm_rating_summary_shortcode( $atts ) {
 
 	$html .= '</div>';
 
+	// The same class names as in new testimonials. Without them the stars have no size.
+	$html = btstm_new_markup( $html );
+
 	/**
 	 * AggregateRating markup, so the summary can earn rich results on its own -
 	 * a page that shows only the average and no reviews still qualifies.
@@ -260,7 +263,7 @@ function btstm_rating_summary_shortcode( $atts ) {
 			'@type'           => 'AggregateRating',
 			'itemReviewed'    => array(
 				'@type' => 'Product',
-				'name'  => wp_strip_all_tags( (string) apply_filters( 'btstm_schema_item_name', get_bloginfo( 'name' ) ) ),
+				'name'  => btstm_schema_text( apply_filters( 'btstm_schema_item_name', get_bloginfo( 'name' ) ) ),
 			),
 			'ratingValue'     => $data['average'],
 			'bestRating'      => 5,
@@ -269,10 +272,7 @@ function btstm_rating_summary_shortcode( $atts ) {
 			'reviewCount'     => $data['count'],
 		);
 
-		$html .= wp_get_inline_script_tag(
-			wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
-			array( 'type' => 'application/ld+json' )
-		);
+		$html .= btstm_schema_script( $schema );
 	}
 
 	return $html;

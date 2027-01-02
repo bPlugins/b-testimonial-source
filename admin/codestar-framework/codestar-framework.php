@@ -3,12 +3,12 @@
  *
  * @package   Codestar Framework - WordPress Options Framework
  * @author    Codestar <info@codestarthemes.com>
- * @link      http://codestarframework.com
+ * @link      https://github.com/Codestar/codestar-framework
  * @copyright 2015-2022 Codestar
  *
  *
  * Plugin Name: Codestar Framework
- * Plugin URI: http://codestarframework.com/
+ * Plugin URI: https://github.com/Codestar/codestar-framework
  * Author: Codestar
  * Author URI: http://codestarthemes.com/
  * Version: 2.3.1

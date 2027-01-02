@@ -138,7 +138,7 @@ The dashboard uses shared components from bpl-tools, which is public: https://gi
 Builds the settings boxes of the testimonials and the shortcodes.
 
 * **Folder:** `admin/codestar-framework/`
-* **Source:** Premium edition from https://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework), modified by bPlugins (build v2.3.1-bpl.2). The unminified source ships in the folder, and `admin/codestar-framework/CHANGES.md` lists every change from upstream.
+* **Source:** Premium edition, whose site is no longer online (free edition: https://github.com/Codestar/codestar-framework), modified by bPlugins (build v2.3.1-bpl.2). The unminified source ships in the folder, and `admin/codestar-framework/CHANGES.md` lists every change from upstream.
 * **License:** GPLv2 - https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md
 * **Bundling:** Codestar allows both the free and the premium edition to be bundled in free plugins on WordPress.org. See the License section of https://github.com/Codestar/codestar-framework#license
 * **Changes in this copy:** Font Awesome 7.3.1 ships locally instead of loading from a CDN; remote web fonts are not loaded; handlers check capability and nonce; output is escaped where it is printed; the welcome page and its styles are removed; flatpickr is removed and the Chosen library is replaced by a small select with search; the text domain is `b-testimonial`. Only these fields ship in this plugin: button_set, color, color_group, number, select, spacing, switcher, text, textarea, upload.
@@ -153,6 +153,9 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Removed: the "Upgrade" buttons on the dashboard. There is no Pro version.
 * Security: exported CSV files can no longer run formulas when opened in a spreadsheet.
 * Security: a testimonial with a password no longer appears in sliders, grids or the rating summary.
+* Security: square brackets in a testimonial sent from the form can no longer run as a shortcode in page builders.
+* Security: the block builds its styles only for the block ids the editor gives, and each block gets its own, so a block cannot change the colors of another block.
+* Security: a testimonial with a password is exported and moved from another plugin as private, and the password is not written into the file.
 * Security: the submission form now limits each visitor to five testimonials in ten minutes and does not store the same submission again when the page is reloaded.
 * Fixed: uninstalling with "delete data" switched on now also removes trashed testimonials and the categories.
 * Fixed: Elementor form and rating widgets showed apostrophes as HTML codes.
@@ -175,6 +178,14 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: a CSV row with the status "Draft" or "Private" is no longer published. Scheduled testimonials are exported too.
 * Fixed: the "Shortcode" steps of the Demo & Help page show up on right-to-left sites.
 * Fixed: long reviews can be read in full when JavaScript is switched off in the browser.
+* Fixed: a slider with Loop switched on goes on to the first testimonial after the last one again, as before 1.5.2.
+* Fixed: the block preview in the editor shows the columns and the space of the block settings.
+* Fixed: the color picker of the block settings opens inside the screen.
+* Fixed: with the grid, masonry and list layouts, the block settings show a "Layout" tab and no slider navigation settings.
+* Fixed: a masonry with no more testimonials than columns fills every column.
+* Fixed: the "Create a testimonial page" button gives the page a title that can be translated.
+* Fixed: new blocks can hide the designation and the rating in every design, show the stars in designs 13, 14, 16, 17, 20 and 21 as the shortcode does, use the left and right block margins, and leave out the dash of designs 10 and 14 when there is no designation.
+* Fixed: in new blocks and shortcodes, the stars of design 7 are yellow, five stars fit under the photo of design 12, the photo of design 18 no longer covers the name, designs 12, 18 and 19 fit in narrow columns, the stars of shortcode design 1 and design 20 are centered, and the name and job of shortcode design 20 no longer overlap.
 * Added: the shortcode has color settings for all 21 designs. The colors of your pages stay as they are.
 * Added: a testimonial can be removed in the block editor in every design, not only in six of them.
 * Fixed: blocks saved by Authors and Contributors open in the editor without the "invalid content" message. This works for blocks saved before too.
@@ -191,7 +202,14 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: with auto_publish the thank-you text and the email say that the testimonial is online.
 * Fixed: designs 2 to 5 of the shortcode no longer show empty stars when there is no rating.
 * Fixed: CSV files from Excel can be imported with semicolons or tabs, accents and dates such as 25/12/2025.
-* Fixed: the hover colors of design 8 work in the block.
+* Fixed: the hover colors of design 8 work in the block and show in the editor.
+* Fixed: the stars of the rating summary have their normal size, and its structured data shows an "&" in the site name right.
+* Fixed: a slider in a closed tab, accordion or popup shows its testimonials when it is opened.
+* Fixed: the "Create a testimonial page" button opens a working block.
+* Fixed: a block with missing or wrong settings no longer stops the editor.
+* Fixed: an emptied margin or padding field no longer breaks the block.
+* Fixed: the "Visitor" badge in the testimonial list has its color.
+* Fixed: the export text says that importing adds the testimonials again, and fields saved as a list by older versions are exported with their value, not "Array".
 * Fixed: the columns and the gap of the grid, masonry and list layouts can be changed in the block settings.
 * Fixed: "Select Testimonials Manually" lists all testimonials, not only the ten newest, and dragging no longer drops the ones that were not in the list.
 * Fixed: all options of the "Slider Settings" tab are visible when the slider layout is chosen.

@@ -18,6 +18,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Square brackets as HTML entities. A page builder that runs the page through do_shortcode()
+ * again then never runs text a visitor typed as a shortcode. Hex form, since do_shortcode()
+ * turns &#91; back into a bracket. It looks the same on the page.
+ * Style and script blocks stay as they are.
+ *
+ * @param string $html HTML.
+ * @return string
+ */
+function btstm_escape_brackets( $html ) {
+	return preg_replace_callback(
+		'#<(style|script)\b.*?</\1>|[\[\]]#is',
+		static function ( $found ) {
+			return '[' === $found[0] ? '&#x5b;' : ( ']' === $found[0] ? '&#x5d;' : $found[0] );
+		},
+		$html
+	);
+}
+
+/**
  * Tags and attributes the designs use, for wp_kses() at output.
  *
  * @return array

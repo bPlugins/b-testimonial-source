@@ -46,11 +46,10 @@ $v_quote = btstm_sanitize_css_color( $this->get_option( $sid, 'bts_quote_color_t
 			array( 'char' => $char, 'read_more' => $read_more, 'read_less' => $read_less, 'parent_class' => '' )
 		), $allowed_html );
 		echo '</div>';
+		echo '</div>';
 		echo '<div class="testimonial-profile">';
 		echo wp_kses( btstm_tpl_image( $this->get_testimonial( $id, 'bts_image', '', $picture ) ), $allowed_html );
-		echo wp_kses( '<h3 class="title">' . btstm_tpl_name( $this->get_testimonial( $id, 'bts_name', '', $name ), array( 'tag' => 'span', 'wrap' => false,  ) ) . '</h3>', $allowed_html );
-		echo wp_kses( btstm_tpl_designation( $this->get_testimonial( $id, 'bts_designation', '', $designation ) ), $allowed_html );
-		echo '</div>';
+		echo wp_kses( '<h3 class="title">' . btstm_tpl_name( $this->get_testimonial( $id, 'bts_name', '', $name ), array( 'tag' => 'span', 'class' => 'noting', 'wrap' => false ) ) . btstm_tpl_designation( $this->get_testimonial( $id, 'bts_designation', '', $designation ) ) . '</h3>', $allowed_html );
 		echo '</div>';
 		if ( $star ) { echo wp_kses( btstm_tpl_rating( $star ), $allowed_html ); }
 		?>

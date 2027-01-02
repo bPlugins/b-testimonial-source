@@ -12,7 +12,7 @@
 const { useBlockProps } = wp.blockEditor;
 import Template from "./template";
 import fn, { cleanAttributes } from "./functions";
-import { withMarks } from "./plain";
+import { withMarks, newBlockClasses } from "./plain";
 
 function render({ attributes, ...rest }) {
   const props = { ...rest, attributes: cleanAttributes(attributes) };
@@ -49,7 +49,10 @@ function render({ attributes, ...rest }) {
   const settings = attributes.markup ? undefined : JSON.stringify(fn.modifySliderSettings({ ...sliderSettings }));
   const TemplateSave = Template(template);
 
-  const classNames = ["bTestimonialSettings"];
+  const classNames = ["bTestimonialSettings", ...newBlockClasses(attributes)];
+  // The side margins of new blocks sit on the inner box: themes center the block with margin: auto.
+  const inner = attributes.markup >= 3;
+  const side = (value) => (!alignment && value ? value + "px" : undefined);
 
   /**
    * Nothing is appended for the default "slider", so markup saved by every
@@ -75,9 +78,9 @@ function render({ attributes, ...rest }) {
     settings,
     style: {
       marginTop: sectionMarginTop + "px",
-      marginRight: !alignment && sectionMarginRight ? sectionMarginRight + "px" : undefined,
+      marginRight: inner ? undefined : side(sectionMarginRight),
       marginBottom: sectionMarginBottom + "px",
-      marginLeft: !alignment && sectionMarginLeft ? sectionMarginLeft + "px" : undefined,
+      marginLeft: inner ? undefined : side(sectionMarginLeft),
     },
   });
 
@@ -96,6 +99,8 @@ function render({ attributes, ...rest }) {
           paddingRight: sectionPaddingRight + "px",
           paddingBottom: sectionPaddingBottom + "px",
           paddingLeft: sectionPaddingLeft + "px",
+          marginRight: inner ? side(sectionMarginRight) : undefined,
+          marginLeft: inner ? side(sectionMarginLeft) : undefined,
         }}
       >
         <style>{fn.testimonialStyle(navColor, contentColor, fontSize, sectionBackground, clientId)}</style>

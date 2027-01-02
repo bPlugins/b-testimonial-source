@@ -34,6 +34,8 @@ const Edit = (props) => {
             <div class="testimonial-prof">
             <PersonName value={personName} onChange={(name) => onChange(index, "personName", name)} />
             <Designation value={designation} onChange={(post) => onChange(index, "designation", post)} />
+            {/* Blocks inserted from 1.5.2 on show the stars, as the shortcode does. */}
+            {props.attributes.markup >= 3 && <Rating value={ratingStar} onChange={(rating) => onChange(index, "ratingStar", rating)} />}
             <ReviewContent value={reviewContent} onChange={(c) => onChange(index, "reviewContent", c)} />
             </div>
         </div>
@@ -75,6 +77,7 @@ const SaveV1 = ({props}) => {
             <div class="testimonial-prof">
             <PersonName value={personName} />
             <Designation value={designation} />
+            {props.attributes.markup >= 3 && <Rating value={ratingStar} id="bTestimonialRating" />}
             <ReviewContent value={reviewContent} />
             </div>
         </div>

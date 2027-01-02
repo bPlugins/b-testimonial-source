@@ -1,4 +1,4 @@
-import { validItems } from "./functions";
+import { validColor, validItems } from "./functions";
 
 /**
  * Default testimonial photo.
@@ -43,6 +43,7 @@ export const withLegacyImages = (props) => {
     ...props,
     attributes: {
       ...attributes,
+      color: validColor(attributes),
       sliderContent: DIRECT_SRC.includes(attributes.template)
         ? items
         : items.map((item) => (item.personImageUrl ? item : { ...item, personImageUrl: LEGACY_IMAGE })),

@@ -657,7 +657,7 @@ msgid "Codestar Framework"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid "http://codestarframework.com/"
+msgid "https://github.com/Codestar/codestar-framework"
 msgstr ""
 
 #. Description of the plugin/theme

@@ -17,6 +17,7 @@ import Settings from "./settings";
 import Template from "./template";
 import fn, { cleanAttributes } from "./functions";
 import { placeholderImage } from "./placeholder";
+import { newBlockClasses } from "./plain";
 
 // Whether a block further up in the post has the same stored id.
 const isCopy = (clientId, storedId) => {
@@ -55,6 +56,9 @@ export default function Edit(props) {
     paginationTopMargin: ptm,
     navigationTopMargin: ntm,
     sliderContent,
+    sliderSettings,
+    layout,
+    markup,
   } = attributes;
 
   // save() renders `#block-{clientId}` selectors, so the id has to be stored. An id that is
@@ -63,7 +67,7 @@ export default function Edit(props) {
   useEffect(() => {
     if (!attributes.clientId) {
       // A new block. inc/new-markup.php says what "markup" is for.
-      setAttributes({ clientId, markup: 2 });
+      setAttributes({ clientId, markup: 3, hideDesignation: false });
     } else if (attributes.clientId !== clientId && isCopy(clientId, attributes.clientId)) {
       setAttributes({ clientId });
     }
@@ -96,14 +100,22 @@ export default function Edit(props) {
     setAttributes({ sliderContent: updated });
   };
 
+  // The side margins of new blocks sit on the inner box: themes center the block with margin: auto.
+  const inner = markup >= 3;
+  const side = (value) => (!align && value ? value + "px" : undefined);
+  const columns = layout === "list" ? 1 : Math.max(1, parseInt(sliderSettings.items, 10) || 1);
+
   const blockProps = useBlockProps({
     id: "block-" + clientId,
-    className: "btstm-editor",
+    className: ["btstm-editor", ...newBlockClasses(attributes)].join(" "),
     style: {
       marginTop: sectionMarginTop + "px",
-      marginRight: !align && sectionMarginRight ? sectionMarginRight + "px" : undefined,
+      marginRight: inner ? undefined : side(sectionMarginRight),
       marginBottom: sectionMarginBottom + "px",
-      marginLeft: !align && sectionMarginLeft ? sectionMarginLeft + "px" : undefined,
+      marginLeft: inner ? undefined : side(sectionMarginLeft),
+      // The preview shows as many columns as the page.
+      "--btstm-cols": columns,
+      "--btstm-gap": Math.max(0, parseInt(sliderSettings.margin, 10) || 0) + "px",
     },
   });
 
@@ -116,6 +128,8 @@ export default function Edit(props) {
           paddingRight: sectionPaddingRight + "px",
           paddingBottom: sectionPaddingBottom + "px",
           paddingLeft: sectionPaddingLeft + "px",
+          marginRight: inner ? side(sectionMarginRight) : undefined,
+          marginLeft: inner ? side(sectionMarginLeft) : undefined,
           background: align ? sectionBackground : undefined,
         }}
       >

@@ -56,12 +56,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockMargin
-                  ? setAttributes({ sectionMarginTop: value && parseInt(value) })
+                  ? setAttributes({ sectionMarginTop: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionMarginTop: value && parseInt(value),
-                      sectionMarginRight: value && parseInt(value),
-                      sectionMarginBottom: value && parseInt(value),
-                      sectionMarginLeft: value && parseInt(value),
+                      sectionMarginTop: parseInt(value, 10) || 0,
+                      sectionMarginRight: parseInt(value, 10) || 0,
+                      sectionMarginBottom: parseInt(value, 10) || 0,
+                      sectionMarginLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -74,12 +74,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockMargin
-                  ? setAttributes({ sectionMarginRight: value && parseInt(value) })
+                  ? setAttributes({ sectionMarginRight: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionMarginTop: value && parseInt(value),
-                      sectionMarginRight: value && parseInt(value),
-                      sectionMarginBottom: value && parseInt(value),
-                      sectionMarginLeft: value && parseInt(value),
+                      sectionMarginTop: parseInt(value, 10) || 0,
+                      sectionMarginRight: parseInt(value, 10) || 0,
+                      sectionMarginBottom: parseInt(value, 10) || 0,
+                      sectionMarginLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -92,12 +92,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockMargin
-                  ? setAttributes({ sectionMarginBottom: value && parseInt(value) })
+                  ? setAttributes({ sectionMarginBottom: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionMarginTop: value && parseInt(value),
-                      sectionMarginRight: value && parseInt(value),
-                      sectionMarginBottom: value && parseInt(value),
-                      sectionMarginLeft: value && parseInt(value),
+                      sectionMarginTop: parseInt(value, 10) || 0,
+                      sectionMarginRight: parseInt(value, 10) || 0,
+                      sectionMarginBottom: parseInt(value, 10) || 0,
+                      sectionMarginLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -110,12 +110,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockMargin
-                  ? setAttributes({ sectionMarginLeft: value && parseInt(value) })
+                  ? setAttributes({ sectionMarginLeft: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionMarginTop: value && parseInt(value),
-                      sectionMarginRight: value && parseInt(value),
-                      sectionMarginBottom: value && parseInt(value),
-                      sectionMarginLeft: value && parseInt(value),
+                      sectionMarginTop: parseInt(value, 10) || 0,
+                      sectionMarginRight: parseInt(value, 10) || 0,
+                      sectionMarginBottom: parseInt(value, 10) || 0,
+                      sectionMarginLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -151,12 +151,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockPadding
-                  ? setAttributes({ sectionPaddingTop: value && parseInt(value) })
+                  ? setAttributes({ sectionPaddingTop: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionPaddingTop: value && parseInt(value),
-                      sectionPaddingRight: value && parseInt(value),
-                      sectionPaddingBottom: value && parseInt(value),
-                      sectionPaddingLeft: value && parseInt(value),
+                      sectionPaddingTop: parseInt(value, 10) || 0,
+                      sectionPaddingRight: parseInt(value, 10) || 0,
+                      sectionPaddingBottom: parseInt(value, 10) || 0,
+                      sectionPaddingLeft: parseInt(value, 10) || 0,
                     });
               }}
               min={0}
@@ -170,12 +170,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockPadding
-                  ? setAttributes({ sectionPaddingRight: value && parseInt(value) })
+                  ? setAttributes({ sectionPaddingRight: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionPaddingTop: value && parseInt(value),
-                      sectionPaddingRight: value && parseInt(value),
-                      sectionPaddingBottom: value && parseInt(value),
-                      sectionPaddingLeft: value && parseInt(value),
+                      sectionPaddingTop: parseInt(value, 10) || 0,
+                      sectionPaddingRight: parseInt(value, 10) || 0,
+                      sectionPaddingBottom: parseInt(value, 10) || 0,
+                      sectionPaddingLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -188,12 +188,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockPadding
-                  ? setAttributes({ sectionPaddingBottom: value && parseInt(value) })
+                  ? setAttributes({ sectionPaddingBottom: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionPaddingTop: value && parseInt(value),
-                      sectionPaddingRight: value && parseInt(value),
-                      sectionPaddingBottom: value && parseInt(value),
-                      sectionPaddingLeft: value && parseInt(value),
+                      sectionPaddingTop: parseInt(value, 10) || 0,
+                      sectionPaddingRight: parseInt(value, 10) || 0,
+                      sectionPaddingBottom: parseInt(value, 10) || 0,
+                      sectionPaddingLeft: parseInt(value, 10) || 0,
                     });
               }}
             />
@@ -206,12 +206,12 @@ const BSpacer = ({ props, label, enable = {}, value = {} }) => {
               min={0}
               onChange={(value) => {
                 !linkBlockPadding
-                  ? setAttributes({ sectionPaddingLeft: value && parseInt(value) })
+                  ? setAttributes({ sectionPaddingLeft: parseInt(value, 10) || 0 })
                   : setAttributes({
-                      sectionPaddingTop: value && parseInt(value),
-                      sectionPaddingRight: value && parseInt(value),
-                      sectionPaddingBottom: value && parseInt(value),
-                      sectionPaddingLeft: value && parseInt(value),
+                      sectionPaddingTop: parseInt(value, 10) || 0,
+                      sectionPaddingRight: parseInt(value, 10) || 0,
+                      sectionPaddingBottom: parseInt(value, 10) || 0,
+                      sectionPaddingLeft: parseInt(value, 10) || 0,
                     });
               }}
             />

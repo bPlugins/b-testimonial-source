@@ -9,7 +9,7 @@ export const BColor = (props) => {
   const [state, setState] = useState(value);
   return (
     <Dropdown
-      position="top center"
+      popoverProps={{ placement: "left-start", shift: true }}
       renderToggle={({ isOpen, onToggle }) => {
         return (
           <div style={{ display: "flex" }}>

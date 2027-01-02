@@ -32,9 +32,10 @@ const PanelLabel = ({ children, fontSize, height, top = "15px", bottom = "10px" 
   );
 };
 
-// What the designs can show. A setting that does nothing is not offered.
+// What the designs can show. A setting that does nothing is not offered. Blocks inserted from 1.5.2 on can hide both in every design.
 const HIDES_DESIGNATION = ["one", "two", "three", "four", "five", "eleven"];
 const HIDES_RATING = ["one", "two", "three", "four", "five"];
+export const NO_RATING = ["nine", "ten", "eleven"];
 const FIXED_NAME_SIZE = ["eleven", "fifteen"];
 const FIXED_DESIGNATION_SIZE = ["eleven", "eighteen", "nineteen"];
 
@@ -59,6 +60,7 @@ class Settings extends Component {
         paginationTopMargin,
         hideDesignation,
         hideRating,
+        markup,
       },
       setAttributes,
     } = this.props;
@@ -77,6 +79,8 @@ class Settings extends Component {
     };
 
     const isSlider = !layout || layout === "slider";
+    const canHideDesignation = markup >= 3 || HIDES_DESIGNATION.includes(template);
+    const canHideRating = markup >= 3 ? !NO_RATING.includes(template) : HIDES_RATING.includes(template);
 
     // The grid, masonry and list layouts use these two as well.
     const columns = (
@@ -103,7 +107,7 @@ class Settings extends Component {
     );
     const gap = (
       <PanelRow>
-        <label className="btstm-panel-label">{__("Margin Right", "b-testimonial")} </label>
+        <label className="btstm-panel-label">{isSlider ? __("Margin Right", "b-testimonial") : __("Space Between", "b-testimonial")} </label>
         <NumberControl value={margin} onChange={(margin) => handleSliderSettings("margin", parseInt(margin))} />
       </PanelRow>
     );
@@ -122,7 +126,7 @@ class Settings extends Component {
             },
             {
               name: "slider",
-              title: __("Slider Settings", "b-testimonial"),
+              title: isSlider ? __("Slider Settings", "b-testimonial") : __("Layout", "b-testimonial"),
               className: "slider btstmTab",
             },
             {
@@ -183,13 +187,13 @@ class Settings extends Component {
 
                           <label style={{ marginTop: 30, display: "block" }}> {__("Select Template", "b-testimonial")} </label>
                           <SelectControl value={template} onChange={(template) => setAttributes({ template, refresh: true })} options={TEMPLATE_LIST} />
-                          {HIDES_DESIGNATION.includes(template) && (
+                          {canHideDesignation && (
                             <PanelRow>
                               <label className="btstm-panel-label">{__("Hide Designation", "b-testimonial")} </label>
                               <FormToggle style={{ float: "right" }} checked={hideDesignation} onChange={() => setAttributes({ hideDesignation: !hideDesignation })} />
                             </PanelRow>
                           )}
-                          {HIDES_RATING.includes(template) && (
+                          {canHideRating && (
                             <PanelRow>
                               <label className="btstm-panel-label">{__("Hide Rating", "b-testimonial")} </label>
                               <FormToggle style={{ float: "right" }} checked={hideRating} onChange={() => setAttributes({ hideRating: !hideRating })} />
@@ -328,12 +332,16 @@ class Settings extends Component {
                             />
                           </PanelRow>
                           <BSpacer label={__("Block Margin", "b-testimonial")} props={this.props} />
-                          <PanelLabel>{__("Navigation Top Margin", "b-testimonial")} </PanelLabel>
-                          <RangeControl value={navigationTopMargin} onChange={(value) => setAttributes({ navigationTopMargin: value })} min={0} max={100} />
-                          <PanelLabel>{__("Pagination Top Margin", "b-testimonial")} </PanelLabel>
-                          <RangeControl value={paginationTopMargin} onChange={(value) => setAttributes({ paginationTopMargin: value })} min={0} max={100} />
+                          {isSlider && (
+                            <>
+                              <PanelLabel>{__("Navigation Top Margin", "b-testimonial")} </PanelLabel>
+                              <RangeControl value={navigationTopMargin} onChange={(value) => setAttributes({ navigationTopMargin: value })} min={0} max={100} />
+                              <PanelLabel>{__("Pagination Top Margin", "b-testimonial")} </PanelLabel>
+                              <RangeControl value={paginationTopMargin} onChange={(value) => setAttributes({ paginationTopMargin: value })} min={0} max={100} />
+                            </>
+                          )}
                         </PanelBody>
-                        <DefaultColorPalette setAttributes={setAttributes} color={{ ...color[template] }} template={template} colors={{ ...color }} navColor={navColor} />
+                        <DefaultColorPalette setAttributes={setAttributes} color={{ ...color[template] }} template={template} colors={{ ...color }} navColor={isSlider ? navColor : null} />
 
                         <PanelBody className="btstmFontSizePicker" title={__("Font Size", "b-testimonial")} initialOpen={false}>
                           {/* <h3>Navigation Font Size {`{ ${navFontSize} }`} </h3>

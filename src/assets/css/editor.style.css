@@ -116,13 +116,19 @@
  * Editor preview.
  *
  * The editor no longer boots a carousel, so every testimonial is laid out at once and
- * can be edited directly. This class is only ever present in the editor.
+ * can be edited directly, in the columns and with the space of the block settings.
+ * This class is only ever present in the editor.
  */
 .btstm-editor .bTestimonial {
   display: grid !important;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(var(--btstm-cols, 1), minmax(0, 1fr));
+  gap: var(--btstm-gap, 16px);
   overflow: visible !important;
+}
+@media (max-width: 600px) {
+  .btstm-editor .bTestimonial {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .btstm-editor .bTestimonial > .item,
 .btstm-editor .bTestimonial > .testimonial {

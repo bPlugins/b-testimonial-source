@@ -656,8 +656,8 @@ msgid "Codestar Framework"
 msgstr "Codestar Framework"
 
 #. Plugin URI of the plugin/theme
-msgid "http://codestarframework.com/"
-msgstr "http://codestarframework.com/"
+msgid "https://github.com/Codestar/codestar-framework"
+msgstr "https://github.com/Codestar/codestar-framework"
 
 #. Description of the plugin/theme
 msgid "A Simple and Lightweight WordPress Option Framework for Themes and Plugins"

@@ -1905,3 +1905,135 @@
     padding: 20px 25px 20px 25px;
   }
 }
+
+/**
+ * New blocks and shortcodes, from 1.5.2 on. Older pages carry neither these classes nor the
+ * btstm- names, so they look as they always did. .btstm-new marks a new block in the editor,
+ * where the designs still use the plain names.
+ */
+.btstm-hide-designation :is(.post, .btstm-post),
+.btstm-hide-rating :is(.testimonial-rating, .btstm-testimonial-rating) {
+  display: none !important;
+}
+/* The stars of design 7 took the colour and size of its quote sign. */
+.bts-t7 .btstm-testimonial .btstm-testimonial-rating svg.btstm-icon,
+.btstm-new .bts-t7 .testimonial .testimonial-rating svg.icon {
+  color: inherit;
+  font-size: inherit;
+  opacity: 1;
+  margin: 0 2px;
+}
+/* Five stars fit under the photo of design 12. */
+.bts-t12 .btstm-testimonial .btstm-pic .btstm-testimonial-rating ul,
+.btstm-new .bts-t12 .testimonial .pic .testimonial-rating ul {
+  white-space: nowrap;
+}
+.bts-t12 .btstm-testimonial .btstm-pic .btstm-testimonial-rating svg.btstm-icon,
+.btstm-new .bts-t12 .testimonial .pic .testimonial-rating svg.icon {
+  width: 16px;
+  height: 16px;
+}
+/* The stars of design 1 sit in the middle, like the name. */
+.bts-t1 .btstm-testimonial-rating ul.btstm-d-flex {
+  justify-content: center;
+}
+/* The stars of design 20 sit in the middle, under the name box. Only new blocks and the shortcode have them. */
+.bts-t20 :is(.testimonial-rating, .btstm-testimonial-rating) {
+  padding: 15px 0;
+  text-align: center;
+}
+.bts-t20 :is(.testimonial-rating, .btstm-testimonial-rating) ul {
+  justify-content: center;
+}
+/* The border of the photo of design 18 covered the name. */
+.bts-t18 .btstm-testimonial .btstm-pic,
+.btstm-new .bts-t18 .testimonial .pic {
+  box-sizing: border-box;
+}
+/* Narrow cards: the photo on top, the parts of the wide designs below each other. */
+:is(.btstm-compact.bts-t18, .btstm-compact .bts-t18) :is(.testimonial, .btstm-testimonial) {
+  display: block;
+  border-radius: 40px;
+  margin: 75px 15px 0;
+  padding: 85px 20px 30px;
+}
+:is(.btstm-compact.bts-t18, .btstm-compact .bts-t18) :is(.testimonial .pic, .btstm-testimonial .btstm-pic) {
+  width: 150px;
+  height: 150px;
+  top: -75px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: none;
+}
+:is(.btstm-compact.bts-t18, .btstm-compact .bts-t18) :is(.testimonial .testimonial-title, .btstm-testimonial .btstm-testimonial-title) {
+  width: 100%;
+  float: none;
+  border-right: 0;
+  padding: 0 0 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+}
+:is(.btstm-compact.bts-t18, .btstm-compact .bts-t18) :is(.testimonial .description, .btstm-testimonial .btstm-description) {
+  width: 100%;
+  padding: 15px 0 0;
+}
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial, .btstm-testimonial) {
+  padding: 0;
+  border: 0;
+}
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial, .btstm-testimonial)::before,
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial, .btstm-testimonial)::after {
+  border: 0;
+}
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial .pic, .btstm-testimonial .btstm-pic) {
+  /* The block writes position: absolute on the photo itself. */
+  position: relative !important;
+  top: 0;
+  left: 0;
+  transform: none;
+}
+:is(.btstm-compact.bts-t12, .btstm-compact .bts-t12) :is(.testimonial, .btstm-testimonial) {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+:is(.btstm-compact.bts-t12, .btstm-compact .bts-t12) :is(.testimonial .pic, .btstm-testimonial .btstm-pic) {
+  float: none;
+  margin: 0 auto 35px;
+}
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial .description, .btstm-testimonial .btstm-description) {
+  margin-top: 15px;
+}
+:is(.btstm-compact.bts-t19, .btstm-compact .bts-t19) :is(.testimonial .description svg, .btstm-testimonial .btstm-description svg) {
+  position: static;
+  display: block;
+  margin-bottom: 10px;
+}
+@media only screen and (max-width: 767px) {
+  /* The same for design 18 on phones: the photo showed cut off, the name beside the review. */
+  .bts-t18 .btstm-testimonial,
+  .btstm-new .bts-t18 .testimonial {
+    display: block;
+    padding: 100px 30px 30px;
+  }
+  .bts-t18 .btstm-testimonial .btstm-pic,
+  .btstm-new .bts-t18 .testimonial .pic {
+    top: -90px;
+    transform: none;
+  }
+  .bts-t18 .btstm-testimonial .btstm-testimonial-title,
+  .btstm-new .bts-t18 .testimonial .testimonial-title {
+    padding: 0 0 10px;
+  }
+  .bts-t18 .btstm-testimonial .btstm-description,
+  .btstm-new .bts-t18 .testimonial .description {
+    padding: 15px 0 0;
+  }
+  /* The photo of design 19 stood over the review. */
+  .bts-t19 .btstm-testimonial .btstm-pic,
+  .btstm-new .bts-t19 .testimonial .pic {
+    position: relative !important;
+    transform: none;
+  }
+}

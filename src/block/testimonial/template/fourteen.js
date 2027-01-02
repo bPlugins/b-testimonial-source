@@ -1,6 +1,7 @@
 const { Component } = wp.element;
 import componentForEdit from "./child/editSingleComponent";
 import componentForSave from "./child/saveSingleComponent";
+import { showDash } from "../plain";
 
 class Edit extends Component {
   render() {
@@ -30,8 +31,10 @@ class Edit extends Component {
                 image={personImageUrl}
               />
               <PersonName value={personName} onChange={(name) => onChange(index, "personName", name)} />
-              <span style={{ color: personNameColor }}> - </span>
+              {showDash(this.props.attributes, designation) && <span style={{ color: personNameColor }}> - </span>}
               <Designation value={designation} onChange={(post) => onChange(index, "designation", post)} />
+              {/* Blocks inserted from 1.5.2 on show the stars, as the shortcode does. */}
+              {this.props.attributes.markup >= 3 && <Rating value={ratingStar} onChange={(rating) => onChange(index, "ratingStar", rating)} />}
               <RemoveButton
                 index={index}
                 array={sliderContent}
@@ -71,8 +74,9 @@ const SaveV1 = ({ props }) => {
               image={personImageUrl}
             />
             <PersonName value={personName} />
-            <span style={{ color: personNameColor }}> - </span>
+            {showDash(props.attributes, designation, true) && <span style={{ color: personNameColor }}> - </span>}
             <Designation value={designation} />
+            {props.attributes.markup >= 3 && <Rating value={ratingStar} id="bTestimonialRating" />}
           </div>
         ))}
       </div>

@@ -568,7 +568,7 @@ function btstm_submission_form_shortcode( $atts ) {
 	// The rating stars come from the shared sprite.
 	BTSTM::need_star_sprite();
 
-	return ob_get_clean();
+	return btstm_escape_brackets( ob_get_clean() );
 }
 
 add_shortcode( 'b_testimonial_form', 'btstm_submission_form_shortcode' );

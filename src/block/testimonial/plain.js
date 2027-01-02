@@ -102,3 +102,30 @@ export const asAuthor = (element, { keepCss, keepDisplay }) =>
     },
     removedStyle(keepDisplay)
   );
+
+// Classes of a block inserted from 1.5.2 on. inc/block-markup.php adds the same on the page.
+export const newBlockClasses = ({ markup, layout, sliderSettings = {}, hideDesignation, hideRating }) => {
+  if (!(markup >= 3)) {
+    return [];
+  }
+
+  const names = ["btstm-new"];
+
+  if (hideDesignation) {
+    names.push("btstm-hide-designation");
+  }
+
+  if (hideRating) {
+    names.push("btstm-hide-rating");
+  }
+
+  // Cards next to each other are narrow: the wide designs stack their parts.
+  if (layout !== "list" && (parseInt(sliderSettings.items, 10) || 1) > 1) {
+    names.push("btstm-compact");
+  }
+
+  return names;
+};
+
+// Designs 10 and 14 put a dash between name and designation. New blocks leave it out with no designation to show.
+export const showDash = (attributes, designation, saved) => !(attributes.markup >= 3) || (!attributes.hideDesignation && (!saved || !!designation));

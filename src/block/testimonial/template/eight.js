@@ -23,7 +23,7 @@ class Edit extends Component {
     return (
       <Fragment>
         <style>
-          {`#block-${clientId} #bts8 .testimonial:hover,#block-${clientId} #bts8 .testimonial:hover .testimonial-content {border-color: ${footerBoxHoverBackground};} #block-${clientId} .testimonial .testimonial-content:after {background: ${footerBoxHoverBackground}} #block-${clientId} testimonial:hover .pic {background: ${footerBoxHoverBackground};}#block-${clientId} #bts8 .testimonial:hover h3.title {color: ${nameHoverColor} !important;}#block-${clientId} #bts8 .testimonial:hover span.post {color: ${designationHoverColor} !important;}`}
+          {`#block-${clientId} .bts-t8 .testimonial:hover,#block-${clientId} .bts-t8 .testimonial:hover .testimonial-content {border-color: ${footerBoxHoverBackground};} #block-${clientId} .testimonial .testimonial-content:after {background: ${footerBoxHoverBackground}} #block-${clientId} .testimonial:hover .pic {background: ${footerBoxHoverBackground};}#block-${clientId} .bts-t8 .testimonial:hover h3.title {color: ${nameHoverColor} !important;}#block-${clientId} .bts-t8 .testimonial:hover span.post {color: ${designationHoverColor} !important;}`}
         </style>
         <div className={"bts-t8 owl-carousel bTestimonial " + navPosition}>
           {sliderContent.map(({ personImageUrl, personName, designation, reviewContent, ratingStar }, index) => (

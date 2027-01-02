@@ -159,17 +159,3 @@
   outline: 2px solid var(--btstm-primary, #0b81ee);
   outline-offset: 2px;
 }
-
-/* Admin list column ------------------------------------------------------- */
-
-.bts-source--visitor {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: #fff;
-  background: var(--btstm-primary, #0b81ee);
-}

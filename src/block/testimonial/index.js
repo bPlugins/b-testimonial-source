@@ -101,6 +101,13 @@ const deprecated = [
   );
 });
 
+// A block with only its comment, as the dashboard button "Create a testimonial page" makes it.
+deprecated.push({
+  attributes: metadata.attributes,
+  supports: metadata.supports,
+  save: () => null,
+});
+
 registerBlockType(metadata, {
   edit: Edit,
   save: Save,

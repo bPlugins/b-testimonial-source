@@ -106,7 +106,7 @@ function btstm_normalise_block_markup( $block_content, $block ) {
 		$block_content = preg_replace( '/class="([^"]*\bowl-carousel\b)/', 'class="btstm-slider $1', $block_content, 1 );
 	} else {
 		wp_enqueue_style( 'btstm-layout' );
-		$block_content = btstm_block_layout_markup( $block_content );
+		$block_content = btstm_block_layout_markup( $block_content, count( (array) ( $block['attrs']['sliderContent'] ?? array() ) ) );
 	}
 
 	if ( false !== strpos( $block_content, 'dashicons-star-' ) ) {
@@ -143,7 +143,8 @@ function btstm_normalise_block_markup( $block_content, $block ) {
  * @return string
  */
 function btstm_restore_block_styles( $html, $attrs ) {
-	if ( false !== strpos( $html, '<style' ) || ! preg_match( '/<div id="content-([\w-]*)"/', $html, $found ) ) {
+	// The id is the one the editor gives every block. An id typed by hand never ends up in a selector.
+	if ( false !== strpos( $html, '<style' ) || ! preg_match( '/<div id="content-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"/', $html, $found ) ) {
 		return $html;
 	}
 
@@ -157,13 +158,16 @@ function btstm_restore_block_styles( $html, $attrs ) {
 
 	$template = is_string( $attrs['template'] ?? '' ) ? $attrs['template'] ?? '' : '';
 	$colors   = array( 'section' => $attrs['sectionBackground'] ?? '' ) + (array) ( $attrs['navColor'] ?? array() ) + (array) ( $attrs['color'][ $template ] ?? array() );
-	$scope    = '#block-' . $found[1];
+	// Not the id in the HTML: a Contributor can type the id of another block on the page.
+	// :is() keeps the weight an id has.
+	$own      = wp_unique_id( 'btstm-own-' );
+	$scope    = ':is(#btstm-own,.' . $own . ')';
 	$css      = '@ .owl-nav .owl-next:before,@ .owl-nav .owl-prev:before{color:{navigationColor};background:{navigationBackground}}'
 		. '@ .owl-nav .owl-next:hover:before,@ .owl-nav .owl-prev:hover:before{color:{navigationHoverColor};background:{navigationHoverBackground}}'
 		. '@ .bTestimonial h3{color:{personNameColor} !important;font-size:{nameFontSize}px !important}'
 		. '@ .bTestimonial span.post{color:{designationColor} !important;font-size:{designationFontSize}px !important}'
 		. '@ .bTestimonial .description p{color:{reviewContentColor} !important;font-size:{contentFontSize}px !important}'
-		. '#content-' . $found[1] . '{background:{section}}'
+		. '@>[id^="content-"]{background:{section}}'
 		. ( btstm_block_design_css()[ $template ] ?? '' );
 
 	foreach ( array( 'dots' => 'paginationTopMargin', 'nav' => 'navigationTopMargin' ) as $part => $key ) {
@@ -255,8 +259,12 @@ function btstm_restore_block_styles( $html, $attrs ) {
 
 	$tags = new WP_HTML_Tag_Processor( $html );
 
-	if ( $tags->next_tag( array( 'class_name' => 'bTestimonialSettings' ) ) && null === $tags->get_attribute( 'settings' ) ) {
-		$tags->set_attribute( 'settings', wp_json_encode( $slider ) );
+	if ( $tags->next_tag( array( 'class_name' => 'bTestimonialSettings' ) ) ) {
+		$tags->add_class( $own );
+
+		if ( null === $tags->get_attribute( 'settings' ) ) {
+			$tags->set_attribute( 'settings', wp_json_encode( $slider ) );
+		}
 	}
 
 	return $tags->get_updated_html();
@@ -309,10 +317,11 @@ function btstm_block_design_css() {
  * Put the grid, masonry or list on the element that holds the testimonials. The block saves
  * it on its outer wrapper, where it cannot make columns.
  *
- * @param string $html Block HTML.
+ * @param string $html  Block HTML.
+ * @param int    $count Number of testimonials.
  * @return string
  */
-function btstm_block_layout_markup( $html ) {
+function btstm_block_layout_markup( $html, $count = 0 ) {
 	$tags = new WP_HTML_Tag_Processor( $html );
 
 	if ( ! $tags->next_tag( array( 'class_name' => 'bts-layout' ) ) || ! preg_match( '/bts-layout--(grid|masonry|list)/', (string) $tags->get_attribute( 'class' ), $layout ) ) {
@@ -323,6 +332,11 @@ function btstm_block_layout_markup( $html ) {
 	$columns  = max( 1, absint( $settings['items'] ?? 1 ) );
 
 	$tags->remove_class( $layout[0] );
+
+	// Columns of the browser split the items unevenly when there are no more items than columns.
+	if ( 'bts-layout--masonry' === $layout[0] && $count && $count <= $columns ) {
+		$layout[0] = 'bts-layout--grid';
+	}
 
 	if ( ! $tags->next_tag( array( 'class_name' => 'bTestimonial' ) ) ) {
 		return $html;

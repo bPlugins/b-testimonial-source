@@ -38,7 +38,7 @@ export const dashboardInfo = (info) => {
     },
     startButton: {
       label: __("Create a testimonial page", "b-testimonial"),
-      url: `${adminUrl}post-new.php?post_type=page&title=${encodeURIComponent("Testimonials")}&content=${encodeURIComponent(
+      url: `${adminUrl}post-new.php?post_type=page&title=${encodeURIComponent(__("Testimonials", "b-testimonial"))}&content=${encodeURIComponent(
         "<!-- wp:bplugins/b-testimonial /-->"
       )}&nonce=${newPageNonce}`,
     },

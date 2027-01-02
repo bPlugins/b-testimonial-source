@@ -116,12 +116,25 @@ function btstm_build_testimonial_schema( $reviews ) {
 		);
 	}
 
-	$data = apply_filters( 'btstm_schema_data', $data, $reviews );
+	return btstm_schema_script( apply_filters( 'btstm_schema_data', $data, $reviews ) );
+}
 
-	return wp_get_inline_script_tag(
-		wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
-		array( 'type' => 'application/ld+json' )
+/**
+ * JSON-LD script tag. Square brackets inside the texts become escapes, so they never run as a shortcode.
+ *
+ * @param array $data Structured data.
+ * @return string
+ */
+function btstm_schema_script( $data ) {
+	$json = preg_replace_callback(
+		'/"(?:[^"\\\\]|\\\\.)*"/',
+		static function ( $text ) {
+			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
+		},
+		(string) wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE )
 	);
+
+	return wp_get_inline_script_tag( $json, array( 'type' => 'application/ld+json' ) );
 }
 
 /**

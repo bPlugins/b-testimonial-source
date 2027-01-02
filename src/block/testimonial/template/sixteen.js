@@ -36,6 +36,8 @@ class Edit extends Component {
               />
               <PersonName value={personName} onChange={(name) => onChange(index, "personName", name)} />
               <Designation value={designation} onChange={(post) => onChange(index, "designation", post)} />
+              {/* Blocks inserted from 1.5.2 on show the stars, as the shortcode does. */}
+              {this.props.attributes.markup >= 3 && <Rating value={ratingStar} onChange={(rating) => onChange(index, "ratingStar", rating)} />}
               <ReviewContent value={reviewContent} onChange={(c) => onChange(index, "reviewContent", c)} />
               <RemoveButton
                 index={index}
@@ -78,6 +80,7 @@ const SaveV1 = ({ props }) => {
             <PersonImage image={personImageUrl} style={{ position: "absolute" }} />
             <PersonName value={personName} />
             <Designation value={designation} />
+            {props.attributes.markup >= 3 && <Rating value={ratingStar} id="bTestimonialRating" />}
             <ReviewContent value={reviewContent} />
           </div>
         ))}

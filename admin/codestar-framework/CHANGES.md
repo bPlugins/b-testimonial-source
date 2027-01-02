@@ -1,6 +1,6 @@
 # Changes from Codestar Framework 2.3.1
 
-This copy is based on Codestar Framework 2.3.1, Premium edition (https://codestarframework.com/), licensed GPLv2. bPlugins changed it in 2026 so it can ship in plugins hosted on WordPress.org. Every modified file carries a one-line notice that points here.
+This copy is based on Codestar Framework 2.3.1, Premium edition (its original site is no longer online; free edition: https://github.com/Codestar/codestar-framework), licensed GPLv2. bPlugins changed it in 2026 so it can ship in plugins hosted on WordPress.org. Every modified file carries a one-line notice that points here.
 
 ## Removed
 

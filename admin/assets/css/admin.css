@@ -257,6 +257,18 @@
   box-shadow: inset 0 -2px 0 0 var(--btstm-primary, #0b81ee);
 }
 
+/* Who sent a testimonial, in the list. */
+.bts-source--visitor {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: var(--btstm-primary, #0b81ee);
+}
+
 /* A shortcode has no visibility, date or draft to set. */
 .post-type-btsshortcode #misc-publishing-actions,
 .post-type-btsshortcode #minor-publishing-actions {

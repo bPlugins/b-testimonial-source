@@ -342,10 +342,6 @@ class BTSTM_Shortcode {
 		 * stylesheet targets .bts-tN and .item, neither of which changes, so the
 		 * designs render identically in all four layouts.
 		 */
-		$layout_class = 'slider' === $layout
-			? 'btstm-shortcode btstm-slider owl-carousel owl-theme'
-			: 'btstm-shortcode bts-layout bts-layout--' . $layout;
-
 		// The responsive column counts drive the slider; reuse them for the static
 		// layouts so one setting controls every layout.
 		$columns = (array) $this->get_option(
@@ -358,6 +354,20 @@ class BTSTM_Shortcode {
 				'left'   => '1',
 			)
 		);
+
+		// Columns of the browser split the items unevenly when there are no more items than columns.
+		if ( 'masonry' === $layout && $query->post_count <= max( 1, (int) ( $columns['top'] ?? 1 ) ) ) {
+			$layout = 'grid';
+		}
+
+		$layout_class = 'slider' === $layout
+			? 'btstm-shortcode btstm-slider owl-carousel owl-theme'
+			: 'btstm-shortcode bts-layout bts-layout--' . $layout;
+
+		// Cards next to each other are narrow: the wide designs of new shortcodes stack their parts.
+		if ( $is_new && 'list' !== $layout && (int) ( $columns['top'] ?? 1 ) > 1 ) {
+			$layout_class .= ' btstm-compact';
+		}
 
 		$column_css = '';
 
@@ -429,6 +439,8 @@ class BTSTM_Shortcode {
 			$html      = btstm_new_markup( $html, $photo );
 			$this->css = btstm_prefix_css( $this->css );
 		}
+
+		$html = btstm_escape_brackets( $html );
 
 		ob_start();
 		$this->enqueue_css( $sid );

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2027-01-02T02:29:05+00:00\n"
+"POT-Creation-Date: 2027-01-02T05:28:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonial\n"
@@ -265,6 +265,7 @@ msgstr ""
 
 #: assets_cpt.php:98
 #: inc/Integrations/Elementor/SliderWidget.php:45
+#: dist/admin.js:1
 msgid "Testimonials"
 msgstr ""
 
@@ -433,107 +434,107 @@ msgstr ""
 msgid "Import / Export"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:179
+#: inc/Admin/ImportExport.php:189
 msgid "Row has neither a name nor any review text."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:320
+#: inc/Admin/ImportExport.php:335
 msgid "You are not allowed to export testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:368
+#: inc/Admin/ImportExport.php:383
 msgid "The file is empty."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:410
+#: inc/Admin/ImportExport.php:425
 msgid "No \"name\" or \"content\" column found. The first row must be a header row."
 msgstr ""
 
 #. translators: 1: line number, 2: reason.
-#: inc/Admin/ImportExport.php:442
+#: inc/Admin/ImportExport.php:457
 msgid "Line %1$d skipped: %2$s"
 msgstr ""
 
 #. translators: 1: line number, 2: the date in the file.
-#: inc/Admin/ImportExport.php:452
+#: inc/Admin/ImportExport.php:467
 msgid "Line %1$d: the date \"%2$s\" was not understood, today is used. Write dates as 2026-12-31."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:499
-#: inc/Admin/ImportExport.php:644
+#: inc/Admin/ImportExport.php:514
+#: inc/Admin/ImportExport.php:659
 msgid "You are not allowed to import testimonials."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:505
+#: inc/Admin/ImportExport.php:520
 msgid "No file was uploaded."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:514
+#: inc/Admin/ImportExport.php:529
 msgid "That file is not a CSV."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:549
+#: inc/Admin/ImportExport.php:564
 msgid "Unknown source plugin."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:696
+#: inc/Admin/ImportExport.php:711
 msgid "Import / Export Testimonials"
 msgstr ""
 
 #. translators: 1: number imported, 2: number skipped.
-#: inc/Admin/ImportExport.php:704
+#: inc/Admin/ImportExport.php:719
 msgid "Imported %1$s testimonials. Skipped %2$s."
 msgstr ""
 
 #. translators: %s: number already migrated.
-#: inc/Admin/ImportExport.php:714
+#: inc/Admin/ImportExport.php:729
 msgid "%s was brought over by an earlier migration and was left alone."
 msgid_plural "%s were brought over by an earlier migration and were left alone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Admin/ImportExport.php:728
+#: inc/Admin/ImportExport.php:743
 msgid "Export"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:730
-msgid "Download every testimonial as a CSV file - a backup, or a way to bulk-edit them in a spreadsheet and import them back."
+#: inc/Admin/ImportExport.php:745
+msgid "Download every testimonial as a CSV file - a backup, or a list for another site. Importing it here adds every testimonial again and leaves the old ones in place."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:734
+#: inc/Admin/ImportExport.php:749
 msgid "Download CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:740
+#: inc/Admin/ImportExport.php:755
 msgid "Import from CSV"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:743
+#: inc/Admin/ImportExport.php:758
 msgid "The first row must be a header row. Recognised columns:"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:746
+#: inc/Admin/ImportExport.php:761
 msgid "Column order does not matter and unknown columns are ignored. Separate several categories with a vertical bar: Hosting|Support"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:751
+#: inc/Admin/ImportExport.php:766
 msgid "Import"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:757
+#: inc/Admin/ImportExport.php:772
 msgid "Move from another plugin"
 msgstr ""
 
-#: inc/Admin/ImportExport.php:760
+#: inc/Admin/ImportExport.php:775
 msgid "No testimonials from Strong Testimonials or Real Testimonials were found on this site."
 msgstr ""
 
-#: inc/Admin/ImportExport.php:762
+#: inc/Admin/ImportExport.php:777
 msgid "Nothing is changed or deleted in the other plugin - this only makes copies."
 msgstr ""
 
 #. translators: 1: plugin name, 2: number of testimonials.
-#: inc/Admin/ImportExport.php:772
+#: inc/Admin/ImportExport.php:787
 msgid "Import %1$s testimonials from %2$s"
 msgstr ""
 
@@ -2205,6 +2206,10 @@ msgstr ""
 
 #: dist/blocks.js:1
 msgid "Testimonial Column { %d }"
+msgstr ""
+
+#: dist/blocks.js:1
+msgid "Space Between"
 msgstr ""
 
 #: dist/blocks.js:1

@@ -45,26 +45,39 @@ export function testimonialStyle(navColor, contentColor, fontSize, sectionBackgr
 }
 
 export function modifySliderSettings(settings) {
+  // Missing in a block typed by hand.
+  const wide = (settings.responsive && settings.responsive[576]) || {};
+
   for (let property in settings) {
     if (settings[property] == "off") {
       settings[property] = false;
-      Object.assign(settings.responsive[576], { [property]: false });
+      Object.assign(wide, { [property]: false });
     }
     if (settings[property] == "on") {
       settings[property] = true;
-      Object.assign(settings.responsive[576], { [property]: true });
+      Object.assign(wide, { [property]: true });
     }
     if (settings[property] == "mobile") {
       settings[property] == false;
-      Object.assign(settings.responsive[576], { [property]: true });
+      Object.assign(wide, { [property]: true });
     }
   }
 
   return settings;
 }
 
-// A block typed by hand can hold empty entries, which would crash the editor.
-export const validItems = (items) => (Array.isArray(items) ? items : []).filter((item) => item && typeof item === "object");
+// A block typed by hand can hold empty entries, or lists where texts belong. Both would crash the editor.
+export const validItems = (items) =>
+  (Array.isArray(items) ? items : [])
+    .filter((item) => item && typeof item === "object")
+    .map((item) =>
+      Object.values(item).some((value) => value && typeof value === "object")
+        ? Object.fromEntries(Object.entries(item).filter(([, value]) => !value || typeof value !== "object"))
+        : item
+    );
+
+// It can also miss the colours of the chosen design.
+export const validColor = ({ color, template }) => ({ ...color, [template]: (color && color[template]) || {} });
 
 const CSS_ATTRIBUTES = /^(clientId|color|navColor|sectionBackground|\w+FontSize|section(Margin|Padding)\w+|(navigation|pagination)TopMargin)$/;
 
@@ -82,6 +95,7 @@ const cleanCss = (value) => {
  */
 export const cleanAttributes = (attributes) => ({
   ...Object.fromEntries(Object.entries(attributes).map(([key, value]) => [key, CSS_ATTRIBUTES.test(key) ? cleanCss(value) : value])),
+  color: validColor({ color: cleanCss(attributes.color), template: attributes.template }),
   sliderContent: validItems(attributes.sliderContent),
 });
 

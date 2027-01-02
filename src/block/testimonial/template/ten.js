@@ -1,6 +1,7 @@
 const { Component, Fragment } = wp.element;
 import componentForEdit from "./child/editSingleComponent";
 import componentForSave from "./child/saveSingleComponent";
+import { showDash } from "../plain";
 
 class Edit extends Component {
   render() {
@@ -39,7 +40,7 @@ class Edit extends Component {
               <ReviewContent value={reviewContent} onChange={(c) => onChange(index, "reviewContent", c)} />
               <div className="testimonial-profile">
                 <PersonName value={personName} onChange={(name) => onChange(index, "personName", name)} />
-                {" - "}
+                {showDash(this.props.attributes, designation) && " - "}
                 <Designation value={designation} onChange={(post) => onChange(index, "designation", post)} />
               </div>
               <RemoveButton
@@ -89,7 +90,7 @@ const SaveV1 = ({ props }) => {
             <ReviewContent value={reviewContent} />
             <div className="testimonial-profile">
               <PersonName value={personName} />
-              {" - "}
+              {showDash(props.attributes, designation, true) && " - "}
               <Designation value={designation} />
             </div>
           </div>

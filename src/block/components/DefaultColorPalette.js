@@ -62,14 +62,16 @@ class DefaultColorPalette extends Component {
             </PanelRow>
           ))}
         </PanelBody>
-        <PanelBody title={__("Navigation Color", "b-testimonial")} initialOpen={false}>
-          {Object.entries(navColor).map(([property, color]) => (
-            <PanelRow>
-              <PanelLabel>{LABELS[property] || property}</PanelLabel>
-              <BColor label={LABELS[property] || property} value={color} onChange={(color) => this.saveNavPickColor(property, color)} />
-            </PanelRow>
-          ))}
-        </PanelBody>
+        {navColor && (
+          <PanelBody title={__("Navigation Color", "b-testimonial")} initialOpen={false}>
+            {Object.entries(navColor).map(([property, color]) => (
+              <PanelRow>
+                <PanelLabel>{LABELS[property] || property}</PanelLabel>
+                <BColor label={LABELS[property] || property} value={color} onChange={(color) => this.saveNavPickColor(property, color)} />
+              </PanelRow>
+            ))}
+          </PanelBody>
+        )}
       </div>
     );
   }
