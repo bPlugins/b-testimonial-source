@@ -52,7 +52,7 @@ Already using Strong Testimonials or Real Testimonials? **Testimonial > Import /
 * Gutenberg block with live preview
 * Shortcode generator with a visual settings panel
 * Responsive columns in the shortcode: set how many testimonials show on desktop, laptop, tablet and mobile
-* Star ratings, photo, name and job title. The shortcode can hide each of them, the block can hide the job title and the rating in designs 1 to 5
+* Star ratings, photo, name and job title. The shortcode can hide each of them, new blocks can hide the job title and the rating in every design that has them
 * Colour settings, and font sizes for the name, job title and review in the block
 * Autoplay, loop, mouse drag, touch/swipe, pause-on-hover, navigation arrows and dots
 * Read more / read less for long reviews, also with Bangla, Arabic and other scripts
@@ -153,7 +153,7 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Removed: the "Upgrade" buttons on the dashboard. There is no Pro version.
 * Security: exported CSV files can no longer run formulas when opened in a spreadsheet.
 * Security: a testimonial with a password no longer appears in sliders, grids or the rating summary.
-* Security: square brackets in a testimonial sent from the form can no longer run as a shortcode in page builders.
+* Security: square brackets in a testimonial sent from the form, also when written as HTML codes, can no longer run as a shortcode in page builders.
 * Security: the block builds its styles only for the block ids the editor gives, and each block gets its own, so a block cannot change the colors of another block.
 * Security: a testimonial with a password is exported and moved from another plugin as private, and the password is not written into the file.
 * Security: the submission form now limits each visitor to five testimonials in ten minutes and does not store the same submission again when the page is reloaded.
@@ -184,7 +184,7 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: with the grid, masonry and list layouts, the block settings show a "Layout" tab and no slider navigation settings.
 * Fixed: a masonry with no more testimonials than columns fills every column.
 * Fixed: the "Create a testimonial page" button gives the page a title that can be translated.
-* Fixed: new blocks can hide the designation and the rating in every design, show the stars in designs 13, 14, 16, 17, 20 and 21 as the shortcode does, use the left and right block margins, and leave out the dash of designs 10 and 14 when there is no designation.
+* Fixed: new blocks can hide the designation and the rating in every design, show the stars in designs 13, 14, 16, 17, 20 and 21 as the shortcode does, use the left and right block margins, and leave out the dash of designs 5, 10 and 14 when there is no designation. New shortcodes of designs 5 and 14 leave it out too.
 * Fixed: in new blocks and shortcodes, the stars of design 7 are yellow, five stars fit under the photo of design 12, the photo of design 18 no longer covers the name, designs 12, 18 and 19 fit in narrow columns, the stars of shortcode design 1 and design 20 are centered, and the name and job of shortcode design 20 no longer overlap.
 * Added: the shortcode has color settings for all 21 designs. The colors of your pages stay as they are.
 * Added: a testimonial can be removed in the block editor in every design, not only in six of them.
@@ -204,6 +204,12 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Fixed: CSV files from Excel can be imported with semicolons or tabs, accents and dates such as 25/12/2025.
 * Fixed: the hover colors of design 8 work in the block and show in the editor.
 * Fixed: the stars of the rating summary have their normal size, and its structured data shows an "&" in the site name right.
+* Fixed: the stars in the editor have the same size as on the page, so five stars fit in a column as they do there.
+* Fixed: in a slider with Loop, every testimonial on screen can be clicked, and the arrows work again after the window size changes.
+* Fixed: upright photos in design 3 are round again, as before 1.5.2.
+* Fixed: in new blocks and shortcodes, a short review no longer cuts off the stars of design 12, and a long name no longer covers the stars of design 5.
+* Fixed: a very long review no longer empties the structured data of the page, and new blocks leave a hidden job title or rating out of it.
+* Fixed: a CSV row with an unknown status waits for approval instead of going online.
 * Fixed: a slider in a closed tab, accordion or popup shows its testimonials when it is opened.
 * Fixed: the "Create a testimonial page" button opens a working block.
 * Fixed: a block with missing or wrong settings no longer stops the editor.

@@ -144,8 +144,9 @@
 /* Star rating control in the editor.
    The frontend reads its colour from .testimonial-rating; the editor wraps each star
    in a wp.components Button, which brings its own padding and hover chrome. */
-.btstm-editor .bts-star-button {
+.btstm-editor .bts-star-button.components-button {
   padding: 0;
+  border: 0;
   min-width: 0;
   height: auto;
   background: none;

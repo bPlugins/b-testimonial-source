@@ -171,7 +171,9 @@
 .bts-t3 .item .client-image img,
 .bts-t3 .btstm-item .btstm-client-image img {
   border-radius: 50%;
+  width: 100%;
   height: 100px;
+  object-fit: cover;
 }
 .bts-t3 .testimonial-rating ul,
 .bts-t3 .btstm-testimonial-rating ul {
@@ -1923,7 +1925,11 @@
   opacity: 1;
   margin: 0 2px;
 }
-/* Five stars fit under the photo of design 12. */
+/* Five stars fit under the photo of design 12, and a short review does not cut them off. */
+.bts-t12 .btstm-testimonial,
+.btstm-new .bts-t12 .testimonial {
+  display: flow-root;
+}
 .bts-t12 .btstm-testimonial .btstm-pic .btstm-testimonial-rating ul,
 .btstm-new .bts-t12 .testimonial .pic .testimonial-rating ul {
   white-space: nowrap;
@@ -1932,6 +1938,27 @@
 .btstm-new .bts-t12 .testimonial .pic .testimonial-rating svg.icon {
   width: 16px;
   height: 16px;
+}
+/* The name box of design 5 stands below the stars, also with a long name in a narrow card. */
+.bts-t5 .btstm-testimonial,
+.btstm-new .bts-t5 .testimonial {
+  padding-bottom: 0;
+}
+.bts-t5 .btstm-testimonial .btstm-title,
+.btstm-new .bts-t5 .testimonial .title {
+  display: table;
+  position: relative;
+  bottom: auto;
+  left: 50%;
+  right: auto;
+  margin: 20px 0 -22px;
+  transform: translateX(-50%);
+}
+@media only screen and (max-width: 479px) {
+  .bts-t5 .btstm-testimonial .btstm-title,
+  .btstm-new .bts-t5 .testimonial .title {
+    margin-top: 10px;
+  }
 }
 /* The stars of design 1 sit in the middle, like the name. */
 .bts-t1 .btstm-testimonial-rating ul.btstm-d-flex {

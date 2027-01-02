@@ -127,7 +127,7 @@ function btstm_build_testimonial_schema( $reviews ) {
  */
 function btstm_schema_script( $data ) {
 	$json = preg_replace_callback(
-		'/"(?:[^"\\\\]|\\\\.)*"/',
+		'/"(?:[^"\\\\]++|\\\\.)*+"/',
 		static function ( $text ) {
 			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
 		},
@@ -221,6 +221,11 @@ function btstm_block_schema( $block_content, $block ) {
 		$examples[] = array( trim( $example['personName'] ), trim( $example['reviewContent'] ) );
 	}
 
+	// From markup 3 on, a hidden job title or rating is hidden by a class and still in the HTML.
+	$hides    = (int) ( $block['attrs']['markup'] ?? 0 ) >= 3;
+	$hide_job = $hides && ( $block['attrs']['hideDesignation'] ?? true ); // On by default, so not stored.
+	$stars    = $stars && ! ( $hides && ! empty( $block['attrs']['hideRating'] ) );
+
 	foreach ( $items as $item ) {
 		if ( ! is_array( $item ) ) {
 			continue;
@@ -234,7 +239,7 @@ function btstm_block_schema( $block_content, $block ) {
 			continue;
 		}
 
-		$job = trim( wp_strip_all_tags( $item['designation'] ) );
+		$job = $hide_job ? '' : trim( wp_strip_all_tags( $item['designation'] ) );
 
 		// Only what the page shows. Some designs have no job title or no stars.
 		$reviews[] = array(

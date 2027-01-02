@@ -315,20 +315,20 @@
     this.stage.style.transitionDuration = animate === false ? "0ms" : toInt(this.options.smartSpeed, 600) + "ms";
     this.stage.style.transform = "translate3d(" + offset + "px, 0, 0)";
 
-    var first = this.loops() ? this.real(this.index) : this.index;
+    // The copies take part too: what is on screen can be clicked, what is not cannot be reached.
+    var first = this.index;
 
-    this.wrappers.forEach(function (wrapper, i) {
-      var visible = this.loops() ? this.real(i - first) < this.perView : i >= first && i < first + this.perView;
+    this.wrappers.concat(this.copies).forEach(function (wrapper, i) {
+      var visible = i >= first && i < first + this.perView;
       wrapper.classList.toggle("active", visible);
       // Slides scrolled out of view must not be reachable by keyboard or screen reader.
       wrapper.setAttribute("aria-hidden", visible ? "false" : "true");
       wrapper.inert = !visible;
     }, this);
 
-    if (!this.loops()) {
-      this.prev.disabled = this.index <= 0;
-      this.next.disabled = this.index >= this.pageCount() - 1;
-    }
+    // After a resize the slider can loop where it could not before, so the arrows are set every time.
+    this.prev.disabled = !this.loops() && this.index <= 0;
+    this.next.disabled = !this.loops() && this.index >= this.pageCount() - 1;
 
     this.renderDots();
   };

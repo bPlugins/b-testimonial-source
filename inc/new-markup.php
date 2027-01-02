@@ -65,6 +65,16 @@ function btstm_new_markup( $html, $photo = '' ) {
 		? preg_replace( '/<img\b[^>]*\ssrc=""[^>]*>/', '', $html )
 		: preg_replace( '/(<img\b[^>]*\ssrc=")(?=")/', '${1}' . esc_attr( $photo ), $html );
 	$html = str_replace( '<span class="icon fa fa-quote-left"></span>', '<span class="icon">' . btstm_quote_left( 80, 'fill:currentColor' ) . '</span>', $html );
+	// No dash after the name when the designation is empty or hidden (design 5 and 14).
+	$html = preg_replace(
+		array(
+			'#\s-\s(<span><span class="post"></span></span>)#',
+			'#(<span class="post">)\s*-\s*(</span>)#',
+			'#<span class="bts-sep">\s*-\s*</span>(\s*<span><span class="post"[^>]*></span></span>)#',
+		),
+		array( '$1', '$1$2', '$1' ),
+		$html
+	);
 	$html = preg_replace_callback(
 		'#(<style\b[^>]*>)(.*?)(</style>)#s',
 		static function ( $style ) {

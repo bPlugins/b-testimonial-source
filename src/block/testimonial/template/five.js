@@ -75,7 +75,7 @@ class Edit extends Component {
                   value={personName}
                   onChange={(name) => onChange(index, "personName", name)}
                 />
-                {" - "}
+                {!hideDesignation && " - "}
                 {!hideDesignation && (
                   <Designation
                     value={designation}

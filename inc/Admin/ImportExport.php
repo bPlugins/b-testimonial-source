@@ -193,7 +193,7 @@ class ImportExport {
 			'post_type'   => 'btstestimonial',
 			'post_title'  => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '' ),
 			// A review nobody approved yet must stay unpublished.
-			'post_status' => in_array( $status, self::STATUSES, true ) ? $status : 'publish',
+			'post_status' => in_array( $status, self::STATUSES, true ) ? $status : ( '' === $status ? 'publish' : 'pending' ),
 		);
 
 		$date = trim( (string) ( $row['date'] ?? '' ) );

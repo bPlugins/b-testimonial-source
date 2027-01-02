@@ -26,6 +26,13 @@ const dropUnusedStyles = {
       rule.remove();
     }
   },
+  AtRule: {
+    keyframes: (atRule) => {
+      if (atRule.params.startsWith("bPlVideoBtn")) {
+        atRule.remove();
+      }
+    },
+  },
 };
 
 // The texts of bpl-tools have no text domain. They get the one of this plugin, so they
