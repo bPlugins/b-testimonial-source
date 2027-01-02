@@ -272,6 +272,8 @@ class BTSTM_Shortcode {
 		$query_args = array(
 			'post_type'              => 'btstestimonial',
 			'post_status'            => 'publish',
+			// A testimonial with a password stays off every list.
+			'has_password'           => false,
 			'posts_per_page'         => $limit,
 			// menu_order alone ties for everything never dragged, so date breaks it.
 			'orderby'                => 'menu_order' === $orderby ? array( 'menu_order' => 'ASC', 'date' => $order ) : $orderby,

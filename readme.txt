@@ -152,6 +152,7 @@ Builds the settings boxes of the testimonials and the shortcodes.
 * Removed: the opt-in screen that opened after activation. It no longer sent anything. Activation now opens the Demo & Help page once.
 * Removed: the "Upgrade" buttons on the dashboard. There is no Pro version.
 * Security: exported CSV files can no longer run formulas when opened in a spreadsheet.
+* Security: a testimonial with a password no longer appears in sliders, grids or the rating summary.
 * Security: the submission form now limits each visitor to five testimonials in ten minutes and does not store the same submission again when the page is reloaded.
 * Fixed: uninstalling with "delete data" switched on now also removes trashed testimonials and the categories.
 * Fixed: Elementor form and rating widgets showed apostrophes as HTML codes.

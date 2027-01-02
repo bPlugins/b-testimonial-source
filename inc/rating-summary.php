@@ -41,6 +41,7 @@ function btstm_rating_summary_data( $args = array() ) {
 	$query_args = array(
 		'post_type'              => 'btstestimonial',
 		'post_status'            => 'publish',
+		'has_password'           => false,
 		'posts_per_page'         => (int) $args['limit'],
 		'fields'                 => 'ids',
 		'ignore_sticky_posts'    => true,
